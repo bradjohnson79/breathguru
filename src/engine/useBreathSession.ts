@@ -1,9 +1,9 @@
 import * as Haptics from 'expo-haptics';
-import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import { countWord, pickLine, phaseCue, type Guru } from '../data/gurus';
+import { speakAs, stopSpeaking } from './voice';
 import { stateAt, type SessionState, type Step, type Timeline } from './timeline';
 
 export interface SessionOptions {
@@ -98,8 +98,7 @@ export function useBreathSession(
   useEffect(() => {
     const speak = (text: string, interrupt?: boolean) => {
       if (!optsRef.current.voice) return;
-      if (interrupt) Speech.stop();
-      Speech.speak(text, { pitch: guru.voice.pitch, rate: guru.voice.rate, language: 'en-US' });
+      speakAs(guru, text, interrupt);
     };
     const buzz = (kind: NonNullable<Cue['haptic']>) => {
       if (!optsRef.current.haptics || Platform.OS === 'web') return;
@@ -142,7 +141,7 @@ export function useBreathSession(
     if (clock.current.paused) return;
     clock.current.paused = true;
     clock.current.pausedAt = Date.now();
-    Speech.stop();
+    stopSpeaking();
     setPaused(true);
   }, []);
   const resume = useCallback(() => {
@@ -153,7 +152,7 @@ export function useBreathSession(
   }, []);
   const stop = useCallback(() => {
     finished.current = true;
-    Speech.stop();
+    stopSpeaking();
   }, []);
 
   // Pause automatically when the app goes to the background.
@@ -163,7 +162,7 @@ export function useBreathSession(
     });
     return () => {
       sub.remove();
-      Speech.stop();
+      stopSpeaking();
     };
   }, [pause]);
 

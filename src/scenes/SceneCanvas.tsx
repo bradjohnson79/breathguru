@@ -5,7 +5,7 @@ import React from 'react';
 export function SceneCanvas({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
-      <Canvas camera={{ position: [0, 1.3, 5.4], fov: 50 }} dpr={[1, 2]}>
+      <Canvas camera={{ position: [0, 0.85, 4.1], fov: 50 }} dpr={[1, 2]}>
         {children}
       </Canvas>
     </div>

@@ -10,6 +10,9 @@ import { getExercise } from '../../data';
 import { recordSession } from '../../db/database';
 import { buildTimeline, formatDuration, type Step } from '../../engine/timeline';
 import { currentGuidedLine, useBreathSession } from '../../engine/useBreathSession';
+import { speakAs } from '../../engine/voice';
+import { pickLine } from '../../data/gurus';
+import type { GuruLive } from '../../scenes/GuruFigure';
 import { LotusScene } from '../../scenes/LotusScene';
 import { SceneCanvas } from '../../scenes/SceneCanvas';
 import { useAppState } from '../../state/AppState';
@@ -51,6 +54,8 @@ export default function Session() {
   const startedAt = useRef(Date.now());
   const saved = useRef(false);
   const [complete, setComplete] = useState(false);
+  const live = useRef<GuruLive>({ tappedAt: -1e9 });
+  const tapCount = useRef(0);
 
   const timeline = useMemo(
     () => buildTimeline(exercise!, { variantId: params.variant || undefined, rounds: params.rounds ? Number(params.rounds) : undefined }),
@@ -83,6 +88,10 @@ export default function Session() {
     setComplete(true);
   });
   const { state, paused } = session;
+  // Tapping the guru: a smile, an aura flare, and a word of encouragement.
+  const onGuruTap = () => {
+    if (settings.voice) speakAs(guru, pickLine(guru.lines.encouragement, tapCount.current++ + 3));
+  };
   const { step } = state;
 
   const exit = () => {
@@ -102,7 +111,7 @@ export default function Session() {
   return (
     <View style={{ flex: 1, backgroundColor: guru.theme.sky }}>
       <SceneCanvas>
-        <LotusScene theme={guru.theme} sample={session.sample} />
+        <LotusScene theme={guru.theme} guruId={guru.id} sample={session.sample} live={live} onGuruTap={onGuruTap} />
       </SceneCanvas>
 
       <View style={[styles.top, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">

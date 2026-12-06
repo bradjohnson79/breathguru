@@ -3,6 +3,7 @@ import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
 import type { GuruTheme } from '../data/gurus';
+import { GuruFigure, type GuruLive } from './GuruFigure';
 import type { SessionState } from '../engine/timeline';
 
 // "Lotus Sanctum": a glowing breath orb above a lotus that opens as you
@@ -12,6 +13,9 @@ import type { SessionState } from '../engine/timeline';
 
 export interface LotusSceneProps {
   theme: GuruTheme;
+  guruId: string;
+  live?: React.MutableRefObject<GuruLive>;
+  onGuruTap?: () => void;
   /** Called every frame for the latest session state. */
   sample: () => SessionState;
 }
@@ -19,7 +23,7 @@ export interface LotusSceneProps {
 const OUTER_PETALS = 9;
 const INNER_PETALS = 7;
 
-export function LotusScene({ theme, sample }: LotusSceneProps) {
+export function LotusScene({ theme, guruId, sample, live, onGuruTap }: LotusSceneProps) {
   const colors = useMemo(
     () => ({
       accent: new THREE.Color(theme.accent),
@@ -45,7 +49,7 @@ export function LotusScene({ theme, sample }: LotusSceneProps) {
 
   const { camera, scene } = useThree();
   useLayoutEffect(() => {
-    camera.lookAt(0, -0.1, 0);
+    camera.lookAt(0, 0.12, 0);
     scene.background = colors.sky;
     scene.fog = new THREE.Fog(colors.fog, 6, 26);
   }, [camera, scene, colors]);
@@ -69,11 +73,11 @@ export function LotusScene({ theme, sample }: LotusSceneProps) {
     level.current += (s.breathLevel - level.current) * Math.min(1, dt * 5);
     const l = level.current;
 
-    const orbScale = 0.6 + 0.5 * l;
+    const orbScale = 0.7 + 0.35 * l;
     orb.current?.scale.setScalar(orbScale);
     halo.current?.scale.setScalar(orbScale * (2.6 + 1.2 * l));
     if (haloMat.current) haloMat.current.opacity = 0.35 + 0.4 * l;
-    if (light.current) light.current.intensity = 0.8 + 2.4 * l;
+    if (light.current) light.current.intensity = 0.4 + 1.4 * l;
     if (ring.current) {
       ring.current.rotation.z += dt * (s.step.kind === 'rapid' ? 2.4 : 0.25);
       ring.current.scale.setScalar(0.9 + 0.35 * l);
@@ -100,9 +104,13 @@ export function LotusScene({ theme, sample }: LotusSceneProps) {
 
   return (
     <>
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[2, 5, 3]} intensity={0.5} color={colors.secondary} />
-      <pointLight ref={light} position={[0, 0.9, 0.4]} color={colors.accent} distance={12} decay={1} />
+      {/* Character lighting from the Prime Mentor kit: warm key, cool fill, cyan and gold rims */}
+      <hemisphereLight args={[0x9fb4ff, 0x2a2030, 0.55]} />
+      <directionalLight position={[-2.4, 4.2, 3.4]} intensity={2.2} color={0xffe4c4} />
+      <directionalLight position={[3, 1.6, 2.5]} intensity={0.9} color={0x9fbcff} />
+      <directionalLight position={[3, 2.6, -3.5]} intensity={2.0} color={0x7fe9f2} />
+      <directionalLight position={[-3.2, 2.2, -3]} intensity={1.6} color={colors.accent} />
+      <pointLight ref={light} position={[0, 1.7, -1.2]} color={colors.accent} distance={12} decay={1} />
 
       <points ref={stars} geometry={starGeo}>
         <pointsMaterial map={dot} size={0.22} color="#ffffff" transparent opacity={0.85} sizeAttenuation depthWrite={false} fog={false} />
@@ -114,16 +122,19 @@ export function LotusScene({ theme, sample }: LotusSceneProps) {
       {/* Still water */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.25, 0]}>
         <circleGeometry args={[30, 64]} />
-        <meshStandardMaterial color={colors.fog} metalness={0.3} roughness={0.6} />
+        <meshStandardMaterial color={colors.sky} metalness={0.3} roughness={0.7} />
       </mesh>
       {/* Lily pad */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.22, 0]}>
         <circleGeometry args={[1.9, 48, 0.3, Math.PI * 2 - 0.6]} />
-        <meshStandardMaterial color="#173a2c" roughness={0.9} />
+        <meshStandardMaterial color="#0c2219" roughness={0.95} />
       </mesh>
 
-      {/* Lotus */}
-      <group position={[0, -0.15, 0]} scale={1.35}>
+      {/* The guru, seated on the lotus */}
+      <GuruFigure guruId={guruId} sample={sample} live={live} onTap={onGuruTap} position={[0, guruId === 'anadriya' ? -0.02 : -0.1, 0.15]} scale={1.05} />
+
+      {/* Lotus seat */}
+      <group position={[0, -0.15, 0.15]} scale={1.6}>
         {Array.from({ length: OUTER_PETALS }, (_, i) => (
           <group key={`o${i}`} rotation={[0, (i / OUTER_PETALS) * Math.PI * 2, 0]}>
             <group ref={(g) => { outer.current[i] = g; }}>
@@ -147,10 +158,10 @@ export function LotusScene({ theme, sample }: LotusSceneProps) {
       </group>
 
       {/* Breath orb */}
-      <group position={[0, 1.0, 0]}>
+      <group position={[0, 1.08, -0.6]}>
         <mesh ref={orb}>
           <sphereGeometry args={[0.38, 48, 32]} />
-          <meshStandardMaterial color={colors.accent} emissive={colors.accent} emissiveIntensity={0.9} roughness={0.3} />
+          <meshStandardMaterial color={colors.accent} emissive={colors.accent} emissiveIntensity={0.55} roughness={0.35} transparent opacity={0.9} />
         </mesh>
         <sprite ref={halo}>
           <spriteMaterial ref={haloMat} map={dot} color={colors.accent} transparent opacity={0.4} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} />
