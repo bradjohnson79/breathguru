@@ -1,0 +1,86 @@
+// Shared types for the Breath Guru exercise database.
+// The dataset is plain data (no React Native imports) so it can be validated,
+// tested and later exported to other formats (JSON, SQL seed, CMS) unchanged.
+
+export type Nostril = 'left' | 'right' | 'both';
+
+export type PhaseKind =
+  | 'inhale' // breath in
+  | 'hold' // retention with full lungs (antara kumbhaka)
+  | 'exhale' // breath out
+  | 'holdEmpty' // retention with empty lungs (bahya kumbhaka)
+  | 'rapid' // rapid rhythmic breathing (kapalabhati / bhastrika pumps)
+  | 'guided'; // spoken guidance with free natural breathing (yoga nidra)
+
+export type BreathSound = 'ocean' | 'hum' | 'om' | 'hiss' | 'cooling';
+
+export interface BreathPhase {
+  kind: Exclude<PhaseKind, 'guided'>;
+  /** Duration in seconds. For `rapid`, total duration = beats * beatSeconds. */
+  seconds: number;
+  /** Which nostril is open. Omitted means "through the nose, both nostrils". */
+  nostril?: Nostril;
+  /** Breathe through the mouth (e.g. Sheetali inhale). */
+  mouth?: boolean;
+  sound?: BreathSound;
+  /** For `rapid`: number of pumps and seconds per pump. */
+  beats?: number;
+  beatSeconds?: number;
+  /** Short on-screen instruction shown during the phase. */
+  instruction?: string;
+}
+
+export interface ExerciseVariant {
+  id: string;
+  label: string; // e.g. "Beginner 4 : 4"
+  level: Level;
+  /** One cycle; repeated once per round. */
+  cycle: BreathPhase[];
+  defaultRounds: number;
+  minRounds: number;
+  maxRounds: number;
+}
+
+export type Level = 'beginner' | 'intermediate' | 'advanced';
+
+export type Category = 'calming' | 'energizing' | 'balancing' | 'cooling' | 'focus' | 'nidra';
+
+export interface NidraSegment {
+  /** Stage name, shown on screen (e.g. "Sankalpa"). */
+  stage: string;
+  /** Lines spoken in order, spread evenly over the segment. */
+  lines: string[];
+  /** Total segment length in seconds (includes silence after the lines). */
+  seconds: number;
+}
+
+interface ExerciseBase {
+  id: string;
+  name: string;
+  sanskrit: string;
+  /** Pronunciation-friendly or literal meaning of the Sanskrit name. */
+  meaning: string;
+  category: Category;
+  level: Level;
+  summary: string;
+  description: string;
+  benefits: string[];
+  /** Who should avoid or modify the practice. Always shown before starting. */
+  cautions: string[];
+  /** Step-by-step technique, shown on the detail screen. */
+  technique: string[];
+  posture: string;
+  tags: string[];
+}
+
+export interface PranayamaExercise extends ExerciseBase {
+  type: 'pranayama';
+  variants: ExerciseVariant[];
+}
+
+export interface NidraExercise extends ExerciseBase {
+  type: 'nidra';
+  segments: NidraSegment[];
+}
+
+export type Exercise = PranayamaExercise | NidraExercise;

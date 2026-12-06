@@ -1,0 +1,175 @@
+// Pure breath-session engine: turns an exercise into a timeline of steps and
+// answers "where are we at time t?". No React or native imports, so it is
+// unit-tested in plain Node (see tests/engine.test.ts).
+
+import type { BreathSound, Exercise, Nostril, PhaseKind } from '../data/types';
+
+export interface Step {
+  index: number;
+  kind: PhaseKind;
+  /** Seconds from session start. */
+  start: number;
+  seconds: number;
+  /** 1-based round, 0 for intro/outro/nidra. */
+  round: number;
+  totalRounds: number;
+  /** True for the first phase of a round. */
+  roundStart: boolean;
+  nostril?: Nostril;
+  mouth?: boolean;
+  sound?: BreathSound;
+  beats?: number;
+  beatSeconds?: number;
+  instruction?: string;
+  /** Guided steps: stage title and lines to speak. `role` marks the generated intro and outro. */
+  stage?: string;
+  lines?: string[];
+  role?: 'intro' | 'outro';
+}
+
+export interface Timeline {
+  exerciseId: string;
+  variantId?: string;
+  rounds: number;
+  steps: Step[];
+  totalSeconds: number;
+}
+
+export interface TimelineOptions {
+  variantId?: string;
+  rounds?: number;
+  /** Seconds of settling guidance before the first round. */
+  introSeconds?: number;
+  outroSeconds?: number;
+}
+
+export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): Timeline {
+  const steps: Step[] = [];
+  let t = 0;
+  const push = (s: Omit<Step, 'index' | 'start'>) => {
+    steps.push({ ...s, index: steps.length, start: t });
+    t += s.seconds;
+  };
+
+  if (exercise.type === 'nidra') {
+    for (const seg of exercise.segments) {
+      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines });
+    }
+    return { exerciseId: exercise.id, rounds: 0, steps, totalSeconds: round1(t) };
+  }
+
+  const variant = exercise.variants.find((v) => v.id === opts.variantId) ?? exercise.variants[0];
+  const rounds = clamp(Math.round(opts.rounds ?? variant.defaultRounds), variant.minRounds, variant.maxRounds);
+
+  push({ kind: 'guided', seconds: opts.introSeconds ?? 8, round: 0, totalRounds: rounds, roundStart: false, stage: 'Settle', role: 'intro' });
+  for (let r = 1; r <= rounds; r++) {
+    variant.cycle.forEach((phase, i) => {
+      push({
+        kind: phase.kind,
+        seconds: phase.seconds,
+        round: r,
+        totalRounds: rounds,
+        roundStart: i === 0,
+        nostril: phase.nostril,
+        mouth: phase.mouth,
+        sound: phase.sound,
+        beats: phase.beats,
+        beatSeconds: phase.beatSeconds,
+        instruction: phase.instruction,
+      });
+    });
+  }
+  push({ kind: 'guided', seconds: opts.outroSeconds ?? 10, round: 0, totalRounds: rounds, roundStart: false, stage: 'Rest', role: 'outro' });
+
+  return { exerciseId: exercise.id, variantId: variant.id, rounds, steps, totalSeconds: round1(t) };
+}
+
+export interface SessionState {
+  step: Step;
+  /** Seconds into the current step. */
+  stepElapsed: number;
+  /** 0..1 progress through the current step. */
+  stepProgress: number;
+  /** Whole seconds remaining in the step, for the on-screen countdown. */
+  stepRemaining: number;
+  /** 0 = empty lungs, 1 = full lungs. Drives the 3D scene. */
+  breathLevel: number;
+  /** For rapid steps: which pump we are on (0-based). */
+  beat: number;
+  elapsed: number;
+  done: boolean;
+}
+
+export function stateAt(timeline: Timeline, elapsed: number): SessionState {
+  const { steps, totalSeconds } = timeline;
+  const t = clamp(elapsed, 0, totalSeconds);
+  const done = elapsed >= totalSeconds;
+  const step = findStep(steps, t);
+  const stepElapsed = Math.min(t - step.start, step.seconds);
+  const stepProgress = step.seconds > 0 ? stepElapsed / step.seconds : 1;
+  const beat = step.kind === 'rapid' && step.beatSeconds ? Math.min(Math.floor(stepElapsed / step.beatSeconds), (step.beats ?? 1) - 1) : 0;
+  return {
+    step,
+    stepElapsed,
+    stepProgress,
+    stepRemaining: Math.max(0, Math.ceil(step.seconds - stepElapsed - 1e-6)),
+    breathLevel: breathLevel(step, stepElapsed, t),
+    beat,
+    elapsed: t,
+    done,
+  };
+}
+
+function findStep(steps: Step[], t: number): Step {
+  // Binary search: last step whose start <= t.
+  let lo = 0;
+  let hi = steps.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (steps[mid].start <= t) lo = mid;
+    else hi = mid - 1;
+  }
+  return steps[lo];
+}
+
+/** Smooth sine ease so the breath accelerates and settles naturally. */
+const ease = (p: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(p, 0, 1));
+
+export function breathLevel(step: Step, stepElapsed: number, globalT: number): number {
+  const p = step.seconds > 0 ? stepElapsed / step.seconds : 1;
+  switch (step.kind) {
+    case 'inhale':
+      return ease(p);
+    case 'exhale':
+      return 1 - ease(p);
+    case 'hold':
+      return 1;
+    case 'holdEmpty':
+      return 0;
+    case 'rapid': {
+      const beatLen = step.beatSeconds ?? 1;
+      const phase = (stepElapsed % beatLen) / beatLen;
+      // Sharp exhale (fast drop) then passive inhale (slower rise).
+      const pump = phase < 0.3 ? 1 - phase / 0.3 : (phase - 0.3) / 0.7;
+      return 0.35 + 0.3 * pump;
+    }
+    case 'guided':
+    default:
+      // Slow natural breath, about six breaths a minute.
+      return 0.5 - 0.5 * Math.cos((2 * Math.PI * globalT) / 10);
+  }
+}
+
+export function formatDuration(totalSeconds: number): string {
+  const s = Math.round(totalSeconds);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}:${String(r).padStart(2, '0')}` : `0:${String(r).padStart(2, '0')}`;
+}
+
+function clamp(n: number, lo: number, hi: number) {
+  return Math.min(hi, Math.max(lo, n));
+}
+function round1(n: number) {
+  return Math.round(n * 10) / 10;
+}

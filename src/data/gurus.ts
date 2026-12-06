@@ -1,0 +1,133 @@
+import type { BreathPhase, Nostril } from './types';
+
+// Each guru is a persona: a voice (pitch/rate for on-device speech today,
+// pre-recorded clips later), a colour theme for the 3D scene, and their own
+// phrasing for every cue, count and word of encouragement. All guidance is
+// built in and works offline.
+
+export interface GuruTheme {
+  accent: string; // primary glow
+  secondary: string; // petals / particles
+  sky: string; // scene background
+  fog: string;
+}
+
+export interface Guru {
+  id: string;
+  name: string;
+  title: string;
+  tradition: string;
+  bio: string;
+  emblem: string; // single glyph used as avatar until illustrated portraits exist
+  voice: { pitch: number; rate: number };
+  theme: GuruTheme;
+  lines: {
+    welcome: string[];
+    begin: string[];
+    inhale: string[];
+    exhale: string[];
+    hold: string[];
+    holdEmpty: string[];
+    rapid: string[];
+    encouragement: string[];
+    lastRound: string[];
+    complete: string[];
+  };
+}
+
+export const GURUS: Guru[] = [
+  {
+    id: 'anadriya',
+    name: 'Anadriya',
+    title: 'Breath Guide',
+    tradition: 'Hatha yoga and pranayama',
+    bio: 'Warm and encouraging, Anadriya guides with clarity and care, meeting you exactly where you are today.',
+    emblem: '❀', // floral heart
+    voice: { pitch: 1.05, rate: 0.88 },
+    theme: { accent: '#FFB86B', secondary: '#FF7AA8', sky: '#120B24', fog: '#24123A' },
+    lines: {
+      welcome: ['Welcome. I am so glad you are here.', 'Welcome back. Let us breathe together.'],
+      begin: ['Sit comfortably and let your shoulders soften. We begin now.', 'Find a tall, easy posture. Let us begin.'],
+      inhale: ['Breathe in', 'Inhale', 'Breathe in gently'],
+      exhale: ['Breathe out', 'Exhale', 'And release'],
+      hold: ['Hold', 'Hold softly', 'Pause at the top'],
+      holdEmpty: ['Rest empty', 'Pause', 'Rest here'],
+      rapid: ['Begin the pumps. Strong and steady.', 'Here we go. Steady rhythm.'],
+      encouragement: ['Beautiful.', 'You are doing wonderfully.', 'Lovely and steady.', 'Feel that calm building.', 'Wonderful. Keep going.'],
+      lastRound: ['Last round.', 'One more round. Make it your best.'],
+      complete: ['Beautifully done. Rest here and notice how you feel.', 'Well done. Carry this calm with you.'],
+    },
+  },
+  {
+    id: 'rishi',
+    name: 'Rishi',
+    title: 'The Yogi',
+    tradition: 'Classical Himalayan yoga',
+    bio: 'A seasoned yogi of the mountain ashrams. Rishi teaches with the precision of the classical texts and the patience of the Himalaya.',
+    emblem: 'ॐ', // Om
+    voice: { pitch: 0.85, rate: 0.82 },
+    theme: { accent: '#FFD27A', secondary: '#E8743B', sky: '#0E0A14', fog: '#2A1608' },
+    lines: {
+      welcome: ['Namaste. Sit, and let us begin the practice.', 'Namaste. The breath is waiting for you.'],
+      begin: ['Straighten the spine. Relax the face. We begin.', 'Close the eyes. Turn inward. We begin.'],
+      inhale: ['Inhale', 'Draw the prana in', 'Breathe in'],
+      exhale: ['Exhale', 'Release', 'Breathe out slowly'],
+      hold: ['Kumbhaka. Hold.', 'Hold', 'Retain'],
+      holdEmpty: ['Hold empty', 'Rest outside', 'Pause'],
+      rapid: ['Begin. Let the belly work like bellows.', 'Begin. Strong, rhythmic, steady.'],
+      encouragement: ['Good.', 'Steady mind, steady breath.', 'Very good. The prana is flowing.', 'Stay with the breath.', 'Good. Remain a witness.'],
+      lastRound: ['Final round.', 'The last round. Full attention.'],
+      complete: ['The practice is complete. Sit in silence and observe.', 'Hari Om. Rest now in the stillness you have made.'],
+    },
+  },
+  {
+    id: 'anand',
+    name: 'Anand',
+    title: 'The Monk',
+    tradition: 'Buddhist mindfulness',
+    bio: 'A Buddhist monk who teaches the breath as a doorway to present-moment awareness: gentle, unhurried and kind.',
+    emblem: '☸', // dharma wheel
+    voice: { pitch: 0.75, rate: 0.78 },
+    theme: { accent: '#9EE6C8', secondary: '#E0A84A', sky: '#08121A', fog: '#0F2A2A' },
+    lines: {
+      welcome: ['Welcome, friend. Let us arrive here together.', 'Welcome. There is nowhere else to be.'],
+      begin: ['Arrive in this moment. Let the body be at ease. We begin.', 'Let us begin with a kind and open heart.'],
+      inhale: ['Breathing in', 'In', 'Breathing in, I know I am breathing in'],
+      exhale: ['Breathing out', 'Out', 'Breathing out, I let go'],
+      hold: ['Rest in stillness', 'Hold gently', 'Stillness'],
+      holdEmpty: ['Rest in the space', 'Pause in emptiness', 'Simply rest'],
+      rapid: ['Begin. Stay aware of each breath.', 'Begin, with steady awareness.'],
+      encouragement: ['Peaceful.', 'Gently. Just this breath.', 'If the mind wanders, smile and return.', 'Very good, friend.', 'Calm and present.'],
+      lastRound: ['The final round.', 'One last round, fully present.'],
+      complete: ['May you be peaceful. May you be happy. The practice is complete.', 'Rest here a moment. Notice the peace that is already within you.'],
+    },
+  },
+];
+
+export const DEFAULT_GURU_ID = 'anadriya';
+
+export function getGuru(id: string | null | undefined): Guru {
+  return GURUS.find((g) => g.id === id) ?? GURUS[0];
+}
+
+/** Deterministic pick so a given step always gets the same phrase. */
+export function pickLine(lines: string[], seed: number): string {
+  return lines[Math.abs(Math.floor(seed)) % lines.length];
+}
+
+const NOSTRIL_WORD: Record<Nostril, string> = { left: 'left', right: 'right', both: '' };
+
+/** Builds the spoken cue for a breathing phase in a guru's voice. */
+export function phaseCue(guru: Guru, phase: Pick<BreathPhase, 'kind' | 'nostril' | 'mouth' | 'sound'>, seed: number): string {
+  const base = pickLine(guru.lines[phase.kind], seed);
+  if (phase.kind === 'inhale' || phase.kind === 'exhale') {
+    if (phase.nostril && phase.nostril !== 'both') return `${base}, ${NOSTRIL_WORD[phase.nostril]}`;
+    if (phase.sound === 'hum') return `${base}, humming`;
+    if (phase.sound === 'om') return 'Chant Om';
+    if (phase.mouth) return `${base} through the mouth`;
+  }
+  return base;
+}
+
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
+export const countWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
