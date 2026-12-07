@@ -54,6 +54,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
     variants: [
       variant('4-6', 'Gentle 4 : 6', 'beginner', [inhale(4, { instruction: 'Belly, ribs, chest' }), exhale(6, { instruction: 'Chest, ribs, belly' })], 10),
       variant('5-7', 'Deep 5 : 7', 'intermediate', [inhale(5, { instruction: 'Belly, ribs, chest' }), exhale(7, { instruction: 'Chest, ribs, belly' })], 12),
+      variant('6-2-8', 'Full 6 : 2 : 8', 'advanced', [inhale(6, { instruction: 'Belly, ribs, chest' }), hold(2), exhale(8, { instruction: 'Chest, ribs, belly' })], 12),
     ],
   },
   {
@@ -80,6 +81,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
     variants: [
       variant('5-5', 'Even 5 : 5', 'beginner', [inhale(5, { sound: 'ocean' }), exhale(5, { sound: 'ocean' })], 12),
       variant('6-8', 'Lengthened 6 : 8', 'intermediate', [inhale(6, { sound: 'ocean' }), exhale(8, { sound: 'ocean' })], 12),
+      variant('6-6-8', 'With retention 6 : 6 : 8', 'advanced', [inhale(6, { sound: 'ocean' }), hold(6), exhale(8, { sound: 'ocean' })], 10),
     ],
   },
   {
@@ -133,6 +135,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
     variants: [
       variant('4-8', 'No hold 4 : 8', 'beginner', [inhale(4), exhale(8, { mouth: true })], 6),
       variant('4-7-8', 'Classic 4 : 7 : 8', 'intermediate', [inhale(4), hold(7), exhale(8, { mouth: true, instruction: 'Exhale through the mouth' })], 4, 1, 8),
+      variant('5-10-10', 'Extended 5 : 10 : 10', 'advanced', [inhale(5), hold(10), exhale(10, { mouth: true, instruction: 'Exhale through the mouth' })], 4, 1, 8),
     ],
   },
   {
@@ -226,6 +229,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
     variants: [
       variant('4-8', 'Gentle 4 : 8', 'beginner', [inhale(4), exhale(8, { sound: 'hum', instruction: 'Hum like a bee' })], 7),
       variant('5-12', 'Long hum 5 : 12', 'intermediate', [inhale(5), exhale(12, { sound: 'hum', instruction: 'Hum like a bee' })], 9),
+      variant('6-4-16', 'Retained hum 6 : 4 : 16', 'advanced', [inhale(6), hold(4), exhale(16, { sound: 'hum', instruction: 'Hum like a bee' })], 9),
     ],
   },
   {
@@ -251,6 +255,8 @@ export const PRANAYAMA: PranayamaExercise[] = [
     tags: ['meditation', 'sound', 'om'],
     variants: [
       variant('4-10', 'Om 4 : 10', 'beginner', [inhale(4), exhale(10, { sound: 'om', instruction: 'Ooooo... mmmm' }), holdEmpty(2, { instruction: 'Rest in the silence' })], 7),
+      variant('5-14', 'Long Om 5 : 14', 'intermediate', [inhale(5), exhale(14, { sound: 'om', instruction: 'Ooooo... mmmm' }), holdEmpty(3, { instruction: 'Rest in the silence' })], 7),
+      variant('6-20', 'Deep Om 6 : 20', 'advanced', [inhale(6), exhale(20, { sound: 'om', instruction: 'Ooooo... mmmm' }), holdEmpty(4, { instruction: 'Rest in the silence' })], 7),
     ],
   },
   {
@@ -289,6 +295,15 @@ export const PRANAYAMA: PranayamaExercise[] = [
         'Steady 40 pumps',
         'intermediate',
         [rapid(40, 0.9, 'Snap the belly in'), inhale(4, { instruction: 'Deep breath in' }), hold(10), exhale(6), holdEmpty(4, { instruction: 'Breathe normally' })],
+        3,
+        1,
+        5,
+      ),
+      variant(
+        '60',
+        'Advanced 60 pumps',
+        'advanced',
+        [rapid(60, 0.75, 'Snap the belly in'), inhale(4, { instruction: 'Deep breath in' }), hold(15), exhale(6), holdEmpty(4, { instruction: 'Breathe normally' })],
         3,
         1,
         5,
@@ -336,6 +351,15 @@ export const PRANAYAMA: PranayamaExercise[] = [
         1,
         5,
       ),
+      variant(
+        '30',
+        'Advanced 30 breaths',
+        'advanced',
+        [rapid(30, 1.0, 'In and out, strong and even'), inhale(4, { instruction: 'Deep breath in' }), hold(15), exhale(6), holdEmpty(4, { instruction: 'Breathe normally' })],
+        3,
+        1,
+        5,
+      ),
     ],
   },
   {
@@ -362,6 +386,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
     variants: [
       variant('4-6', 'Cooling 4 : 6', 'beginner', [inhale(4, { mouth: true, sound: 'cooling', instruction: 'Sip through the curled tongue' }), exhale(6, { instruction: 'Close the mouth, exhale through the nose' })], 9),
       variant('4-2-6', 'With pause 4 : 2 : 6', 'intermediate', [inhale(4, { mouth: true, sound: 'cooling', instruction: 'Sip through the curled tongue' }), hold(2), exhale(6, { instruction: 'Exhale through the nose' })], 9),
+      variant('5-5-8', 'Cooling retention 5 : 5 : 8', 'advanced', [inhale(5, { mouth: true, sound: 'cooling', instruction: 'Sip through the curled tongue' }), hold(5), exhale(8, { instruction: 'Exhale through the nose' })], 9),
     ],
   },
   {
@@ -384,7 +409,11 @@ export const PRANAYAMA: PranayamaExercise[] = [
     ],
     posture: 'Comfortable seated posture.',
     tags: ['cooling', 'summer'],
-    variants: [variant('4-6', 'Cooling 4 : 6', 'beginner', [inhale(4, { mouth: true, sound: 'hiss', instruction: 'Hiss through the teeth' }), exhale(6, { instruction: 'Exhale through the nose' })], 9)],
+    variants: [
+      variant('4-6', 'Cooling 4 : 6', 'beginner', [inhale(4, { mouth: true, sound: 'hiss', instruction: 'Hiss through the teeth' }), exhale(6, { instruction: 'Exhale through the nose' })], 9),
+      variant('4-2-6', 'With pause 4 : 2 : 6', 'intermediate', [inhale(4, { mouth: true, sound: 'hiss', instruction: 'Hiss through the teeth' }), hold(2), exhale(6, { instruction: 'Exhale through the nose' })], 9),
+      variant('5-5-8', 'Cooling retention 5 : 5 : 8', 'advanced', [inhale(5, { mouth: true, sound: 'hiss', instruction: 'Hiss through the teeth' }), hold(5), exhale(8, { instruction: 'Exhale through the nose' })], 9),
+    ],
   },
   {
     type: 'pranayama',
@@ -410,6 +439,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
     variants: [
       variant('4-6', 'Beginner 4 : 6', 'beginner', [inhale(4, { nostril: 'right' }), exhale(6, { nostril: 'left' })], 10),
       variant('4-4-6', 'With hold 4 : 4 : 6', 'intermediate', [inhale(4, { nostril: 'right' }), hold(4), exhale(6, { nostril: 'left' })], 10),
+      variant('4-8-8', 'Long hold 4 : 8 : 8', 'advanced', [inhale(4, { nostril: 'right' }), hold(8), exhale(8, { nostril: 'left' })], 10),
     ],
   },
   {
@@ -436,6 +466,37 @@ export const PRANAYAMA: PranayamaExercise[] = [
     variants: [
       variant('4-6', 'Beginner 4 : 6', 'beginner', [inhale(4, { nostril: 'left' }), exhale(6, { nostril: 'right' })], 10),
       variant('4-4-6', 'With hold 4 : 4 : 6', 'intermediate', [inhale(4, { nostril: 'left' }), hold(4), exhale(6, { nostril: 'right' })], 10),
+      variant('4-8-8', 'Long hold 4 : 8 : 8', 'advanced', [inhale(4, { nostril: 'left' }), hold(8), exhale(8, { nostril: 'right' })], 10),
+    ],
+  },
+  {
+    type: 'pranayama',
+    id: 'perfect-breath',
+    name: 'The Perfect Breath',
+    sanskrit: 'Kumbhaka Pranayama 1 : 4 : 2',
+    meaning: 'Retention in the classical ratio',
+    category: 'balancing',
+    level: 'advanced',
+    summary: 'The classical 1 : 4 : 2 ratio. Hold four times as long as you inhale, exhale for twice as long.',
+    description:
+      'In the traditional Hatha yoga teaching the breath reaches its most refined form in the ratio of 1 : 4 : 2: one count in, four counts of retention, two counts out. It is the summit of ratio breathing and is taught only after the shorter ratios feel effortless. Build up slowly over weeks, never forcing a hold.',
+    benefits: ['Deepens concentration and stillness of mind', 'Trains steady control of the breath', 'Prepares for long meditation'],
+    cautions: [RETENTION_CAUTION, DIZZY_CAUTION, 'Never strain or gasp. If the exhale feels rushed, the hold was too long: go back to a shorter ratio.'],
+    technique: [
+      'Sit tall in a steady posture with the spine upright and the shoulders soft.',
+      'Inhale smoothly through the nose for one count unit.',
+      'Hold the breath in, gently, for four units. Keep the face, throat and belly relaxed.',
+      'Exhale slowly through the nose for two units, completely and without hurry.',
+      'Begin at 4 : 16 : 8. Only lengthen when every round feels calm from start to finish.',
+    ],
+    posture: 'A steady seated posture: easy cross-legged, kneeling, half or full lotus, or upright on a chair.',
+    tags: ['advanced', 'retention', 'meditation'],
+    advancedNotice:
+      'The Perfect Breath is for advanced pranayama practitioners only. It uses long breath retention. Practise it only if you are already comfortable with ratios like 4 : 7 : 8 and box breathing, and never if you have high blood pressure, heart disease, glaucoma, a history of panic attacks, or are pregnant. Stop at once if you feel dizzy, anxious or short of breath.',
+    variants: [
+      variant('4-16-8', 'Foundation 4 : 16 : 8', 'advanced', [inhale(4), hold(16), exhale(8)], 5, 1, 10),
+      variant('6-24-12', 'Deepening 6 : 24 : 12', 'advanced', [inhale(6), hold(24), exhale(12)], 5, 1, 10),
+      variant('8-32-16', 'Mastery 8 : 32 : 16', 'advanced', [inhale(8), hold(32), exhale(16)], 4, 1, 8),
     ],
   },
 ];

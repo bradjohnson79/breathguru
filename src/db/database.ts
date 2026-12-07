@@ -51,15 +51,18 @@ export interface Settings {
   haptics: boolean;
   /** Set once the user has acknowledged the health notice. */
   acceptedNotice: boolean;
+  /** The breath level the user practises at; each practice opens on that level's cycle. */
+  level: 'beginner' | 'intermediate' | 'advanced';
 }
 
-export const DEFAULT_SETTINGS: Settings = { guruId: 'anadriya', voice: true, counting: true, haptics: true, acceptedNotice: false };
+export const DEFAULT_SETTINGS: Settings = { guruId: 'anadriya', voice: true, counting: true, haptics: true, acceptedNotice: false, level: 'beginner' };
 
 export async function loadSettings(db: SQLiteDatabase): Promise<Settings> {
   const rows = await db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings');
   const s: Settings = { ...DEFAULT_SETTINGS };
   for (const { key, value } of rows) {
     if (key === 'guruId') s.guruId = value;
+    else if (key === 'level' && (value === 'beginner' || value === 'intermediate' || value === 'advanced')) s.level = value;
     else if (key in s) (s as unknown as Record<string, boolean>)[key] = value === '1';
   }
   return s;

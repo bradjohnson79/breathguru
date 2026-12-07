@@ -71,6 +71,8 @@ interface ExerciseBase {
   technique: string[];
   posture: string;
   tags: string[];
+  /** Shown as a disclaimer the user must accept before starting (advanced-only practices). */
+  advancedNotice?: string;
 }
 
 export interface PranayamaExercise extends ExerciseBase {

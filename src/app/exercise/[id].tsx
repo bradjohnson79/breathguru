@@ -15,13 +15,14 @@ export default function ExerciseDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const exercise = getExercise(id);
   const insets = useSafeAreaInsets();
-  const { guru, favorites, toggleFavorite } = useAppState();
+  const { guru, favorites, toggleFavorite, settings } = useAppState();
   const accent = guru.theme.accent;
 
   const variants = exercise?.type === 'pranayama' ? exercise.variants : [];
-  const [variantId, setVariantId] = useState(variants[0]?.id);
+  const [variantId, setVariantId] = useState((variants.find((v) => v.level === settings.level) ?? variants[0])?.id);
   const variant = variants.find((v) => v.id === variantId) ?? variants[0];
   const [rounds, setRounds] = useState(variant?.defaultRounds ?? 0);
+  const [showNotice, setShowNotice] = useState(false);
 
   const timeline = useMemo(() => (exercise ? buildTimeline(exercise, { variantId, rounds }) : null), [exercise, variantId, rounds]);
 
@@ -30,6 +31,7 @@ export default function ExerciseDetail() {
   }
 
   const fav = favorites.has(exercise.id);
+  const begin = () => router.push({ pathname: '/session/[id]', params: { id: exercise.id, variant: variantId ?? '', rounds: String(rounds) } });
 
   return (
     <View style={{ flex: 1 }}>
@@ -98,6 +100,13 @@ export default function ExerciseDetail() {
           </>
         )}
 
+        {exercise.advancedNotice && (
+          <Card style={{ backgroundColor: colors.warnBg, borderColor: colors.warn, marginTop: 16 }}>
+            <Text style={[styles.noticeTitle, { color: colors.warn }]}>Advanced practitioners only</Text>
+            <Text style={[styles.listItem, { color: colors.warn }]}>{exercise.advancedNotice}</Text>
+          </Card>
+        )}
+
         <SectionTitle>Cautions</SectionTitle>
         <Card style={{ backgroundColor: colors.warnBg, borderColor: colors.warn + '55' }}>
           {exercise.cautions.map((c) => (
@@ -130,9 +139,28 @@ export default function ExerciseDetail() {
         <Button
           label={`Begin with ${guru.name} · ${formatDuration(timeline.totalSeconds)}`}
           color={accent}
-          onPress={() => router.push({ pathname: '/session/[id]', params: { id: exercise.id, variant: variantId ?? '', rounds: String(rounds) } })}
+          onPress={() => (exercise.advancedNotice ? setShowNotice(true) : begin())}
         />
       </View>
+
+      {showNotice && exercise.advancedNotice && (
+        <View style={styles.backdrop}>
+          <View style={styles.sheet}>
+            <Text style={styles.sheetTitle}>{exercise.name} is for advanced practitioners only</Text>
+            <Text style={styles.sheetText}>{exercise.advancedNotice}</Text>
+            <Button
+              label="I'm an advanced practitioner. Begin"
+              color={accent}
+              onPress={() => {
+                setShowNotice(false);
+                begin();
+              }}
+              style={{ marginTop: 8 }}
+            />
+            <Button label="Choose another practice" variant="ghost" color={colors.text} onPress={() => setShowNotice(false)} style={{ marginTop: 10 }} />
+          </View>
+        </View>
+      )}
     </View>
   );
 }
@@ -146,6 +174,11 @@ function StepBtn({ label, onPress }: { label: string; onPress: () => void }) {
 }
 
 const styles = StyleSheet.create({
+  noticeTitle: { fontSize: 16, fontWeight: '800', marginBottom: 6 },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(5,4,12,0.88)', justifyContent: 'center', padding: 24 },
+  sheet: { backgroundColor: colors.card, borderRadius: 20, padding: 24, borderWidth: 1, borderColor: colors.warn },
+  sheetTitle: { color: colors.text, fontSize: 20, fontWeight: '800', marginBottom: 12 },
+  sheetText: { color: colors.muted, fontSize: 15, lineHeight: 22, marginBottom: 12 },
   kicker: { fontSize: 12, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' },
   title: { color: colors.text, fontSize: 30, fontWeight: '800', marginTop: 6 },
   sanskrit: { color: colors.muted, fontSize: 15, fontStyle: 'italic', marginTop: 4 },

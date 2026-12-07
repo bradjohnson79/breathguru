@@ -11,7 +11,7 @@ import { CATEGORIES, EXERCISES, type Category } from '../data';
 import { pickLine } from '../data/gurus';
 import { loadStats, type Stats } from '../db/database';
 import { useAppState } from '../state/AppState';
-import { colors } from '../theme';
+import { colors, levelLabel } from '../theme';
 
 function greeting(d = new Date()) {
   const h = d.getHours();
@@ -21,7 +21,7 @@ function greeting(d = new Date()) {
 export default function Home() {
   const insets = useSafeAreaInsets();
   const db = useSQLiteContext();
-  const { guru, favorites, toggleFavorite, settings, ready, historyVersion } = useAppState();
+  const { guru, favorites, toggleFavorite, settings, ready, historyVersion, update } = useAppState();
   const [filter, setFilter] = useState<Category | 'all' | 'favorites'>('all');
   const [stats, setStats] = useState<Stats>({ sessions: 0, minutes: 0, streakDays: 0 });
 
@@ -72,6 +72,14 @@ export default function Home() {
           <Stat value={stats.streakDays} label="day streak" />
         </View>
 
+        <SectionTitle>Your level</SectionTitle>
+        <View style={styles.chips}>
+          {(['beginner', 'intermediate', 'advanced'] as const).map((l) => (
+            <Pill key={l} label={levelLabel[l]} active={settings.level === l} color={accent} onPress={() => update('level', l)} />
+          ))}
+        </View>
+        <Text style={styles.levelHint}>Every practice opens on the breath cycle for your level. You can still pick another level inside each practice.</Text>
+
         <SectionTitle>Practices</SectionTitle>
         <View style={styles.chips}>
           {CATEGORIES.map((c) => (
@@ -100,6 +108,7 @@ function Stat({ value, label }: { value: number; label: string }) {
 }
 
 const styles = StyleSheet.create({
+  levelHint: { color: colors.muted, fontSize: 13, lineHeight: 18, marginTop: 8 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
   brand: { color: colors.text, fontSize: 28, fontWeight: '800', letterSpacing: 0.5 },
   link: { color: colors.muted, fontSize: 15, fontWeight: '600' },
