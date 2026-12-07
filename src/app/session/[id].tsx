@@ -11,6 +11,7 @@ import { recordSession } from '../../db/database';
 import { buildTimeline, formatDuration, type Step } from '../../engine/timeline';
 import { currentGuidedLine, useBreathSession } from '../../engine/useBreathSession';
 import { speakAs } from '../../engine/voice';
+import { BreathCounter } from '../../components/BreathCounter';
 import { pickLine } from '../../data/gurus';
 import type { GuruLive } from '../../scenes/GuruFigure';
 import { LotusScene } from '../../scenes/LotusScene';
@@ -132,8 +133,11 @@ export default function Session() {
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 20 }]} pointerEvents="box-none">
         {!complete ? (
           <>
-            <Text style={[styles.phase, isGuided && styles.stage, { textShadowColor: accent }]}>{phaseTitle(step, state.beat)}</Text>
-            {!isGuided && step.kind !== 'rapid' && <Text style={styles.count}>{state.stepRemaining}</Text>}
+            {isGuided ? (
+              <Text style={[styles.phase, styles.stage, { textShadowColor: accent }]}>{phaseTitle(step, state.beat)}</Text>
+            ) : (
+              <BreathCounter step={step} stepElapsed={state.stepElapsed} beat={state.beat} />
+            )}
             {!isGuided && phaseDetail(step) && <Text style={styles.detail}>{phaseDetail(step)}</Text>}
             {caption && <Text style={styles.caption}>{caption}</Text>}
 
