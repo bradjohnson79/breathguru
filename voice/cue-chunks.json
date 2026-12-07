@@ -1,0 +1,32 @@
+{
+ "anadriya": [
+  {
+   "keys": [
+    "cue_in",
+    "cue_out",
+    "cue_hold"
+   ],
+   "prompt": "In... <break time=\"1.5s\" /> Out... <break time=\"1.5s\" /> Hold..."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "cue_in",
+    "cue_out",
+    "cue_hold"
+   ],
+   "prompt": "In... <break time=\"1.5s\" /> Out... <break time=\"1.5s\" /> Hold..."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "cue_in",
+    "cue_out",
+    "cue_hold"
+   ],
+   "prompt": "In... <break time=\"1.5s\" /> Out... <break time=\"1.5s\" /> Hold..."
+  }
+ ]
+}

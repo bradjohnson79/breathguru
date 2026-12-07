@@ -44,6 +44,8 @@ export function scriptFor(guru: Guru): ScriptLine[] {
     const keys = postureClipKeys(lesson).flat();
     lesson.segments.flatMap((s) => s.lines).forEach((text, i) => out.push({ key: keys[i], text }));
   }
+  // One-word phase cues.
+  out.push({ key: 'cue_in', text: 'In...' }, { key: 'cue_out', text: 'Out...' }, { key: 'cue_hold', text: 'Hold...' }, { key: 'cue_last', text: 'Last breath.' });
   // Heart monitor remarks: also shared words.
   for (const [k, text] of Object.entries(HEART_LINES)) out.push({ key: `hr_${k}`, text });
   return out;

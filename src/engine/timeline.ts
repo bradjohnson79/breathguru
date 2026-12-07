@@ -31,6 +31,10 @@ export interface Step {
   clipKeys?: string[];
   /** Demonstration cycles before the rounds: the gurus show it, you watch. */
   demo?: 'slow' | 'normal';
+  /** The guru adds a word of encouragement here (the first breath after 1/4, 1/2 and 3/4 of the session). */
+  encourage?: boolean;
+  /** "Last breath," and a word of encouragement, at the end of this step: the final round starts next. */
+  announceLast?: boolean;
 }
 
 export interface Timeline {
@@ -123,6 +127,7 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
   }
   push({ kind: 'guided', seconds: opts.outroSeconds ?? 10, round: 0, totalRounds: rounds, roundStart: false, stage: 'Rest', role: 'outro' });
 
+  markEncouragement(steps, t);
   return { exerciseId: exercise.id, variantId: variant.id, rounds, steps, totalSeconds: round1(t) };
 }
 
@@ -214,4 +219,23 @@ function clamp(n: number, lo: number, hi: number) {
 }
 function round1(n: number) {
   return Math.round(n * 10) / 10;
+}
+
+const ENCOURAGE_KINDS: PhaseKind[] = ['inhale', 'exhale', 'hold', 'holdEmpty'];
+
+/** Encouragement only at the quarter, half and three-quarter marks; the rest is just the count. */
+export function markEncouragement(steps: Step[], _total: number): void {
+  const last = steps.findIndex((st) => st.roundStart && st.round === st.totalRounds && !st.demo);
+  if (last > 0) steps[last - 1].announceLast = true;
+  // Quarters of the practice itself: from the first round to the end of the last (not the intro or demos).
+  const practice = steps.filter((st) => st.round >= 1 && !st.demo);
+  if (!practice.length) return;
+  const from = practice[0].start;
+  const to = practice[practice.length - 1].start + practice[practice.length - 1].seconds;
+  for (const q of [0.25, 0.5, 0.75]) {
+    const s = practice.find((st) => st.start >= from + q * (to - from) && ENCOURAGE_KINDS.includes(st.kind));
+    // Not right next to the "last breath" announcement.
+    const lastAt = last > 0 ? steps[last - 1].start : Infinity;
+    if (s && !s.announceLast && s.start < lastAt - 12 && !(last >= 0 && s.index >= last - 1)) s.encourage = true;
+  }
 }

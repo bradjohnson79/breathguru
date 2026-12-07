@@ -1,0 +1,32 @@
+{
+ "anadriya": [
+  {
+   "keys": [
+    "posture_chair_1",
+    "posture_chair_4",
+    "posture_chair_5"
+   ],
+   "prompt": "Meditating in a chair is perfectly fine, as long as your spine stays straight. <break time=\"1.5s\" /> Lift tall through the spine, so it stays straight and easy. <break time=\"1.5s\" /> For support, you can place a small cushion behind your lower back. Keep it low, so your chest and lungs stay free to breathe fully."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "posture_chair_1",
+    "posture_chair_4",
+    "posture_chair_5"
+   ],
+   "prompt": "Meditating in a chair is perfectly fine, as long as your spine stays straight. <break time=\"1.5s\" /> Lift tall through the spine, so it stays straight and easy. <break time=\"1.5s\" /> For support, you can place a small cushion behind your lower back. Keep it low, so your chest and lungs stay free to breathe fully."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "posture_chair_1",
+    "posture_chair_4",
+    "posture_chair_5"
+   ],
+   "prompt": "Meditating in a chair is perfectly fine, as long as your spine stays straight. <break time=\"1.5s\" /> Lift tall through the spine, so it stays straight and easy. <break time=\"1.5s\" /> For support, you can place a small cushion behind your lower back. Keep it low, so your chest and lungs stay free to breathe fully."
+  }
+ ]
+}

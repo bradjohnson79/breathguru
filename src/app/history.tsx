@@ -11,13 +11,13 @@ import { colors } from '../theme';
 
 export default function History() {
   const db = useSQLiteContext();
-  const { historyVersion } = useAppState();
+  const { historyVersion, profile } = useAppState();
   const [rows, setRows] = useState<SessionRecord[]>([]);
 
   useFocusEffect(
     useCallback(() => {
-      recentSessions(db, 100).then(setRows).catch(() => {});
-    }, [db, historyVersion]),
+      recentSessions(db, 100, profile?.id ?? null).then(setRows).catch(() => {});
+    }, [db, historyVersion, profile]),
   );
 
   return (
@@ -25,6 +25,7 @@ export default function History() {
       data={rows}
       keyExtractor={(r) => String(r.id)}
       contentContainerStyle={{ padding: 20, paddingBottom: 48 }}
+      ListHeaderComponent={profile ? <Text style={styles.who}>{profile.name}'s practice</Text> : undefined}
       ListEmptyComponent={<Text style={styles.empty}>Your completed practices will appear here.</Text>}
       renderItem={({ item }) => {
         const ex = getExercise(item.exercise_id);
@@ -60,6 +61,7 @@ export default function History() {
 }
 
 const styles = StyleSheet.create({
+  who: { color: colors.muted, fontSize: 14, fontWeight: '600', marginBottom: 4, textTransform: 'uppercase', letterSpacing: 1 },
   empty: { color: colors.faint, textAlign: 'center', marginTop: 48, fontSize: 15 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colors.border },
   dot: { width: 10, height: 10, borderRadius: 5, marginRight: 14 },

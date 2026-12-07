@@ -57,7 +57,7 @@ export const GURUS: Guru[] = [
       hold: ['Hold', 'Hold softly', 'Pause at the top'],
       holdEmpty: ['Rest empty', 'Pause', 'Rest here'],
       rapid: ['Begin the pumps. Strong and steady.', 'Here we go. Steady rhythm.'],
-      encouragement: ['Beautiful.', 'You are doing wonderfully.', 'Lovely and steady.', 'Feel that calm building.', 'Wonderful. Keep going.'],
+      encouragement: ['Beautiful.', 'You are doing wonderfully.', 'Lovely and steady.', 'Feel that calm building.', 'Wonderful. Keep going.', 'Soft shoulders. Soft face.', 'Just like that.', 'Let each breath be a gift.', 'You are right where you need to be.', 'So peaceful. Stay with me.', 'Your body knows the way.', 'Gentle and easy.'],
       lastRound: ['Last round.', 'One more round. Make it your best.'],
       complete: ['Beautifully done. Rest here and notice how you feel.', 'Well done. Carry this calm with you.'],
       demoSlow: ['Watch me first. Slow and easy.'],
@@ -82,7 +82,7 @@ export const GURUS: Guru[] = [
       hold: ['Kumbhaka. Hold.', 'Hold', 'Retain'],
       holdEmpty: ['Hold empty', 'Rest outside', 'Pause'],
       rapid: ['Begin. Let the belly work like bellows.', 'Begin. Strong, rhythmic, steady.'],
-      encouragement: ['Good.', 'Steady mind, steady breath.', 'Very good. The prana is flowing.', 'Stay with the breath.', 'Good. Remain a witness.'],
+      encouragement: ['Good.', 'Steady mind, steady breath.', 'Very good. The prana is flowing.', 'Stay with the breath.', 'Good. Remain a witness.', 'Excellent. Keep the spine tall.', 'Let the breath lead the mind.', 'Very good. Steady rhythm.', 'Prana rises. Stay focused.', 'The breath is your teacher.', 'Strong and calm.', 'Good. Nothing else to do.'],
       lastRound: ['Final round.', 'The last round. Full attention.'],
       complete: ['The practice is complete. Sit in silence and observe.', 'Hari Om. Rest now in the stillness you have made.'],
       demoSlow: ['First, observe. Slowly.'],
@@ -107,7 +107,7 @@ export const GURUS: Guru[] = [
       hold: ['Rest in stillness', 'Hold gently', 'Stillness'],
       holdEmpty: ['Rest in the space', 'Pause in emptiness', 'Simply rest'],
       rapid: ['Begin. Stay aware of each breath.', 'Begin, with steady awareness.'],
-      encouragement: ['Peaceful.', 'Gently. Just this breath.', 'If the mind wanders, smile and return.', 'Very good, friend.', 'Calm and present.'],
+      encouragement: ['Peaceful.', 'Gently. Just this breath.', 'If the mind wanders, smile and return.', 'Very good, friend.', 'Calm and present.', 'Breathing in, I am calm.', 'Let go a little more.', 'Each breath is new.', 'You are doing well, friend.', 'Rest in this moment.', 'No hurry. Only breathing.', 'Kind to yourself, always.'],
       lastRound: ['The final round.', 'One last round, fully present.'],
       complete: ['May you be peaceful. May you be happy. The practice is complete.', 'Rest here a moment. Notice the peace that is already within you.'],
       demoSlow: ['First, just watch. Slow and gentle.'],
@@ -150,14 +150,22 @@ export function joinSay(...parts: Utterance[]): Utterance {
 const NOSTRIL_WORD: Record<Nostril, string> = { left: 'left', right: 'right', both: '' };
 
 /** Builds the spoken cue for a breathing phase in a guru's voice. */
-export function phaseCue(guru: Guru, phase: Pick<BreathPhase, 'kind' | 'nostril' | 'mouth' | 'sound'>, seed: number): Utterance {
-  const base = sayLine(guru, phase.kind as keyof Guru['lines'], seed);
-  if (phase.kind === 'inhale' || phase.kind === 'exhale') {
-    if (phase.nostril && phase.nostril !== 'both') return { text: `${base.text}, ${NOSTRIL_WORD[phase.nostril]} nostril`, clips: [...base.clips, `mod_${phase.nostril}`] };
-    if (phase.sound === 'hum') return { text: `${base.text}, humming`, clips: [...base.clips, 'mod_hum'] };
-    if (phase.sound === 'om') return { text: 'Chant Om', clips: ['mod_om'] };
-    if (phase.mouth) return { text: `${base.text} through the mouth`, clips: [...base.clips, 'mod_mouth'] };
-  }
+const CUE_WORD: Record<'inhale' | 'exhale' | 'hold' | 'holdEmpty' | 'rapid', Utterance> = {
+  inhale: { text: 'In', clips: ['cue_in'] },
+  exhale: { text: 'Out', clips: ['cue_out'] },
+  hold: { text: 'Hold', clips: ['cue_hold'] },
+  holdEmpty: { text: 'Hold', clips: ['cue_hold'] },
+  rapid: { text: 'Begin', clips: [] },
+};
+
+/** The spoken phase cue: one word ("In", "Out", "Hold"), plus how to breathe when `detail` is set. */
+export function phaseCue(_guru: Guru, phase: Pick<BreathPhase, 'kind' | 'nostril' | 'mouth' | 'sound'>, detail = true): Utterance {
+  const base = CUE_WORD[phase.kind];
+  if (phase.kind === 'exhale' && phase.sound === 'om') return { text: 'Chant Om', clips: ['mod_om'] };
+  if (!detail || (phase.kind !== 'inhale' && phase.kind !== 'exhale')) return base;
+  if (phase.nostril && phase.nostril !== 'both') return { text: `${base.text}, ${NOSTRIL_WORD[phase.nostril]} nostril`, clips: [...base.clips, `mod_${phase.nostril}`] };
+  if (phase.sound === 'hum') return { text: `${base.text}, humming`, clips: [...base.clips, 'mod_hum'] };
+  if (phase.mouth) return { text: `${base.text}, through the mouth`, clips: [...base.clips, 'mod_mouth'] };
   return base;
 }
 

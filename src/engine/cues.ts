@@ -17,6 +17,14 @@ export interface Cue {
   skipIfBusy?: boolean;
 }
 
+/** Encouragement cycles through all of a guru's lines, so none repeats until every one has been said. */
+const encourageCursor: Record<string, number> = {};
+function nextEncouragement(guru: Guru): Utterance {
+  const i = encourageCursor[guru.id] ?? 0;
+  encourageCursor[guru.id] = i + 1;
+  return sayLine(guru, 'encouragement', i);
+}
+
 const COUNTED: Step['kind'][] = ['inhale', 'exhale', 'hold', 'holdEmpty'];
 
 /** Every spoken word and haptic tap for one step, in the guru's voice. */
@@ -35,15 +43,20 @@ export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[]
     return cues;
   }
 
-  let cue = phaseCue(guru, { ...step, kind: step.kind as Exclude<Step['kind'], 'guided'> }, seed);
-  if (step.roundStart && step.round > 1) {
-    if (step.round === step.totalRounds) cue = joinSay(sayLine(guru, 'lastRound', seed), cue);
-    else if (step.round % 2 === 0) cue = joinSay(sayLine(guru, 'encouragement', seed), cue);
-  }
+  // Just the cue word, then the count: "In... two, three, four". Nostril, hum and Om
+  // instructions are spoken on the first round only; the screen shows them every round.
+  let cue = phaseCue(guru, { ...step, kind: step.kind as Exclude<Step['kind'], 'guided'> }, step.round <= 1 || !!step.demo);
+  if (step.encourage) cue = joinSay(cue, nextEncouragement(guru));
   if (step.kind === 'rapid') cue = sayLine(guru, 'rapid', seed);
 
   const haptic = step.kind === 'inhale' ? 'inhale' : step.kind === 'exhale' ? 'exhale' : step.kind === 'rapid' ? 'beat' : 'hold';
   cues.push({ at: 0, say: cue, haptic, interrupt: true });
+
+  if (step.announceLast) {
+    // Ends just before the final round's first "In".
+    const say = joinSay({ text: 'Last breath', clips: ['cue_last'] }, nextEncouragement(guru));
+    cues.push({ at: Math.max(0.5, step.seconds - 3.2), say, interrupt: true });
+  }
 
   if (step.kind === 'rapid' && step.beats && step.beatSeconds) {
     for (let b = 1; b < step.beats; b++) {
@@ -51,7 +64,7 @@ export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[]
       cues.push({ at: b * step.beatSeconds, haptic: 'beat', say, skipIfBusy: true });
     }
   } else if (opts.counting && COUNTED.includes(step.kind) && step.seconds >= 3 && step.sound !== 'hum' && step.sound !== 'om') {
-    // "Breathe in ... two ... three ... four"
+    // "In ... two ... three ... four"
     // Long holds (over 16 s) count only the tens, so the guru isn't talking through the whole hold.
     const n = Math.floor(step.seconds);
     for (let s = 1; s < n; s++) if (n <= 16 || (s + 1) % 10 === 0) cues.push({ at: s, say: sayCount(s + 1), skipIfBusy: true });

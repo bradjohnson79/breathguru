@@ -29,6 +29,7 @@ export default function RootLayout() {
             <Stack.Screen name="gurus" options={{ title: 'Choose your guru', presentation: 'modal' }} />
             <Stack.Screen name="settings" options={{ title: 'Settings' }} />
             <Stack.Screen name="history" options={{ title: 'Your practice' }} />
+            <Stack.Screen name="profiles" options={{ title: 'Profiles', presentation: 'modal' }} />
           </Stack>
         </AppStateProvider>
       </SQLiteProvider>

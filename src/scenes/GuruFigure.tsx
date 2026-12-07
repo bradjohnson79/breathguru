@@ -179,6 +179,11 @@ function PostureProps({ refs }: { refs: Partial<Record<PostureProp, THREE.Group 
           <boxGeometry args={[0.48, 0.42, 0.04]} />
           <meshStandardMaterial color={wood} roughness={0.7} />
         </mesh>
+        {/* Small lumbar cushion: low on the back, so the chest stays free. */}
+        <mesh position={[0, 0.6, -0.13]} scale={[1, 0.55, 0.5]}>
+          <sphereGeometry args={[0.17, 20, 14]} />
+          <meshStandardMaterial color={cloth} roughness={0.95} />
+        </mesh>
       </group>
       <group ref={(g) => { refs.cushion = g; }} visible={false}>
         <mesh position={[0, 0.14, -0.02]}>

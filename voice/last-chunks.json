@@ -1,0 +1,26 @@
+{
+ "anadriya": [
+  {
+   "keys": [
+    "cue_last"
+   ],
+   "prompt": "Last breath."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "cue_last"
+   ],
+   "prompt": "Last breath."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "cue_last"
+   ],
+   "prompt": "Last breath."
+  }
+ ]
+}

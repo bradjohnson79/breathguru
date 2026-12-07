@@ -54,7 +54,7 @@ export default function Session() {
   const exercise = getExercise(params.id);
   const db = useSQLiteContext();
   const insets = useSafeAreaInsets();
-  const { guru, settings, bumpHistory } = useAppState();
+  const { guru, settings, bumpHistory, profile } = useAppState();
   const startedAt = useRef(Date.now());
   const saved = useRef(false);
   const [complete, setComplete] = useState(false);
@@ -85,11 +85,12 @@ export default function Session() {
         hr_end: hr?.end ?? null,
         hr_min: hr?.min ?? null,
         hr_avg: hr?.avg ?? null,
+        profile_id: profile?.id ?? null,
       })
         .then(bumpHistory)
         .catch((e) => console.warn('recordSession failed', e));
     },
-    [db, exercise, guru.id, timeline, bumpHistory],
+    [db, exercise, guru.id, timeline, bumpHistory, profile],
   );
 
   const heartRef = useRef<ReturnType<typeof useHeartCoach> | null>(null);

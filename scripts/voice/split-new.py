@@ -26,7 +26,7 @@ for g, cs in chunks.items():
             if len(inner) < n-1: continue
             ranked = sorted(inner, key=lambda x: x[1]-x[0], reverse=True)
             chosen = sorted(ranked[:n-1]); rest = ranked[n-1:]
-            minc = min(e-s for s,e in chosen); maxr = max([e-s for s,e in rest] or [0])
+            minc = min([e-s for s,e in chosen] or [9]); maxr = max([e-s for s,e in rest] or [0])
             start = ss[0][1] if ss and ss[0][0] <= 0.05 else 0.0
             end = ss[-1][0] if ss and ss[-1][1] >= dur - 0.05 else dur
             b = [start]+[x for s,e in chosen for x in (s,e)]+[end]

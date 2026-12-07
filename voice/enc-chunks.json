@@ -1,0 +1,44 @@
+{
+ "anadriya": [
+  {
+   "keys": [
+    "encouragement_5",
+    "encouragement_6",
+    "encouragement_7",
+    "encouragement_8",
+    "encouragement_9",
+    "encouragement_10",
+    "encouragement_11"
+   ],
+   "prompt": "Soft shoulders. Soft face. <break time=\"1.5s\" /> Just like that. <break time=\"1.5s\" /> Let each breath be a gift. <break time=\"1.5s\" /> You are right where you need to be. <break time=\"1.5s\" /> So peaceful. Stay with me. <break time=\"1.5s\" /> Your body knows the way. <break time=\"1.5s\" /> Gentle and easy."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "encouragement_5",
+    "encouragement_6",
+    "encouragement_7",
+    "encouragement_8",
+    "encouragement_9",
+    "encouragement_10",
+    "encouragement_11"
+   ],
+   "prompt": "Excellent. Keep the spine tall. <break time=\"1.5s\" /> Let the breath lead the mind. <break time=\"1.5s\" /> Very good. Steady rhythm. <break time=\"1.5s\" /> Prana rises. Stay focused. <break time=\"1.5s\" /> The breath is your teacher. <break time=\"1.5s\" /> Strong and calm. <break time=\"1.5s\" /> Good. Nothing else to do."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "encouragement_5",
+    "encouragement_6",
+    "encouragement_7",
+    "encouragement_8",
+    "encouragement_9",
+    "encouragement_10",
+    "encouragement_11"
+   ],
+   "prompt": "Breathing in, I am calm. <break time=\"1.5s\" /> Let go a little more. <break time=\"1.5s\" /> Each breath is new. <break time=\"1.5s\" /> You are doing well, friend. <break time=\"1.5s\" /> Rest in this moment. <break time=\"1.5s\" /> No hurry. Only breathing. <break time=\"1.5s\" /> Kind to yourself, always."
+  }
+ ]
+}
