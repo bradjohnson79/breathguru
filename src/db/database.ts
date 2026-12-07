@@ -6,7 +6,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 export const DATABASE_NAME = 'breathguru.db';
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 export async function migrate(db: SQLiteDatabase): Promise<void> {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
@@ -39,6 +39,16 @@ export async function migrate(db: SQLiteDatabase): Promise<void> {
     `);
     version = 1;
   }
+  if (version === 1) {
+    // Heart rate from a Bluetooth monitor, when one was connected (beats per minute).
+    await db.execAsync(`
+      ALTER TABLE sessions ADD COLUMN hr_start INTEGER;
+      ALTER TABLE sessions ADD COLUMN hr_end INTEGER;
+      ALTER TABLE sessions ADD COLUMN hr_min INTEGER;
+      ALTER TABLE sessions ADD COLUMN hr_avg INTEGER;
+    `);
+    version = 2;
+  }
   await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION}`);
 }
 
@@ -53,15 +63,18 @@ export interface Settings {
   acceptedNotice: boolean;
   /** The breath level the user practises at; each practice opens on that level's cycle. */
   level: 'beginner' | 'intermediate' | 'advanced';
+  /** The paired heart monitor ('' for none, 'sim' for the simulated one); reconnected when a session starts. */
+  hrDevice: string;
 }
 
-export const DEFAULT_SETTINGS: Settings = { guruId: 'anadriya', voice: true, counting: true, haptics: true, acceptedNotice: false, level: 'beginner' };
+export const DEFAULT_SETTINGS: Settings = { guruId: 'anadriya', voice: true, counting: true, haptics: true, acceptedNotice: false, level: 'beginner', hrDevice: '' };
 
 export async function loadSettings(db: SQLiteDatabase): Promise<Settings> {
   const rows = await db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings');
   const s: Settings = { ...DEFAULT_SETTINGS };
   for (const { key, value } of rows) {
     if (key === 'guruId') s.guruId = value;
+    else if (key === 'hrDevice') s.hrDevice = value;
     else if (key === 'level' && (value === 'beginner' || value === 'intermediate' || value === 'advanced')) s.level = value;
     else if (key in s) (s as unknown as Record<string, boolean>)[key] = value === '1';
   }
@@ -97,13 +110,19 @@ export interface SessionRecord {
   rounds_completed: number;
   rounds_planned: number;
   completed: number;
+  hr_start?: number | null;
+  hr_end?: number | null;
+  hr_min?: number | null;
+  hr_avg?: number | null;
 }
 
 export async function recordSession(db: SQLiteDatabase, s: Omit<SessionRecord, 'id'>): Promise<void> {
   await db.runAsync(
-    `INSERT INTO sessions (exercise_id, variant_id, guru_id, started_at, duration_seconds, rounds_completed, rounds_planned, completed)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [s.exercise_id, s.variant_id, s.guru_id, s.started_at, s.duration_seconds, s.rounds_completed, s.rounds_planned, s.completed],
+    `INSERT INTO sessions (exercise_id, variant_id, guru_id, started_at, duration_seconds, rounds_completed, rounds_planned, completed,
+       hr_start, hr_end, hr_min, hr_avg)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [s.exercise_id, s.variant_id, s.guru_id, s.started_at, s.duration_seconds, s.rounds_completed, s.rounds_planned, s.completed,
+     s.hr_start ?? null, s.hr_end ?? null, s.hr_min ?? null, s.hr_avg ?? null],
   );
 }
 

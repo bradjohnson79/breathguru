@@ -1,4 +1,5 @@
 import { GURUS, type Guru } from './gurus';
+import { HEART_LINES } from './heartLines';
 import { POSTURES, postureClipKeys } from './postures';
 
 // The full spoken script for every guru: each line has a stable key, and the
@@ -43,6 +44,8 @@ export function scriptFor(guru: Guru): ScriptLine[] {
     const keys = postureClipKeys(lesson).flat();
     lesson.segments.flatMap((s) => s.lines).forEach((text, i) => out.push({ key: keys[i], text }));
   }
+  // Heart monitor remarks: also shared words.
+  for (const [k, text] of Object.entries(HEART_LINES)) out.push({ key: `hr_${k}`, text });
   return out;
 }
 

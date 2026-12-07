@@ -29,7 +29,15 @@
     "backgroundColor": "#0B0A1A",
     "plugins": [
       "expo-router",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "Breath Guru connects to your Bluetooth heart rate monitor so your guru can follow your heartbeat during practice."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false

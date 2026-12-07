@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { HEALTH_NOTICE } from '../components/HealthNotice';
+import { HeartMonitorCard } from '../components/HeartMonitorCard';
 import { Card, SectionTitle } from '../components/ui';
 import type { Settings } from '../db/database';
 import { useAppState } from '../state/AppState';
@@ -29,6 +30,9 @@ export default function SettingsScreen() {
           </View>
         ))}
       </Card>
+
+      <SectionTitle>Heart rate monitor</SectionTitle>
+      <HeartMonitorCard />
 
       <SectionTitle>Your data</SectionTitle>
       <Card>

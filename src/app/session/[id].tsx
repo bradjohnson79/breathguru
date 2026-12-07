@@ -1,8 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useKeepAwake } from 'expo-keep-awake';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, Emblem } from '../../components/ui';
@@ -12,6 +12,9 @@ import { buildTimeline, formatDuration, type Step } from '../../engine/timeline'
 import { currentGuidedLine, useBreathSession } from '../../engine/useBreathSession';
 import { speakAs } from '../../engine/voice';
 import { BreathCounter } from '../../components/BreathCounter';
+import { HEART } from '../../components/HeartMonitorCard';
+import { heartMonitor, useHeartMonitor } from '../../engine/hr/monitor';
+import { useHeartCoach } from '../../engine/hr/useHeartCoach';
 import { sayLine } from '../../data/gurus';
 import type { GuruLive } from '../../scenes/GuruFigure';
 import { JourneyScene } from '../../scenes/JourneyScene';
@@ -68,6 +71,7 @@ export default function Session() {
     (seconds: number, roundsDone: number, completed: boolean) => {
       if (saved.current || !exercise || seconds < 20) return;
       saved.current = true;
+      const hr = heartRef.current?.summary();
       recordSession(db, {
         exercise_id: exercise.id,
         variant_id: timeline.variantId ?? null,
@@ -77,6 +81,10 @@ export default function Session() {
         rounds_completed: roundsDone,
         rounds_planned: timeline.rounds,
         completed: completed ? 1 : 0,
+        hr_start: hr?.start ?? null,
+        hr_end: hr?.end ?? null,
+        hr_min: hr?.min ?? null,
+        hr_avg: hr?.avg ?? null,
       })
         .then(bumpHistory)
         .catch((e) => console.warn('recordSession failed', e));
@@ -84,11 +92,23 @@ export default function Session() {
     [db, exercise, guru.id, timeline, bumpHistory],
   );
 
+  const heartRef = useRef<ReturnType<typeof useHeartCoach> | null>(null);
   const session = useBreathSession(timeline, guru, settings, (secs, rounds) => {
     save(secs, rounds, true);
+    heartRef.current?.closing();
     setComplete(true);
   });
   const { state, paused } = session;
+  const heart = useHeartCoach(session.sample, guru, settings.voice, paused);
+  heartRef.current = heart;
+  const monitor = useHeartMonitor();
+  // Reconnect the paired monitor. (A browser only connects from a tap, in Settings.)
+  useEffect(() => {
+    if (heartMonitor.get().status !== 'off' || !settings.hrDevice) return;
+    if (settings.hrDevice === 'sim') heartMonitor.connectSimulated();
+    else if (Platform.OS !== 'web') heartMonitor.connect(settings.hrDevice);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Tapping the guru: a smile, an aura flare, and a word of encouragement.
   const onGuruTap = () => {
     if (settings.voice) speakAs(guru, sayLine(guru, 'encouragement', tapCount.current++ + 3));
@@ -136,7 +156,19 @@ export default function Session() {
             </Text>
           )}
         </View>
-        <View style={{ width: 24 }} />
+        {monitor.status === 'connected' && monitor.bpm != null ? (
+          <View style={styles.hrChip} accessibilityLabel={`Heart rate ${monitor.bpm} beats per minute`}>
+            <Text style={[styles.hrHeart, { transform: [{ scale: 0.9 + 0.25 * Math.max(0, Math.sin((state.elapsed * monitor.bpm * Math.PI) / 60)) ** 8 }] }]}>♥</Text>
+            <Text style={styles.hrBpm}>{monitor.bpm}</Text>
+          </View>
+        ) : monitor.status === 'reconnecting' || monitor.status === 'connecting' ? (
+          <View style={styles.hrChip}>
+            <Text style={[styles.hrHeart, { opacity: 0.4 }]}>♥</Text>
+            <Text style={[styles.hrBpm, { opacity: 0.5 }]}>…</Text>
+          </View>
+        ) : (
+          <View style={{ width: 24 }} />
+        )}
       </View>
 
       <View style={[styles.bottom, { paddingBottom: insets.bottom + 20 }]} pointerEvents="box-none">
@@ -175,6 +207,14 @@ export default function Session() {
               {formatDuration(timeline.totalSeconds)} of {exercise.name}
               {timeline.rounds ? ` · ${timeline.rounds} rounds` : ''}
             </Text>
+            {(() => {
+              const hr = heart.summary();
+              return hr ? (
+                <Text style={styles.doneHeart}>
+                  ♥ {hr.start} → {hr.end} bpm · lowest {hr.min}
+                </Text>
+              ) : null;
+            })()}
             <Text style={[styles.doneQuote, { color: accent }]}>“{guru.lines.complete[0]}”</Text>
             <Button label="Done" color={accent} onPress={() => router.back()} style={{ marginTop: 20 }} />
           </View>
@@ -205,5 +245,9 @@ const styles = StyleSheet.create({
   summary: { backgroundColor: 'rgba(11,10,26,0.82)', borderRadius: 24, padding: 24, borderWidth: 1, borderColor: colors.border },
   doneTitle: { color: colors.text, fontSize: 26, fontWeight: '800', textAlign: 'center' },
   doneText: { color: colors.muted, fontSize: 15, textAlign: 'center', marginTop: 8 },
+  doneHeart: { color: HEART, fontSize: 16, textAlign: 'center', marginTop: 10, fontVariant: ['tabular-nums'] },
+  hrChip: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(11,10,26,0.55)', borderRadius: 16, paddingHorizontal: 10, paddingVertical: 4 },
+  hrHeart: { color: HEART, fontSize: 16, marginRight: 5 },
+  hrBpm: { color: colors.text, fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'] },
   doneQuote: { fontSize: 17, lineHeight: 24, textAlign: 'center', marginTop: 16, fontStyle: 'italic' },
 });

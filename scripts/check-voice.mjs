@@ -8,12 +8,14 @@ import { EXERCISES } from './src/data/index.ts';
 import { GURUS } from './src/data/gurus.ts';
 import { buildTimeline } from './src/engine/timeline.ts';
 import { cuesForStep } from './src/engine/cues.ts';
+import { HEART_LINES } from './src/data/heartLines.ts';
 const need = new Set();
 for (const g of GURUS) for (const ex of EXERCISES) for (const v of ex.variants ?? [undefined]) {
   const tl = buildTimeline(ex, { variantId: v?.id, rounds: v?.maxRounds ?? 1 });
   for (const st of tl.steps) for (const c of cuesForStep(st, g, { voice: true, counting: true, haptics: false }))
     for (const k of c.say?.clips ?? []) need.add(g.id + '/' + k);
 }
+for (const g of GURUS) for (const k of Object.keys(HEART_LINES)) need.add(g.id + '/hr_' + k);
 export default [...need];
 `;
 const out = await build({ stdin: { contents: entry, resolveDir: process.cwd(), loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' });

@@ -1,7 +1,10 @@
-# Splits the posture batches (voice/raw/post_<guru>_<i><take>.mp3) into one clip per line
+# Splits new batches (e.g. voice/raw/post_<guru>_<i><take>.mp3) into one clip per line
 # and merges their lip-sync envelopes into voice/envelopes.json. Run from the repo root.
-import json, subprocess, re, os, numpy as np
-chunks = json.load(open('voice/posture-chunks.json'))
+import json, subprocess, re, os, sys, numpy as np
+# Usage: python3 scripts/voice/split-new.py <name>  (reads voice/<name>-chunks.json and voice/raw/<prefix>_<guru>_<i><take>.mp3)
+NAME = sys.argv[1] if len(sys.argv) > 1 else 'posture'
+RAW = {'posture': 'post'}.get(NAME, NAME)
+chunks = json.load(open(f'voice/{NAME}-chunks.json'))
 FORCE = {}  # e.g. {'anadriya_3': 'a'} to pin a take
 def sil(path):
     out = subprocess.run(['ffmpeg','-hide_banner','-i',path,'-af','silencedetect=noise=-42dB:d=0.2','-f','null','-'],capture_output=True,text=True).stderr
@@ -17,7 +20,7 @@ for g, cs in chunks.items():
     for i, c in enumerate(cs):
         n = len(c['keys']); best = None
         for take in FORCE.get(f'{g}_{i}', 'ab'):
-            path = f'voice/raw/post_{g}_{i}{take}.mp3'
+            path = f'voice/raw/{RAW}_{g}_{i}{take}.mp3'
             dur, ss = sil(path)
             inner = [(s,e) for s,e in ss if s > 0.05 and e < dur - 0.05]
             if len(inner) < n-1: continue

@@ -1,0 +1,47 @@
+{
+ "anadriya": [
+  {
+   "keys": [
+    "hr_connected",
+    "hr_settling",
+    "hr_calm",
+    "hr_high",
+    "hr_rapid",
+    "hr_rest",
+    "hr_lost",
+    "hr_complete"
+   ],
+   "prompt": "I can feel your heartbeat now. We will listen to it together. <break time=\"1.5s\" /> Your heart is beginning to slow. Beautiful. <break time=\"1.5s\" /> Your heart has settled into calm. Stay with this. <break time=\"1.5s\" /> Your heart is working a little hard. Soften, and lengthen the exhale. <break time=\"1.5s\" /> Your heart rises with this practice. That is natural. <break time=\"1.5s\" /> Your heart rate is high. Pause, and breathe normally until it settles. <break time=\"1.5s\" /> I have lost your heart monitor. Keep breathing. I am still with you. <break time=\"1.5s\" /> See how your heart has softened since we began."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "hr_connected",
+    "hr_settling",
+    "hr_calm",
+    "hr_high",
+    "hr_rapid",
+    "hr_rest",
+    "hr_lost",
+    "hr_complete"
+   ],
+   "prompt": "I can feel your heartbeat now. We will listen to it together. <break time=\"1.5s\" /> Your heart is beginning to slow. Beautiful. <break time=\"1.5s\" /> Your heart has settled into calm. Stay with this. <break time=\"1.5s\" /> Your heart is working a little hard. Soften, and lengthen the exhale. <break time=\"1.5s\" /> Your heart rises with this practice. That is natural. <break time=\"1.5s\" /> Your heart rate is high. Pause, and breathe normally until it settles. <break time=\"1.5s\" /> I have lost your heart monitor. Keep breathing. I am still with you. <break time=\"1.5s\" /> See how your heart has softened since we began."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "hr_connected",
+    "hr_settling",
+    "hr_calm",
+    "hr_high",
+    "hr_rapid",
+    "hr_rest",
+    "hr_lost",
+    "hr_complete"
+   ],
+   "prompt": "I can feel your heartbeat now. We will listen to it together. <break time=\"1.5s\" /> Your heart is beginning to slow. Beautiful. <break time=\"1.5s\" /> Your heart has settled into calm. Stay with this. <break time=\"1.5s\" /> Your heart is working a little hard. Soften, and lengthen the exhale. <break time=\"1.5s\" /> Your heart rises with this practice. That is natural. <break time=\"1.5s\" /> Your heart rate is high. Pause, and breathe normally until it settles. <break time=\"1.5s\" /> I have lost your heart monitor. Keep breathing. I am still with you. <break time=\"1.5s\" /> See how your heart has softened since we began."
+  }
+ ]
+}
