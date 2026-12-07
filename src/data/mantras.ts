@@ -132,7 +132,7 @@ export const MANTRAS: PostureLesson[] = SPECS.map((m) => {
     benefits: ['Steadies attention', 'Lengthens and slows the exhale'],
     technique: [m.how, ...m.sounds, m.whole, m.why, m.overTime, m.feeling],
     segments: [
-      seg('Meaning', [m.intro], Math.max(9, fit([m.intro]))),
+      { ...seg('Meaning', [m.intro], Math.max(9, fit([m.intro]))), bell: true },
       seg('How', [m.how], fit([m.how])),
       ...m.sounds.map((s) => seg('Listen', [s], 4.5)),
       seg('Slowly', [m.whole], chant + 1),
@@ -140,8 +140,8 @@ export const MANTRAS: PostureLesson[] = SPECS.map((m) => {
       seg('Over time', [m.overTime], fit([m.overTime])),
       seg('When', [m.feeling], fit([m.feeling])),
       seg('Together', [TOGETHER], 3),
-      ...Array.from({ length: m.chants }, () => seg('Chant', [m.whole], chant + 3)),
-      seg('Silence', [m.close], 14),
+      ...Array.from({ length: m.chants }, () => ({ ...seg('Chant', [m.whole], chant + 3), bell: true })),
+      { ...seg('Silence', [m.close], 14), bell: true },
     ],
   };
 });

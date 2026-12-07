@@ -15,6 +15,8 @@ export interface Cue {
   interrupt?: boolean;
   /** Drop it if the guru is still talking (counts), so a count is never late. */
   skipIfBusy?: boolean;
+  /** Strike the singing bowl. */
+  bell?: boolean;
 }
 
 /** Encouragement cycles through all of a guru's lines, so none repeats until every one has been said. */
@@ -32,6 +34,7 @@ export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[]
   const cues: Cue[] = [];
   const seed = step.index * 7 + step.round;
 
+  if (step.bell) cues.push({ at: 0, bell: true });
   if (step.kind === 'guided') {
     let lines: Utterance[] = (step.lines ?? []).map((text, i) => ({ text, clips: step.clipKeys?.[i] ? [step.clipKeys[i]] : [] }));
     if (step.role === 'intro') lines = [sayLine(guru, 'welcome', seed), sayLine(guru, 'begin', seed)];
