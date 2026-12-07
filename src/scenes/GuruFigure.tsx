@@ -2,7 +2,9 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
-import { breathe, buildGuruCharacter, pose, setAura, setFace, type Expression } from '../characters';
+import { breathe, buildGuruCharacter, pose, setAura, setFace, type Expression, type PoseName } from '../characters';
+import { poseBlend } from '../characters/blend';
+import type { PostureProp } from '../data/types';
 import type { SessionState } from '../engine/timeline';
 import { voiceState } from '../engine/voice';
 
@@ -38,6 +40,8 @@ const DRAG_SPEED = 0.012;
 export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale = 1, turntable, onTap, speaks = true, technique, lag = 0 }: Props) {
   const pump = useRef(0);
   const side = useRef(0);
+  const posture = useRef<{ from: PoseName; to: PoseName; at: number }>({ from: 'lotus', to: 'lotus', at: -99 });
+  const props = useRef<Partial<Record<PostureProp, THREE.Group | null>>>({});
   const c = useMemo(() => buildGuruCharacter(guruId), [guruId]);
   const holder = useRef<THREE.Group>(null);
   const yaw = useRef(0);
@@ -74,7 +78,23 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
     c.pump = pump.current;
     c.nadiSide = side.current;
     const bellowsActive = technique === 'bellows' && pump.current > 0.02;
-    pose(c, bellowsActive ? 'bellows' : nostrilPractice || (technique === 'nadi' && !!step && step.kind !== 'guided') ? 'nadi' : 'lotus');
+    if (step?.pose) {
+      // Posture lessons: glide from the last posture into this one over a couple of seconds.
+      const target: PoseName = step.pose;
+      const p = posture.current;
+      if (p.at < 0) Object.assign(p, { from: target, to: target, at: t });
+      else if (target !== p.to) Object.assign(p, { from: p.to, to: target, at: t });
+      // Getting down to the floor or back up goes through a seated posture, like a person would.
+      const via = (p.from === 'standing' && p.to === 'savasana') || (p.from === 'savasana' && p.to === 'standing') ? 'sukhasana' : null;
+      if (via) {
+        const u = Math.min(1, (t - p.at) / 4.2);
+        if (u < 0.5) poseBlend(c, p.from, via, u * 2);
+        else poseBlend(c, via, p.to, (u - 0.5) * 2);
+      } else poseBlend(c, p.from, p.to, Math.min(1, (t - p.at) / 2.4));
+    } else {
+      pose(c, bellowsActive ? 'bellows' : nostrilPractice || (technique === 'nadi' && !!step && step.kind !== 'guided') ? 'nadi' : 'lotus');
+    }
+    for (const [k, g] of Object.entries(props.current)) if (g) g.visible = step?.prop === k;
     const deep = kind === 'rapid' ? 1.2 : 1.7;
     breathe(c, t, { b: breath.current, depth: deep });
 
@@ -122,6 +142,7 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
     <group position={position} scale={scale}>
       <group ref={holder}>
         <primitive object={c.root} />
+        <PostureProps refs={props.current} />
       </group>
       {/* Invisible touch target around the guru, so dragging works anywhere near them. */}
       <mesh position={[0, 0.55, 0.3]} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp}>
@@ -134,4 +155,55 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
 
 function wrapAngle(a: number) {
   return Math.atan2(Math.sin(a), Math.cos(a));
+}
+
+const wood = '#7a5236';
+const cloth = '#5a3a7a';
+
+/** Chair, cushion, bench and mat for the posture lessons, in the character's own space. */
+function PostureProps({ refs }: { refs: Partial<Record<PostureProp, THREE.Group | null>> }) {
+  return (
+    <>
+      <group ref={(g) => { refs.chair = g; }} visible={false}>
+        <mesh position={[0, 0.44, 0.02]}>
+          <boxGeometry args={[0.48, 0.05, 0.46]} />
+          <meshStandardMaterial color={wood} roughness={0.7} />
+        </mesh>
+        {[[-0.21, -0.19], [0.21, -0.19], [-0.21, 0.23], [0.21, 0.23]].map(([x, z]) => (
+          <mesh key={`${x}${z}`} position={[x, 0.21, z]}>
+            <cylinderGeometry args={[0.022, 0.022, 0.44, 8]} />
+            <meshStandardMaterial color={wood} roughness={0.7} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0.78, -0.2]}>
+          <boxGeometry args={[0.48, 0.42, 0.04]} />
+          <meshStandardMaterial color={wood} roughness={0.7} />
+        </mesh>
+      </group>
+      <group ref={(g) => { refs.cushion = g; }} visible={false}>
+        <mesh position={[0, 0.14, -0.02]}>
+          <cylinderGeometry args={[0.26, 0.28, 0.13, 28]} />
+          <meshStandardMaterial color={cloth} roughness={0.95} />
+        </mesh>
+      </group>
+      <group ref={(g) => { refs.bench = g; }} visible={false}>
+        <mesh position={[0, 0.26, -0.06]}>
+          <boxGeometry args={[0.36, 0.04, 0.18]} />
+          <meshStandardMaterial color={wood} roughness={0.7} />
+        </mesh>
+        {[-0.15, 0.15].map((x) => (
+          <mesh key={x} position={[x, 0.13, -0.06]}>
+            <boxGeometry args={[0.03, 0.24, 0.16]} />
+            <meshStandardMaterial color={wood} roughness={0.7} />
+          </mesh>
+        ))}
+      </group>
+      <group ref={(g) => { refs.mat = g; }} visible={false}>
+        <mesh position={[0.1, 0.01, 0]}>
+          <boxGeometry args={[1.95, 0.02, 0.62]} />
+          <meshStandardMaterial color="#3d7a6a" roughness={0.9} />
+        </mesh>
+      </group>
+    </>
+  );
 }

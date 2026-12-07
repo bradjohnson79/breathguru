@@ -782,6 +782,72 @@ export function pose(c, name, w = 1) {
     }
     c.j.head.rotation.set(0.05, 0, 0);
   }
+  if (name === 'standing') {
+    // Tadasana: tall, feet hip-width, arms long by the sides, palms forward
+    c.j.hipR.rotation.z = -0.03; c.j.hipL.rotation.z = 0.03;
+    c.j.shR.rotation.set(0, 0, -0.12); c.j.shL.rotation.set(0, 0, 0.12);
+    c.j.elR.rotation.set(-0.08, 0, 0); c.j.elL.rotation.set(-0.08, 0, 0);
+    c.j.wrR.rotation.set(0, -0.5, 0); c.j.wrL.rotation.set(0, 0.5, 0);
+    c.j.head.rotation.set(0, 0, 0);
+  }
+  if (name === 'chair' || name === 'seiza' || name === 'sukhasana' || name === 'savasana') {
+    if (c.j.pleat) c.j.pleat.visible = false;
+    const down = new THREE.Vector3(0, -1, 0), q = new THREE.Quaternion(), qi = new THREE.Quaternion(), v = new THREE.Vector3();
+    const aim = (j, dir, parentQ) => { q.setFromUnitVectors(down, v.copy(dir).normalize()); if (parentQ) { qi.copy(parentQ).invert(); j.quaternion.copy(qi.multiply(q)); } else j.quaternion.copy(q); return q.clone(); };
+    const handsOnThighs = (drop) => {
+      for (const [k, sx] of [['R', -1], ['L', 1]]) {
+        const sq = aim(c.j['sh' + k], new THREE.Vector3(sx * 0.1, -0.95, 0.22));
+        aim(c.j['el' + k], new THREE.Vector3(sx * 0.04, -drop, 0.85), sq);
+        c.j['wr' + k].rotation.set(-0.2, sx * 0.5, 0);
+      }
+    };
+    if (name === 'chair') {
+      // Upright on the front half of a chair: thighs level, shins straight down, feet flat
+      c.j.hips.position.y = 0.5;
+      for (const [k, sx] of [['R', -1], ['L', 1]]) {
+        const hq = aim(c.j['hip' + k], new THREE.Vector3(sx * 0.12, -0.04, 1));
+        aim(c.j['kn' + k], new THREE.Vector3(sx * 0.02, -1, 0.02), hq);
+        c.j['an' + k].rotation.set(0, 0, 0);
+      }
+      handsOnThighs(0.5);
+    }
+    if (name === 'seiza') {
+      // Kneeling, sitting back on a cushion between the heels: shins on the floor, tops of the feet down
+      c.j.hips.position.y = 0.38;
+      for (const [k, sx] of [['R', -1], ['L', 1]]) {
+        const hq = aim(c.j['hip' + k], new THREE.Vector3(sx * 0.1, -0.55, 1));
+        aim(c.j['kn' + k], new THREE.Vector3(sx * 0.02, -0.12, -1), hq);
+        c.j['an' + k].rotation.set(1.1, 0, 0);
+      }
+      handsOnThighs(0.75);
+    }
+    if (name === 'sukhasana') {
+      // Easy cross-legged on a cushion: hips a little higher than the knees, shins loosely crossed
+      c.j.hips.position.y = 0.3;
+      for (const [k, sx] of [['R', -1], ['L', 1]]) {
+        const hq = aim(c.j['hip' + k], new THREE.Vector3(sx * 0.7, -0.2, 0.68));
+        aim(c.j['kn' + k], new THREE.Vector3(-sx * 0.9, k === 'L' ? -0.02 : -0.1, 0.35), hq);
+        c.j['an' + k].rotation.set(-0.8, 0, sx * 0.3);
+        const sq = aim(c.j['sh' + k], new THREE.Vector3(sx * 0.22, -0.85, 0.4));
+        aim(c.j['el' + k], new THREE.Vector3(sx * 0.2, -0.45, 0.85), sq);
+        c.j['wr' + k].rotation.set(-0.3, sx * 0.6, sx * -0.2);
+      }
+      c.j.head.rotation.set(0.04, 0, 0);
+    }
+    if (name === 'savasana') {
+      // Lying on the back, head to the left of the screen, arms a little away from the body, palms up
+      c.j.hips.position.y = 0.12;
+      const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+      const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
+      c.j.hips.quaternion.copy(qy.multiply(qx));
+      c.j.hipR.rotation.set(0, 0, -0.08); c.j.hipL.rotation.set(0, 0, 0.08);
+      c.j.anR.rotation.set(0, 0, -0.3); c.j.anL.rotation.set(0, 0, 0.3);
+      c.j.shR.rotation.set(0, 0, -0.35); c.j.shL.rotation.set(0, 0, 0.35);
+      c.j.elR.rotation.set(0, 0, 0); c.j.elL.rotation.set(0, 0, 0);
+      c.j.wrR.rotation.set(0, -1.6, 0); c.j.wrL.rotation.set(0, 1.6, 0);
+      c.j.head.rotation.set(0, 0, 0);
+    }
+  }
   if (name === 'lotus' || name === 'nadi' || name === 'bellows') {
     if (c.j.pleat) c.j.pleat.visible = false; // dhoti front pleats would hang through the crossed legs
     // seated padmasana: hips on the floor, thighs out and forward, shins crossed, hands resting on the knees in jnana mudra

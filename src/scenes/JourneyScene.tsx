@@ -21,7 +21,19 @@ export interface JourneySceneProps {
   onGuruTap?: () => void;
   /** All three gurus demonstrate together (Bellows, alternate nostril). */
   technique?: 'bellows' | 'nadi';
+  /** Posture lesson: no lotus seat; the guru stands, sits or lies on a simple platform. */
+  lesson?: boolean;
 }
+
+// Camera framing per posture: [look-at height, camera height, distance]
+const FRAMING: Record<string, [number, number, number]> = {
+  standing: [0.3, 1.1, 5.2],
+  chair: [0.15, 0.95, 4.6],
+  sukhasana: [0.0, 0.85, 4.1],
+  seiza: [0.02, 0.85, 4.1],
+  lotus: [0.0, 0.85, 4.1],
+  savasana: [-0.45, 2.3, 5.6],
+};
 
 const OUTER_PETALS = 9;
 const INNER_PETALS = 7;
@@ -44,7 +56,8 @@ void main() {
   gl_FragColor = vec4(c, 1.0);
 }`;
 
-export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuruTap, technique }: JourneySceneProps) {
+export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuruTap, technique, lesson }: JourneySceneProps) {
+  const frame = useRef<[number, number, number]>([0.12, 0.85, 4.1]);
   const accent = useMemo(() => new THREE.Color(theme.accent), [theme]);
   const secondary = useMemo(() => new THREE.Color(theme.secondary), [theme]);
   const worlds = useMemo(() => buildWorlds(), []);
@@ -161,8 +174,11 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
     });
 
     // Slow drifting camera, always framing the gurus.
-    camera.position.set(Math.sin(t * 0.045) * 0.7, 0.85 + Math.sin(t * 0.07) * 0.12, camZ + Math.sin(t * 0.03) * 0.25);
-    camera.lookAt(0, group ? 0.25 : 0.12, 0);
+    const want: [number, number, number] = lesson && s.step.pose ? FRAMING[s.step.pose] : [group ? 0.25 : 0.12, 0.85, camZ];
+    const fr = frame.current;
+    for (let k = 0; k < 3; k++) fr[k] += (want[k] - fr[k]) * Math.min(1, dt * 1.2);
+    camera.position.set(Math.sin(t * 0.045) * 0.7, fr[1] + Math.sin(t * 0.07) * 0.12, fr[2] + Math.sin(t * 0.03) * 0.25);
+    camera.lookAt(0, fr[0], 0);
 
     // Breath orb and lotus
     level.current += (s.breathLevel - level.current) * Math.min(1, dt * 5);
@@ -240,8 +256,20 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
       </points>
 
       {/* The chosen guru in front, on the lotus that breathes with you */}
-      <GuruFigure guruId={guruId} sample={sample} live={live} onTap={onGuruTap} position={[0, yFor(guruId), 0.15]} scale={1.05} technique={technique} />
-      {seat('main', [0, -0.15, 0.15], 1.6)}
+      {lesson ? (
+        <>
+          <GuruFigure guruId={guruId} sample={sample} live={live} onTap={onGuruTap} position={[0, -0.16, 0.15]} scale={1.05} />
+          <mesh position={[0, -0.2, 0.15]}>
+            <cylinderGeometry args={[1.25, 1.35, 0.08, 48]} />
+            <meshStandardMaterial color="#d8c3a5" roughness={0.8} />
+          </mesh>
+        </>
+      ) : (
+        <>
+          <GuruFigure guruId={guruId} sample={sample} live={live} onTap={onGuruTap} position={[0, yFor(guruId), 0.15]} scale={1.05} technique={technique} />
+          {seat('main', [0, -0.15, 0.15], 1.6)}
+        </>
+      )}
 
       {/* For the demonstrated practices, the other two gurus join in on either side */}
       {group &&

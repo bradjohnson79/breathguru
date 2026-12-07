@@ -1,4 +1,5 @@
 import { GURUS, type Guru } from './gurus';
+import { POSTURES, postureClipKeys } from './postures';
 
 // The full spoken script for every guru: each line has a stable key, and the
 // app plays assets/voices/<guru>/<key>.mp3 for it (recorded with ElevenLabs).
@@ -37,6 +38,11 @@ export function scriptFor(guru: Guru): ScriptLine[] {
   for (const f of LINE_FIELDS) guru.lines[f].forEach((text, i) => out.push({ key: `${f}_${i}`, text }));
   for (const [k, text] of Object.entries(MODIFIERS)) out.push({ key: `mod_${k}`, text });
   for (const n of COUNT_NUMBERS) out.push({ key: `count_${n}`, text: `${WORDS[n]}.` });
+  // Posture lessons: the same words for every guru, in each guru's voice.
+  for (const lesson of POSTURES) {
+    const keys = postureClipKeys(lesson).flat();
+    lesson.segments.flatMap((s) => s.lines).forEach((text, i) => out.push({ key: keys[i], text }));
+  }
   return out;
 }
 

@@ -43,7 +43,7 @@ export interface ExerciseVariant {
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 
-export type Category = 'calming' | 'energizing' | 'balancing' | 'cooling' | 'focus' | 'nidra';
+export type Category = 'calming' | 'energizing' | 'balancing' | 'cooling' | 'focus' | 'nidra' | 'posture';
 
 export interface NidraSegment {
   /** Stage name, shown on screen (e.g. "Sankalpa"). */
@@ -90,4 +90,23 @@ export interface NidraExercise extends ExerciseBase {
   segments: NidraSegment[];
 }
 
-export type Exercise = PranayamaExercise | NidraExercise;
+export type PostureName = 'standing' | 'chair' | 'sukhasana' | 'seiza' | 'lotus' | 'savasana';
+export type PostureProp = 'chair' | 'cushion' | 'bench' | 'mat';
+
+export interface PostureSegment {
+  stage: string;
+  /** The guru's posture during this segment; they move into it smoothly. */
+  pose: PostureName;
+  prop?: PostureProp;
+  /** Lines spoken in order. Each has a recorded clip 'posture_<lesson>_<n>' (n counts across the lesson). */
+  lines: string[];
+  seconds: number;
+}
+
+/** A guided lesson in how to sit, kneel, lie or stand for practice. */
+export interface PostureLesson extends ExerciseBase {
+  type: 'posture';
+  segments: PostureSegment[];
+}
+
+export type Exercise = PranayamaExercise | NidraExercise | PostureLesson;

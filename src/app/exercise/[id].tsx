@@ -93,7 +93,7 @@ export default function ExerciseDetail() {
             </View>
           </>
         )}
-        {exercise.type === 'nidra' && (
+        {exercise.type !== 'pranayama' && (
           <>
             <SectionTitle>Stages</SectionTitle>
             <Text style={styles.body}>{[...new Set(exercise.segments.map((s) => s.stage.split(':')[0]))].join(' · ')}</Text>

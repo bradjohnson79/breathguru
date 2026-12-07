@@ -25,7 +25,7 @@ export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[]
   const seed = step.index * 7 + step.round;
 
   if (step.kind === 'guided') {
-    let lines: Utterance[] = (step.lines ?? []).map((text) => ({ text, clips: [] }));
+    let lines: Utterance[] = (step.lines ?? []).map((text, i) => ({ text, clips: step.clipKeys?.[i] ? [step.clipKeys[i]] : [] }));
     if (step.role === 'intro') lines = [sayLine(guru, 'welcome', seed), sayLine(guru, 'begin', seed)];
     if (step.role === 'outro') lines = [sayLine(guru, 'complete', seed)];
     if (step.role === 'demoSlow' || step.role === 'demoNormal' || step.role === 'demoJoin') lines = [sayLine(guru, step.role, 0)];

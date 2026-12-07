@@ -2,7 +2,7 @@
 // answers "where are we at time t?". No React or native imports, so it is
 // unit-tested in plain Node (see tests/engine.test.ts).
 
-import type { BreathSound, Exercise, Nostril, PhaseKind } from '../data/types';
+import type { BreathSound, Exercise, Nostril, PhaseKind, PostureName, PostureProp } from '../data/types';
 
 export interface Step {
   index: number;
@@ -25,6 +25,10 @@ export interface Step {
   stage?: string;
   lines?: string[];
   role?: 'intro' | 'outro' | 'demoSlow' | 'demoNormal' | 'demoJoin';
+  /** Posture lessons: the guru's posture and prop, and the recorded clip for each line. */
+  pose?: PostureName;
+  prop?: PostureProp;
+  clipKeys?: string[];
   /** Demonstration cycles before the rounds: the gurus show it, you watch. */
   demo?: 'slow' | 'normal';
 }
@@ -54,6 +58,17 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
     steps.push({ ...s, index: steps.length, start: t });
     t += s.seconds;
   };
+
+  if (exercise.type === 'posture') {
+    // Clip keys 'posture_<lesson>_<n>', n counting lines across the lesson (see data/postures.ts).
+    let n = 0;
+    const lesson = exercise.id.replace('posture-', '');
+    for (const seg of exercise.segments) {
+      const clipKeys = seg.lines.map(() => `posture_${lesson}_${n++}`);
+      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys });
+    }
+    return { exerciseId: exercise.id, rounds: 0, steps, totalSeconds: round1(t) };
+  }
 
   if (exercise.type === 'nidra') {
     for (const seg of exercise.segments) {

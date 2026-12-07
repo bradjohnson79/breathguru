@@ -120,6 +120,7 @@ export default function Session() {
           live={live}
           onGuruTap={onGuruTap}
           technique={exercise.type === 'pranayama' ? exercise.demo : undefined}
+          lesson={exercise.type === 'posture'}
         />
       </SceneCanvas>
 
