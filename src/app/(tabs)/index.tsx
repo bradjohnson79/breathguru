@@ -91,7 +91,7 @@ export default function Home() {
         <View style={styles.topRow}>
           <View>
             <Text style={styles.kicker}>{greeting().toUpperCase()}</Text>
-            <Text style={styles.brand}>{profile ? profile.name : 'Prana Guru'}</Text>
+            <Text style={styles.brand}>{profile ? profile.name : '3D Prana Guru'}</Text>
           </View>
           <View style={{ flexDirection: 'row' }}>
             <IconButton icon="book-outline" label="Journal" onPress={() => router.push('/history')} />

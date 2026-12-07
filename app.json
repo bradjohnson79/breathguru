@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Prana Guru",
+    "name": "3D Prana Guru",
     "slug": "pranaguru",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -35,7 +35,7 @@
         {
           "isBackgroundEnabled": false,
           "neverForLocation": true,
-          "bluetoothAlwaysPermission": "Prana Guru connects to your Bluetooth heart rate monitor so your guru can follow your heartbeat during practice."
+          "bluetoothAlwaysPermission": "3D Prana Guru connects to your Bluetooth heart rate monitor so your guru can follow your heartbeat during practice."
         }
       ]
     ],

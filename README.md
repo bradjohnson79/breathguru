@@ -1,4 +1,4 @@
-# Prana Guru
+# 3D Prana Guru
 
 A guided pranayama and yoga nidra app for iOS and Android. Choose your guru (Anadriya, Rishi or Anand), pick a practice, and follow the breath through an animated 3D scene with spoken cues, counting, encouragement and haptic pulses. Everything works offline.
 

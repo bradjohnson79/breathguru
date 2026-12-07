@@ -29,7 +29,7 @@ function getManager(): Manager | null {
     const ble = require('react-native-ble-plx') as BleModule;
     manager = new ble.BleManager();
   } catch {
-    loadError = 'Bluetooth needs the installed Prana Guru app (it is not available in Expo Go).';
+    loadError = 'Bluetooth needs the installed 3D Prana Guru app (it is not available in Expo Go).';
   }
   return manager;
 }
@@ -61,7 +61,7 @@ function waitPoweredOn(m: Manager): Promise<void> {
       } else if (s === 'Unauthorized') {
         clearTimeout(timer);
         sub.remove();
-        reject(new Error('Allow Bluetooth for Prana Guru in Settings to connect your heart monitor.'));
+        reject(new Error('Allow Bluetooth for 3D Prana Guru in Settings to connect your heart monitor.'));
       }
     }, true);
   });
@@ -95,7 +95,7 @@ export const transport: Transport = {
   async connect(rememberedId, onReading, onDisconnect) {
     const m = getManager();
     if (!m) throw new Error(loadError ?? 'Bluetooth is not available.');
-    if (!(await askPermissions())) throw new Error('Prana Guru needs Bluetooth permission to read your heart monitor.');
+    if (!(await askPermissions())) throw new Error('3D Prana Guru needs Bluetooth permission to read your heart monitor.');
     await waitPoweredOn(m);
     let id: string;
     try {
