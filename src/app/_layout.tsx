@@ -23,7 +23,7 @@ export default function RootLayout() {
               headerBackButtonDisplayMode: 'minimal',
             }}
           >
-            <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="exercise/[id]" options={{ title: '' }} />
             <Stack.Screen name="session/[id]" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
             <Stack.Screen name="gurus" options={{ title: 'Choose your guru', presentation: 'modal' }} />

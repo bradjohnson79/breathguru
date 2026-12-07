@@ -15,7 +15,7 @@ import { disposeHandPair, makeHandPair, mudraCenter, mudraScale, poseMudra } fro
 // GL view (which would not clip to a circle on Android).
 
 const DEPTH = 0.6; // in front of the camera, nearer than anything else in the scene
-const FORM_CYCLE = 9; // seconds: during the Form stage the hands open and close again, slowly
+const FORM_CYCLE = 12; // seconds: while the guru explains how, the hands open and close again, slowly
 
 const DISC_VERT = `
 varying vec2 vUv;
@@ -90,11 +90,11 @@ export function MudraInset({ guruId, accent, sample }: Props) {
       stageStart.current = s.stepElapsed;
     }
     let target = 1;
-    if (stage === 'Form') {
+    if (stage === 'How') {
       const ph = Math.max(0, s.stepElapsed) % FORM_CYCLE;
       target = ph < 0.8 ? 0 : ph < FORM_CYCLE - 1.6 ? 1 : 0;
     }
-    form.current += Math.sign(target - form.current) * Math.min(Math.abs(target - form.current), dt / 2.2);
+    form.current += Math.sign(target - form.current) * Math.min(Math.abs(target - form.current), dt / 3.6); // slow, so every finger can be followed
     poseMudra(pair, mudra.current, form.current);
     if (spinner.current) {
       const t = state.clock.elapsedTime;
