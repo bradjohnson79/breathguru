@@ -1,0 +1,2396 @@
+{
+ "anadriya": [
+  {
+   "key": "welcome_0",
+   "text": "Welcome. I am so glad you are here."
+  },
+  {
+   "key": "welcome_1",
+   "text": "Welcome back. Let us breathe together."
+  },
+  {
+   "key": "begin_0",
+   "text": "Sit comfortably and let your shoulders soften. We begin now."
+  },
+  {
+   "key": "begin_1",
+   "text": "Find a tall, easy posture. Let us begin."
+  },
+  {
+   "key": "inhale_0",
+   "text": "Breathe in"
+  },
+  {
+   "key": "inhale_1",
+   "text": "Inhale"
+  },
+  {
+   "key": "inhale_2",
+   "text": "Breathe in gently"
+  },
+  {
+   "key": "exhale_0",
+   "text": "Breathe out"
+  },
+  {
+   "key": "exhale_1",
+   "text": "Exhale"
+  },
+  {
+   "key": "exhale_2",
+   "text": "And release"
+  },
+  {
+   "key": "hold_0",
+   "text": "Hold"
+  },
+  {
+   "key": "hold_1",
+   "text": "Hold softly"
+  },
+  {
+   "key": "hold_2",
+   "text": "Pause at the top"
+  },
+  {
+   "key": "holdEmpty_0",
+   "text": "Rest empty"
+  },
+  {
+   "key": "holdEmpty_1",
+   "text": "Pause"
+  },
+  {
+   "key": "holdEmpty_2",
+   "text": "Rest here"
+  },
+  {
+   "key": "rapid_0",
+   "text": "Begin the pumps. Strong and steady."
+  },
+  {
+   "key": "rapid_1",
+   "text": "Here we go. Steady rhythm."
+  },
+  {
+   "key": "encouragement_0",
+   "text": "Beautiful."
+  },
+  {
+   "key": "encouragement_1",
+   "text": "You are doing wonderfully."
+  },
+  {
+   "key": "encouragement_2",
+   "text": "Lovely and steady."
+  },
+  {
+   "key": "encouragement_3",
+   "text": "Feel that calm building."
+  },
+  {
+   "key": "encouragement_4",
+   "text": "Wonderful. Keep going."
+  },
+  {
+   "key": "encouragement_5",
+   "text": "Soft shoulders. Soft face."
+  },
+  {
+   "key": "encouragement_6",
+   "text": "Just like that."
+  },
+  {
+   "key": "encouragement_7",
+   "text": "Let each breath be a gift."
+  },
+  {
+   "key": "encouragement_8",
+   "text": "You are right where you need to be."
+  },
+  {
+   "key": "encouragement_9",
+   "text": "So peaceful. Stay with me."
+  },
+  {
+   "key": "encouragement_10",
+   "text": "Your body knows the way."
+  },
+  {
+   "key": "encouragement_11",
+   "text": "Gentle and easy."
+  },
+  {
+   "key": "lastRound_0",
+   "text": "Last round."
+  },
+  {
+   "key": "lastRound_1",
+   "text": "One more round. Make it your best."
+  },
+  {
+   "key": "complete_0",
+   "text": "Beautifully done. Rest here and notice how you feel."
+  },
+  {
+   "key": "complete_1",
+   "text": "Well done. Carry this calm with you."
+  },
+  {
+   "key": "demoSlow_0",
+   "text": "Watch me first. Slow and easy."
+  },
+  {
+   "key": "demoNormal_0",
+   "text": "Now at the normal pace."
+  },
+  {
+   "key": "demoJoin_0",
+   "text": "Now you join me. Together."
+  },
+  {
+   "key": "mod_left",
+   "text": "Left nostril."
+  },
+  {
+   "key": "mod_right",
+   "text": "Right nostril."
+  },
+  {
+   "key": "mod_hum",
+   "text": "Humming."
+  },
+  {
+   "key": "mod_om",
+   "text": "Chant Om."
+  },
+  {
+   "key": "mod_mouth",
+   "text": "Through the mouth."
+  },
+  {
+   "key": "count_2",
+   "text": "Two."
+  },
+  {
+   "key": "count_3",
+   "text": "Three."
+  },
+  {
+   "key": "count_4",
+   "text": "Four."
+  },
+  {
+   "key": "count_5",
+   "text": "Five."
+  },
+  {
+   "key": "count_6",
+   "text": "Six."
+  },
+  {
+   "key": "count_7",
+   "text": "Seven."
+  },
+  {
+   "key": "count_8",
+   "text": "Eight."
+  },
+  {
+   "key": "count_9",
+   "text": "Nine."
+  },
+  {
+   "key": "count_10",
+   "text": "Ten."
+  },
+  {
+   "key": "count_11",
+   "text": "Eleven."
+  },
+  {
+   "key": "count_12",
+   "text": "Twelve."
+  },
+  {
+   "key": "count_13",
+   "text": "Thirteen."
+  },
+  {
+   "key": "count_14",
+   "text": "Fourteen."
+  },
+  {
+   "key": "count_15",
+   "text": "Fifteen."
+  },
+  {
+   "key": "count_16",
+   "text": "Sixteen."
+  },
+  {
+   "key": "count_20",
+   "text": "Twenty."
+  },
+  {
+   "key": "count_30",
+   "text": "Thirty."
+  },
+  {
+   "key": "count_40",
+   "text": "Forty."
+  },
+  {
+   "key": "count_50",
+   "text": "Fifty."
+  },
+  {
+   "key": "count_60",
+   "text": "Sixty."
+  },
+  {
+   "key": "posture_chair_0",
+   "text": "Let's learn to sit on a chair for breathwork."
+  },
+  {
+   "key": "posture_chair_1",
+   "text": "Meditating in a chair is perfectly fine, as long as your spine stays straight."
+  },
+  {
+   "key": "posture_chair_2",
+   "text": "Sit on a sturdy chair, toward the front edge."
+  },
+  {
+   "key": "posture_chair_3",
+   "text": "Place your feet flat on the floor, hip-width apart and uncrossed."
+  },
+  {
+   "key": "posture_chair_4",
+   "text": "Lift tall through the spine, so it stays straight and easy."
+  },
+  {
+   "key": "posture_chair_5",
+   "text": "For support, you can place a small cushion behind your lower back. Keep it low, so your chest and lungs stay free to breathe fully."
+  },
+  {
+   "key": "posture_chair_6",
+   "text": "Rest your hands on your thighs. Soften your shoulders and jaw."
+  },
+  {
+   "key": "posture_chair_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_sukhasana_0",
+   "text": "Let's learn the easy cross-legged seat, Sukhasana."
+  },
+  {
+   "key": "posture_sukhasana_1",
+   "text": "Sit on a folded blanket or cushion, so your hips are a little higher than your knees."
+  },
+  {
+   "key": "posture_sukhasana_2",
+   "text": "Cross your shins loosely in front of you, each foot under the opposite knee."
+  },
+  {
+   "key": "posture_sukhasana_3",
+   "text": "If your knees feel strained, slip a cushion under each knee."
+  },
+  {
+   "key": "posture_sukhasana_4",
+   "text": "Rest your hands on your knees and lengthen the spine."
+  },
+  {
+   "key": "posture_sukhasana_5",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_sukhasana_6",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_sukhasana_7",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_sukhasana_8",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_seiza_0",
+   "text": "Let's learn the kneeling seat, Vajrasana, also called Seiza."
+  },
+  {
+   "key": "posture_seiza_1",
+   "text": "Kneel with your shins and the tops of your feet on the floor."
+  },
+  {
+   "key": "posture_seiza_2",
+   "text": "Rest your hips on a cushion or meditation bench between your heels, to take pressure off your knees and ankles."
+  },
+  {
+   "key": "posture_seiza_3",
+   "text": "Rest your hands on your thighs and sit tall."
+  },
+  {
+   "key": "posture_seiza_4",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_seiza_5",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_seiza_6",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_seiza_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_lotus_0",
+   "text": "Let's learn half and full lotus."
+  },
+  {
+   "key": "posture_lotus_1",
+   "text": "Begin cross-legged. For half lotus, tuck one foot onto the opposite thigh or calf."
+  },
+  {
+   "key": "posture_lotus_2",
+   "text": "For full lotus, tuck both feet onto the opposite thighs."
+  },
+  {
+   "key": "posture_lotus_3",
+   "text": "Skip this if your hips or knees feel tight or forced. Lotus isn't required for good meditation."
+  },
+  {
+   "key": "posture_lotus_4",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_lotus_5",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_lotus_6",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_lotus_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_savasana_0",
+   "text": "Let's learn to lie down for practice, Savasana."
+  },
+  {
+   "key": "posture_savasana_1",
+   "text": "Lie on your back on a mat, legs long and a little apart."
+  },
+  {
+   "key": "posture_savasana_2",
+   "text": "Let your feet fall open. Rest your arms a little away from your body, palms facing up."
+  },
+  {
+   "key": "posture_savasana_3",
+   "text": "If your lower back feels tight, place a cushion under your knees."
+  },
+  {
+   "key": "posture_savasana_4",
+   "text": "Let the whole body be heavy and still. Breathe naturally."
+  },
+  {
+   "key": "posture_standing_0",
+   "text": "Let's learn the standing posture for breathwork, Tadasana, mountain pose."
+  },
+  {
+   "key": "posture_standing_1",
+   "text": "Stand with your feet hip-width apart, weight even through both feet."
+  },
+  {
+   "key": "posture_standing_2",
+   "text": "Soften the knees, lengthen the spine, and let your arms hang long by your sides."
+  },
+  {
+   "key": "posture_standing_3",
+   "text": "Relax the shoulders away from the ears. Keep the chin level."
+  },
+  {
+   "key": "posture_standing_4",
+   "text": "Stand here and breathe naturally, steady as a mountain."
+  },
+  {
+   "key": "mudra_chin_0",
+   "text": "This is Chin mudra, the gesture of consciousness."
+  },
+  {
+   "key": "mudra_chin_1",
+   "text": "Touch the tip of your index finger to the tip of your thumb, making a gentle circle."
+  },
+  {
+   "key": "mudra_chin_2",
+   "text": "Let the other three fingers stay long and relaxed."
+  },
+  {
+   "key": "mudra_chin_3",
+   "text": "Rest your hands on your knees, palms facing down."
+  },
+  {
+   "key": "mudra_chin_4",
+   "text": "Palms down is grounding and calming. Use it for slow, steady breathing, like Ujjayi or the Three-Part Breath."
+  },
+  {
+   "key": "mudra_chin_5",
+   "text": "Hold Chin mudra and breathe slowly with me."
+  },
+  {
+   "key": "mudra_jnana_0",
+   "text": "This is Jnana mudra, the gesture of wisdom."
+  },
+  {
+   "key": "mudra_jnana_1",
+   "text": "Join the tips of the index finger and the thumb, just as in Chin mudra."
+  },
+  {
+   "key": "mudra_jnana_2",
+   "text": "Now turn the palms to face up, resting the backs of the hands on your knees."
+  },
+  {
+   "key": "mudra_jnana_3",
+   "text": "Palms up feels open and receptive. Use it for meditation and quiet breathing."
+  },
+  {
+   "key": "mudra_jnana_4",
+   "text": "Hold Jnana mudra and breathe slowly with me."
+  },
+  {
+   "key": "mudra_dhyana_0",
+   "text": "This is Dhyana mudra, the gesture of meditation."
+  },
+  {
+   "key": "mudra_dhyana_1",
+   "text": "Rest both hands in your lap, palms facing up."
+  },
+  {
+   "key": "mudra_dhyana_2",
+   "text": "Place the right hand on top of the left, and let the tips of the thumbs touch, forming an oval."
+  },
+  {
+   "key": "mudra_dhyana_3",
+   "text": "It settles the mind. Use it for long, quiet practices and meditation."
+  },
+  {
+   "key": "mudra_dhyana_4",
+   "text": "Rest your hands in Dhyana mudra and breathe with me."
+  },
+  {
+   "key": "mudra_anjali_0",
+   "text": "This is Anjali mudra, the gesture of greeting and gratitude."
+  },
+  {
+   "key": "mudra_anjali_1",
+   "text": "Bring the palms together in front of your heart, fingers pointing up."
+  },
+  {
+   "key": "mudra_anjali_2",
+   "text": "Press the palms gently and evenly, and let the elbows soften out to the sides."
+  },
+  {
+   "key": "mudra_anjali_3",
+   "text": "Use it to begin and to close your practice, with a moment of gratitude."
+  },
+  {
+   "key": "mudra_anjali_4",
+   "text": "Hold Anjali mudra and breathe into your heart."
+  },
+  {
+   "key": "mudra_vishnu_0",
+   "text": "This is Vishnu mudra, the hand for alternate nostril breathing."
+  },
+  {
+   "key": "mudra_vishnu_1",
+   "text": "Use your right hand. Fold the index and middle fingers down into the palm."
+  },
+  {
+   "key": "mudra_vishnu_2",
+   "text": "The thumb will close the right nostril, and the ring finger will close the left."
+  },
+  {
+   "key": "mudra_vishnu_3",
+   "text": "Use it for Nadi Shodhana, alternate nostril breathing."
+  },
+  {
+   "key": "mudra_vishnu_4",
+   "text": "Hold Vishnu mudra lightly, and breathe gently."
+  },
+  {
+   "key": "mudra_prana_0",
+   "text": "This is Prana mudra, the gesture of vital energy."
+  },
+  {
+   "key": "mudra_prana_1",
+   "text": "Touch the tips of your ring finger and little finger to the tip of your thumb."
+  },
+  {
+   "key": "mudra_prana_2",
+   "text": "Keep the index and middle fingers long. Rest the hands on your knees, palms up."
+  },
+  {
+   "key": "mudra_prana_3",
+   "text": "It is uplifting and energizing. Use it before or after energizing breaths."
+  },
+  {
+   "key": "mudra_prana_4",
+   "text": "Hold Prana mudra and breathe with me."
+  },
+  {
+   "key": "mudra_adi_0",
+   "text": "This is Adi mudra, the first gesture."
+  },
+  {
+   "key": "mudra_adi_1",
+   "text": "Fold your thumb into the palm, and gently close the fingers over it, making a soft fist."
+  },
+  {
+   "key": "mudra_adi_2",
+   "text": "Rest the fists on your thighs, palms facing down."
+  },
+  {
+   "key": "mudra_adi_3",
+   "text": "It calms the nervous system and helps the breath reach deeper into the chest."
+  },
+  {
+   "key": "mudra_adi_4",
+   "text": "Hold Adi mudra and breathe deeply with me."
+  },
+  {
+   "key": "mantra_om_0",
+   "text": "Om is the sound of the universe, the first vibration. It has three sounds. Listen."
+  },
+  {
+   "key": "mantra_om_1",
+   "text": "Aaah."
+  },
+  {
+   "key": "mantra_om_2",
+   "text": "Ooooh."
+  },
+  {
+   "key": "mantra_om_3",
+   "text": "Mmmmm."
+  },
+  {
+   "key": "mantra_om_4",
+   "text": "Ommmmm."
+  },
+  {
+   "key": "mantra_om_5",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_6",
+   "text": "Feel the vibration fade into silence."
+  },
+  {
+   "key": "mantra_so_hum_0",
+   "text": "So Hum means, I am that. It rides on the breath. Listen."
+  },
+  {
+   "key": "mantra_so_hum_1",
+   "text": "Sooo, as you breathe in."
+  },
+  {
+   "key": "mantra_so_hum_2",
+   "text": "Hummm, as you breathe out."
+  },
+  {
+   "key": "mantra_so_hum_3",
+   "text": "Sooo. Hummm."
+  },
+  {
+   "key": "mantra_so_hum_4",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_so_hum_5",
+   "text": "Now continue silently. So on the inhale. Hum on the exhale."
+  },
+  {
+   "key": "mantra_om_shanti_0",
+   "text": "Shanti means peace. We say it three times: peace in body, in mind, and in spirit. Listen."
+  },
+  {
+   "key": "mantra_om_shanti_1",
+   "text": "Shaaan."
+  },
+  {
+   "key": "mantra_om_shanti_2",
+   "text": "Teee."
+  },
+  {
+   "key": "mantra_om_shanti_3",
+   "text": "Shaaan-tee."
+  },
+  {
+   "key": "mantra_om_shanti_4",
+   "text": "Om. Shaanti. Shaanti. Shaanti."
+  },
+  {
+   "key": "mantra_om_shanti_5",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_shanti_6",
+   "text": "Rest in the peace you have made."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_0",
+   "text": "Om Namah Shivaya means, I bow to the inner self. Listen to each sound."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_1",
+   "text": "Naa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_2",
+   "text": "Mah."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_3",
+   "text": "Shee."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_4",
+   "text": "Vaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_5",
+   "text": "Yaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_6",
+   "text": "Om. Naa-mah. Shee-vaa-yaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_7",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_8",
+   "text": "Let the words settle in your heart."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_0",
+   "text": "Om Mani Padme Hum is the mantra of compassion: the jewel in the lotus. Listen to each sound."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_1",
+   "text": "Mah."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_2",
+   "text": "Nee."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_3",
+   "text": "Pahd."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_4",
+   "text": "May."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_5",
+   "text": "Hoom."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_6",
+   "text": "Om. Mah-nee. Pahd-may. Hoom."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_7",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_8",
+   "text": "May your heart be open and kind."
+  },
+  {
+   "key": "mantra_lokah_samastah_0",
+   "text": "Lokah Samastah Sukhino Bhavantu means, may all beings everywhere be happy and free. Listen to each word."
+  },
+  {
+   "key": "mantra_lokah_samastah_1",
+   "text": "Loh-kah."
+  },
+  {
+   "key": "mantra_lokah_samastah_2",
+   "text": "Sah-mahs-tah."
+  },
+  {
+   "key": "mantra_lokah_samastah_3",
+   "text": "Soo-khee-noh."
+  },
+  {
+   "key": "mantra_lokah_samastah_4",
+   "text": "Bah-vahn-too."
+  },
+  {
+   "key": "mantra_lokah_samastah_5",
+   "text": "Loh-kah. Sah-mahs-tah. Soo-khee-noh. Bah-vahn-too."
+  },
+  {
+   "key": "mantra_lokah_samastah_6",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_lokah_samastah_7",
+   "text": "Send this wish out to everyone you know, and everyone you do not."
+  },
+  {
+   "key": "cue_in",
+   "text": "In..."
+  },
+  {
+   "key": "cue_out",
+   "text": "Out..."
+  },
+  {
+   "key": "cue_hold",
+   "text": "Hold..."
+  },
+  {
+   "key": "cue_last",
+   "text": "Last breath."
+  },
+  {
+   "key": "hr_connected",
+   "text": "I can feel your heartbeat now. We will listen to it together."
+  },
+  {
+   "key": "hr_settling",
+   "text": "Your heart is beginning to slow. Beautiful."
+  },
+  {
+   "key": "hr_calm",
+   "text": "Your heart has settled into calm. Stay with this."
+  },
+  {
+   "key": "hr_high",
+   "text": "Your heart is working a little hard. Soften, and lengthen the exhale."
+  },
+  {
+   "key": "hr_rapid",
+   "text": "Your heart rises with this practice. That is natural."
+  },
+  {
+   "key": "hr_rest",
+   "text": "Your heart rate is high. Pause, and breathe normally until it settles."
+  },
+  {
+   "key": "hr_lost",
+   "text": "I have lost your heart monitor. Keep breathing. I am still with you."
+  },
+  {
+   "key": "hr_complete",
+   "text": "See how your heart has softened since we began."
+  }
+ ],
+ "rishi": [
+  {
+   "key": "welcome_0",
+   "text": "Namaste. Sit, and let us begin the practice."
+  },
+  {
+   "key": "welcome_1",
+   "text": "Namaste. The breath is waiting for you."
+  },
+  {
+   "key": "begin_0",
+   "text": "Straighten the spine. Relax the face. We begin."
+  },
+  {
+   "key": "begin_1",
+   "text": "Close the eyes. Turn inward. We begin."
+  },
+  {
+   "key": "inhale_0",
+   "text": "Inhale"
+  },
+  {
+   "key": "inhale_1",
+   "text": "Draw the prana in"
+  },
+  {
+   "key": "inhale_2",
+   "text": "Breathe in"
+  },
+  {
+   "key": "exhale_0",
+   "text": "Exhale"
+  },
+  {
+   "key": "exhale_1",
+   "text": "Release"
+  },
+  {
+   "key": "exhale_2",
+   "text": "Breathe out slowly"
+  },
+  {
+   "key": "hold_0",
+   "text": "Kumbhaka. Hold."
+  },
+  {
+   "key": "hold_1",
+   "text": "Hold"
+  },
+  {
+   "key": "hold_2",
+   "text": "Retain"
+  },
+  {
+   "key": "holdEmpty_0",
+   "text": "Hold empty"
+  },
+  {
+   "key": "holdEmpty_1",
+   "text": "Rest outside"
+  },
+  {
+   "key": "holdEmpty_2",
+   "text": "Pause"
+  },
+  {
+   "key": "rapid_0",
+   "text": "Begin. Let the belly work like bellows."
+  },
+  {
+   "key": "rapid_1",
+   "text": "Begin. Strong, rhythmic, steady."
+  },
+  {
+   "key": "encouragement_0",
+   "text": "Good."
+  },
+  {
+   "key": "encouragement_1",
+   "text": "Steady mind, steady breath."
+  },
+  {
+   "key": "encouragement_2",
+   "text": "Very good. The prana is flowing."
+  },
+  {
+   "key": "encouragement_3",
+   "text": "Stay with the breath."
+  },
+  {
+   "key": "encouragement_4",
+   "text": "Good. Remain a witness."
+  },
+  {
+   "key": "encouragement_5",
+   "text": "Excellent. Keep the spine tall."
+  },
+  {
+   "key": "encouragement_6",
+   "text": "Let the breath lead the mind."
+  },
+  {
+   "key": "encouragement_7",
+   "text": "Very good. Steady rhythm."
+  },
+  {
+   "key": "encouragement_8",
+   "text": "Prana rises. Stay focused."
+  },
+  {
+   "key": "encouragement_9",
+   "text": "The breath is your teacher."
+  },
+  {
+   "key": "encouragement_10",
+   "text": "Strong and calm."
+  },
+  {
+   "key": "encouragement_11",
+   "text": "Good. Nothing else to do."
+  },
+  {
+   "key": "lastRound_0",
+   "text": "Final round."
+  },
+  {
+   "key": "lastRound_1",
+   "text": "The last round. Full attention."
+  },
+  {
+   "key": "complete_0",
+   "text": "The practice is complete. Sit in silence and observe."
+  },
+  {
+   "key": "complete_1",
+   "text": "Hari Om. Rest now in the stillness you have made."
+  },
+  {
+   "key": "demoSlow_0",
+   "text": "First, observe. Slowly."
+  },
+  {
+   "key": "demoNormal_0",
+   "text": "Now, the proper pace."
+  },
+  {
+   "key": "demoJoin_0",
+   "text": "Now you. Practise with me."
+  },
+  {
+   "key": "mod_left",
+   "text": "Left nostril."
+  },
+  {
+   "key": "mod_right",
+   "text": "Right nostril."
+  },
+  {
+   "key": "mod_hum",
+   "text": "Humming."
+  },
+  {
+   "key": "mod_om",
+   "text": "Chant Om."
+  },
+  {
+   "key": "mod_mouth",
+   "text": "Through the mouth."
+  },
+  {
+   "key": "count_2",
+   "text": "Two."
+  },
+  {
+   "key": "count_3",
+   "text": "Three."
+  },
+  {
+   "key": "count_4",
+   "text": "Four."
+  },
+  {
+   "key": "count_5",
+   "text": "Five."
+  },
+  {
+   "key": "count_6",
+   "text": "Six."
+  },
+  {
+   "key": "count_7",
+   "text": "Seven."
+  },
+  {
+   "key": "count_8",
+   "text": "Eight."
+  },
+  {
+   "key": "count_9",
+   "text": "Nine."
+  },
+  {
+   "key": "count_10",
+   "text": "Ten."
+  },
+  {
+   "key": "count_11",
+   "text": "Eleven."
+  },
+  {
+   "key": "count_12",
+   "text": "Twelve."
+  },
+  {
+   "key": "count_13",
+   "text": "Thirteen."
+  },
+  {
+   "key": "count_14",
+   "text": "Fourteen."
+  },
+  {
+   "key": "count_15",
+   "text": "Fifteen."
+  },
+  {
+   "key": "count_16",
+   "text": "Sixteen."
+  },
+  {
+   "key": "count_20",
+   "text": "Twenty."
+  },
+  {
+   "key": "count_30",
+   "text": "Thirty."
+  },
+  {
+   "key": "count_40",
+   "text": "Forty."
+  },
+  {
+   "key": "count_50",
+   "text": "Fifty."
+  },
+  {
+   "key": "count_60",
+   "text": "Sixty."
+  },
+  {
+   "key": "posture_chair_0",
+   "text": "Let's learn to sit on a chair for breathwork."
+  },
+  {
+   "key": "posture_chair_1",
+   "text": "Meditating in a chair is perfectly fine, as long as your spine stays straight."
+  },
+  {
+   "key": "posture_chair_2",
+   "text": "Sit on a sturdy chair, toward the front edge."
+  },
+  {
+   "key": "posture_chair_3",
+   "text": "Place your feet flat on the floor, hip-width apart and uncrossed."
+  },
+  {
+   "key": "posture_chair_4",
+   "text": "Lift tall through the spine, so it stays straight and easy."
+  },
+  {
+   "key": "posture_chair_5",
+   "text": "For support, you can place a small cushion behind your lower back. Keep it low, so your chest and lungs stay free to breathe fully."
+  },
+  {
+   "key": "posture_chair_6",
+   "text": "Rest your hands on your thighs. Soften your shoulders and jaw."
+  },
+  {
+   "key": "posture_chair_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_sukhasana_0",
+   "text": "Let's learn the easy cross-legged seat, Sukhasana."
+  },
+  {
+   "key": "posture_sukhasana_1",
+   "text": "Sit on a folded blanket or cushion, so your hips are a little higher than your knees."
+  },
+  {
+   "key": "posture_sukhasana_2",
+   "text": "Cross your shins loosely in front of you, each foot under the opposite knee."
+  },
+  {
+   "key": "posture_sukhasana_3",
+   "text": "If your knees feel strained, slip a cushion under each knee."
+  },
+  {
+   "key": "posture_sukhasana_4",
+   "text": "Rest your hands on your knees and lengthen the spine."
+  },
+  {
+   "key": "posture_sukhasana_5",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_sukhasana_6",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_sukhasana_7",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_sukhasana_8",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_seiza_0",
+   "text": "Let's learn the kneeling seat, Vajrasana, also called Seiza."
+  },
+  {
+   "key": "posture_seiza_1",
+   "text": "Kneel with your shins and the tops of your feet on the floor."
+  },
+  {
+   "key": "posture_seiza_2",
+   "text": "Rest your hips on a cushion or meditation bench between your heels, to take pressure off your knees and ankles."
+  },
+  {
+   "key": "posture_seiza_3",
+   "text": "Rest your hands on your thighs and sit tall."
+  },
+  {
+   "key": "posture_seiza_4",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_seiza_5",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_seiza_6",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_seiza_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_lotus_0",
+   "text": "Let's learn half and full lotus."
+  },
+  {
+   "key": "posture_lotus_1",
+   "text": "Begin cross-legged. For half lotus, tuck one foot onto the opposite thigh or calf."
+  },
+  {
+   "key": "posture_lotus_2",
+   "text": "For full lotus, tuck both feet onto the opposite thighs."
+  },
+  {
+   "key": "posture_lotus_3",
+   "text": "Skip this if your hips or knees feel tight or forced. Lotus isn't required for good meditation."
+  },
+  {
+   "key": "posture_lotus_4",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_lotus_5",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_lotus_6",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_lotus_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_savasana_0",
+   "text": "Let's learn to lie down for practice, Savasana."
+  },
+  {
+   "key": "posture_savasana_1",
+   "text": "Lie on your back on a mat, legs long and a little apart."
+  },
+  {
+   "key": "posture_savasana_2",
+   "text": "Let your feet fall open. Rest your arms a little away from your body, palms facing up."
+  },
+  {
+   "key": "posture_savasana_3",
+   "text": "If your lower back feels tight, place a cushion under your knees."
+  },
+  {
+   "key": "posture_savasana_4",
+   "text": "Let the whole body be heavy and still. Breathe naturally."
+  },
+  {
+   "key": "posture_standing_0",
+   "text": "Let's learn the standing posture for breathwork, Tadasana, mountain pose."
+  },
+  {
+   "key": "posture_standing_1",
+   "text": "Stand with your feet hip-width apart, weight even through both feet."
+  },
+  {
+   "key": "posture_standing_2",
+   "text": "Soften the knees, lengthen the spine, and let your arms hang long by your sides."
+  },
+  {
+   "key": "posture_standing_3",
+   "text": "Relax the shoulders away from the ears. Keep the chin level."
+  },
+  {
+   "key": "posture_standing_4",
+   "text": "Stand here and breathe naturally, steady as a mountain."
+  },
+  {
+   "key": "mudra_chin_0",
+   "text": "This is Chin mudra, the gesture of consciousness."
+  },
+  {
+   "key": "mudra_chin_1",
+   "text": "Touch the tip of your index finger to the tip of your thumb, making a gentle circle."
+  },
+  {
+   "key": "mudra_chin_2",
+   "text": "Let the other three fingers stay long and relaxed."
+  },
+  {
+   "key": "mudra_chin_3",
+   "text": "Rest your hands on your knees, palms facing down."
+  },
+  {
+   "key": "mudra_chin_4",
+   "text": "Palms down is grounding and calming. Use it for slow, steady breathing, like Ujjayi or the Three-Part Breath."
+  },
+  {
+   "key": "mudra_chin_5",
+   "text": "Hold Chin mudra and breathe slowly with me."
+  },
+  {
+   "key": "mudra_jnana_0",
+   "text": "This is Jnana mudra, the gesture of wisdom."
+  },
+  {
+   "key": "mudra_jnana_1",
+   "text": "Join the tips of the index finger and the thumb, just as in Chin mudra."
+  },
+  {
+   "key": "mudra_jnana_2",
+   "text": "Now turn the palms to face up, resting the backs of the hands on your knees."
+  },
+  {
+   "key": "mudra_jnana_3",
+   "text": "Palms up feels open and receptive. Use it for meditation and quiet breathing."
+  },
+  {
+   "key": "mudra_jnana_4",
+   "text": "Hold Jnana mudra and breathe slowly with me."
+  },
+  {
+   "key": "mudra_dhyana_0",
+   "text": "This is Dhyana mudra, the gesture of meditation."
+  },
+  {
+   "key": "mudra_dhyana_1",
+   "text": "Rest both hands in your lap, palms facing up."
+  },
+  {
+   "key": "mudra_dhyana_2",
+   "text": "Place the right hand on top of the left, and let the tips of the thumbs touch, forming an oval."
+  },
+  {
+   "key": "mudra_dhyana_3",
+   "text": "It settles the mind. Use it for long, quiet practices and meditation."
+  },
+  {
+   "key": "mudra_dhyana_4",
+   "text": "Rest your hands in Dhyana mudra and breathe with me."
+  },
+  {
+   "key": "mudra_anjali_0",
+   "text": "This is Anjali mudra, the gesture of greeting and gratitude."
+  },
+  {
+   "key": "mudra_anjali_1",
+   "text": "Bring the palms together in front of your heart, fingers pointing up."
+  },
+  {
+   "key": "mudra_anjali_2",
+   "text": "Press the palms gently and evenly, and let the elbows soften out to the sides."
+  },
+  {
+   "key": "mudra_anjali_3",
+   "text": "Use it to begin and to close your practice, with a moment of gratitude."
+  },
+  {
+   "key": "mudra_anjali_4",
+   "text": "Hold Anjali mudra and breathe into your heart."
+  },
+  {
+   "key": "mudra_vishnu_0",
+   "text": "This is Vishnu mudra, the hand for alternate nostril breathing."
+  },
+  {
+   "key": "mudra_vishnu_1",
+   "text": "Use your right hand. Fold the index and middle fingers down into the palm."
+  },
+  {
+   "key": "mudra_vishnu_2",
+   "text": "The thumb will close the right nostril, and the ring finger will close the left."
+  },
+  {
+   "key": "mudra_vishnu_3",
+   "text": "Use it for Nadi Shodhana, alternate nostril breathing."
+  },
+  {
+   "key": "mudra_vishnu_4",
+   "text": "Hold Vishnu mudra lightly, and breathe gently."
+  },
+  {
+   "key": "mudra_prana_0",
+   "text": "This is Prana mudra, the gesture of vital energy."
+  },
+  {
+   "key": "mudra_prana_1",
+   "text": "Touch the tips of your ring finger and little finger to the tip of your thumb."
+  },
+  {
+   "key": "mudra_prana_2",
+   "text": "Keep the index and middle fingers long. Rest the hands on your knees, palms up."
+  },
+  {
+   "key": "mudra_prana_3",
+   "text": "It is uplifting and energizing. Use it before or after energizing breaths."
+  },
+  {
+   "key": "mudra_prana_4",
+   "text": "Hold Prana mudra and breathe with me."
+  },
+  {
+   "key": "mudra_adi_0",
+   "text": "This is Adi mudra, the first gesture."
+  },
+  {
+   "key": "mudra_adi_1",
+   "text": "Fold your thumb into the palm, and gently close the fingers over it, making a soft fist."
+  },
+  {
+   "key": "mudra_adi_2",
+   "text": "Rest the fists on your thighs, palms facing down."
+  },
+  {
+   "key": "mudra_adi_3",
+   "text": "It calms the nervous system and helps the breath reach deeper into the chest."
+  },
+  {
+   "key": "mudra_adi_4",
+   "text": "Hold Adi mudra and breathe deeply with me."
+  },
+  {
+   "key": "mantra_om_0",
+   "text": "Om is the sound of the universe, the first vibration. It has three sounds. Listen."
+  },
+  {
+   "key": "mantra_om_1",
+   "text": "Aaah."
+  },
+  {
+   "key": "mantra_om_2",
+   "text": "Ooooh."
+  },
+  {
+   "key": "mantra_om_3",
+   "text": "Mmmmm."
+  },
+  {
+   "key": "mantra_om_4",
+   "text": "Ommmmm."
+  },
+  {
+   "key": "mantra_om_5",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_6",
+   "text": "Feel the vibration fade into silence."
+  },
+  {
+   "key": "mantra_so_hum_0",
+   "text": "So Hum means, I am that. It rides on the breath. Listen."
+  },
+  {
+   "key": "mantra_so_hum_1",
+   "text": "Sooo, as you breathe in."
+  },
+  {
+   "key": "mantra_so_hum_2",
+   "text": "Hummm, as you breathe out."
+  },
+  {
+   "key": "mantra_so_hum_3",
+   "text": "Sooo. Hummm."
+  },
+  {
+   "key": "mantra_so_hum_4",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_so_hum_5",
+   "text": "Now continue silently. So on the inhale. Hum on the exhale."
+  },
+  {
+   "key": "mantra_om_shanti_0",
+   "text": "Shanti means peace. We say it three times: peace in body, in mind, and in spirit. Listen."
+  },
+  {
+   "key": "mantra_om_shanti_1",
+   "text": "Shaaan."
+  },
+  {
+   "key": "mantra_om_shanti_2",
+   "text": "Teee."
+  },
+  {
+   "key": "mantra_om_shanti_3",
+   "text": "Shaaan-tee."
+  },
+  {
+   "key": "mantra_om_shanti_4",
+   "text": "Om. Shaanti. Shaanti. Shaanti."
+  },
+  {
+   "key": "mantra_om_shanti_5",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_shanti_6",
+   "text": "Rest in the peace you have made."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_0",
+   "text": "Om Namah Shivaya means, I bow to the inner self. Listen to each sound."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_1",
+   "text": "Naa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_2",
+   "text": "Mah."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_3",
+   "text": "Shee."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_4",
+   "text": "Vaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_5",
+   "text": "Yaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_6",
+   "text": "Om. Naa-mah. Shee-vaa-yaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_7",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_8",
+   "text": "Let the words settle in your heart."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_0",
+   "text": "Om Mani Padme Hum is the mantra of compassion: the jewel in the lotus. Listen to each sound."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_1",
+   "text": "Mah."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_2",
+   "text": "Nee."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_3",
+   "text": "Pahd."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_4",
+   "text": "May."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_5",
+   "text": "Hoom."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_6",
+   "text": "Om. Mah-nee. Pahd-may. Hoom."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_7",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_8",
+   "text": "May your heart be open and kind."
+  },
+  {
+   "key": "mantra_lokah_samastah_0",
+   "text": "Lokah Samastah Sukhino Bhavantu means, may all beings everywhere be happy and free. Listen to each word."
+  },
+  {
+   "key": "mantra_lokah_samastah_1",
+   "text": "Loh-kah."
+  },
+  {
+   "key": "mantra_lokah_samastah_2",
+   "text": "Sah-mahs-tah."
+  },
+  {
+   "key": "mantra_lokah_samastah_3",
+   "text": "Soo-khee-noh."
+  },
+  {
+   "key": "mantra_lokah_samastah_4",
+   "text": "Bah-vahn-too."
+  },
+  {
+   "key": "mantra_lokah_samastah_5",
+   "text": "Loh-kah. Sah-mahs-tah. Soo-khee-noh. Bah-vahn-too."
+  },
+  {
+   "key": "mantra_lokah_samastah_6",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_lokah_samastah_7",
+   "text": "Send this wish out to everyone you know, and everyone you do not."
+  },
+  {
+   "key": "cue_in",
+   "text": "In..."
+  },
+  {
+   "key": "cue_out",
+   "text": "Out..."
+  },
+  {
+   "key": "cue_hold",
+   "text": "Hold..."
+  },
+  {
+   "key": "cue_last",
+   "text": "Last breath."
+  },
+  {
+   "key": "hr_connected",
+   "text": "I can feel your heartbeat now. We will listen to it together."
+  },
+  {
+   "key": "hr_settling",
+   "text": "Your heart is beginning to slow. Beautiful."
+  },
+  {
+   "key": "hr_calm",
+   "text": "Your heart has settled into calm. Stay with this."
+  },
+  {
+   "key": "hr_high",
+   "text": "Your heart is working a little hard. Soften, and lengthen the exhale."
+  },
+  {
+   "key": "hr_rapid",
+   "text": "Your heart rises with this practice. That is natural."
+  },
+  {
+   "key": "hr_rest",
+   "text": "Your heart rate is high. Pause, and breathe normally until it settles."
+  },
+  {
+   "key": "hr_lost",
+   "text": "I have lost your heart monitor. Keep breathing. I am still with you."
+  },
+  {
+   "key": "hr_complete",
+   "text": "See how your heart has softened since we began."
+  }
+ ],
+ "anand": [
+  {
+   "key": "welcome_0",
+   "text": "Welcome, friend. Let us arrive here together."
+  },
+  {
+   "key": "welcome_1",
+   "text": "Welcome. There is nowhere else to be."
+  },
+  {
+   "key": "begin_0",
+   "text": "Arrive in this moment. Let the body be at ease. We begin."
+  },
+  {
+   "key": "begin_1",
+   "text": "Let us begin with a kind and open heart."
+  },
+  {
+   "key": "inhale_0",
+   "text": "Breathing in"
+  },
+  {
+   "key": "inhale_1",
+   "text": "In"
+  },
+  {
+   "key": "inhale_2",
+   "text": "Breathing in, I know I am breathing in"
+  },
+  {
+   "key": "exhale_0",
+   "text": "Breathing out"
+  },
+  {
+   "key": "exhale_1",
+   "text": "Out"
+  },
+  {
+   "key": "exhale_2",
+   "text": "Breathing out, I let go"
+  },
+  {
+   "key": "hold_0",
+   "text": "Rest in stillness"
+  },
+  {
+   "key": "hold_1",
+   "text": "Hold gently"
+  },
+  {
+   "key": "hold_2",
+   "text": "Stillness"
+  },
+  {
+   "key": "holdEmpty_0",
+   "text": "Rest in the space"
+  },
+  {
+   "key": "holdEmpty_1",
+   "text": "Pause in emptiness"
+  },
+  {
+   "key": "holdEmpty_2",
+   "text": "Simply rest"
+  },
+  {
+   "key": "rapid_0",
+   "text": "Begin. Stay aware of each breath."
+  },
+  {
+   "key": "rapid_1",
+   "text": "Begin, with steady awareness."
+  },
+  {
+   "key": "encouragement_0",
+   "text": "Peaceful."
+  },
+  {
+   "key": "encouragement_1",
+   "text": "Gently. Just this breath."
+  },
+  {
+   "key": "encouragement_2",
+   "text": "If the mind wanders, smile and return."
+  },
+  {
+   "key": "encouragement_3",
+   "text": "Very good, friend."
+  },
+  {
+   "key": "encouragement_4",
+   "text": "Calm and present."
+  },
+  {
+   "key": "encouragement_5",
+   "text": "Breathing in, I am calm."
+  },
+  {
+   "key": "encouragement_6",
+   "text": "Let go a little more."
+  },
+  {
+   "key": "encouragement_7",
+   "text": "Each breath is new."
+  },
+  {
+   "key": "encouragement_8",
+   "text": "You are doing well, friend."
+  },
+  {
+   "key": "encouragement_9",
+   "text": "Rest in this moment."
+  },
+  {
+   "key": "encouragement_10",
+   "text": "No hurry. Only breathing."
+  },
+  {
+   "key": "encouragement_11",
+   "text": "Kind to yourself, always."
+  },
+  {
+   "key": "lastRound_0",
+   "text": "The final round."
+  },
+  {
+   "key": "lastRound_1",
+   "text": "One last round, fully present."
+  },
+  {
+   "key": "complete_0",
+   "text": "May you be peaceful. May you be happy. The practice is complete."
+  },
+  {
+   "key": "complete_1",
+   "text": "Rest here a moment. Notice the peace that is already within you."
+  },
+  {
+   "key": "demoSlow_0",
+   "text": "First, just watch. Slow and gentle."
+  },
+  {
+   "key": "demoNormal_0",
+   "text": "Now at the usual pace."
+  },
+  {
+   "key": "demoJoin_0",
+   "text": "Now, breathe with me, friend."
+  },
+  {
+   "key": "mod_left",
+   "text": "Left nostril."
+  },
+  {
+   "key": "mod_right",
+   "text": "Right nostril."
+  },
+  {
+   "key": "mod_hum",
+   "text": "Humming."
+  },
+  {
+   "key": "mod_om",
+   "text": "Chant Om."
+  },
+  {
+   "key": "mod_mouth",
+   "text": "Through the mouth."
+  },
+  {
+   "key": "count_2",
+   "text": "Two."
+  },
+  {
+   "key": "count_3",
+   "text": "Three."
+  },
+  {
+   "key": "count_4",
+   "text": "Four."
+  },
+  {
+   "key": "count_5",
+   "text": "Five."
+  },
+  {
+   "key": "count_6",
+   "text": "Six."
+  },
+  {
+   "key": "count_7",
+   "text": "Seven."
+  },
+  {
+   "key": "count_8",
+   "text": "Eight."
+  },
+  {
+   "key": "count_9",
+   "text": "Nine."
+  },
+  {
+   "key": "count_10",
+   "text": "Ten."
+  },
+  {
+   "key": "count_11",
+   "text": "Eleven."
+  },
+  {
+   "key": "count_12",
+   "text": "Twelve."
+  },
+  {
+   "key": "count_13",
+   "text": "Thirteen."
+  },
+  {
+   "key": "count_14",
+   "text": "Fourteen."
+  },
+  {
+   "key": "count_15",
+   "text": "Fifteen."
+  },
+  {
+   "key": "count_16",
+   "text": "Sixteen."
+  },
+  {
+   "key": "count_20",
+   "text": "Twenty."
+  },
+  {
+   "key": "count_30",
+   "text": "Thirty."
+  },
+  {
+   "key": "count_40",
+   "text": "Forty."
+  },
+  {
+   "key": "count_50",
+   "text": "Fifty."
+  },
+  {
+   "key": "count_60",
+   "text": "Sixty."
+  },
+  {
+   "key": "posture_chair_0",
+   "text": "Let's learn to sit on a chair for breathwork."
+  },
+  {
+   "key": "posture_chair_1",
+   "text": "Meditating in a chair is perfectly fine, as long as your spine stays straight."
+  },
+  {
+   "key": "posture_chair_2",
+   "text": "Sit on a sturdy chair, toward the front edge."
+  },
+  {
+   "key": "posture_chair_3",
+   "text": "Place your feet flat on the floor, hip-width apart and uncrossed."
+  },
+  {
+   "key": "posture_chair_4",
+   "text": "Lift tall through the spine, so it stays straight and easy."
+  },
+  {
+   "key": "posture_chair_5",
+   "text": "For support, you can place a small cushion behind your lower back. Keep it low, so your chest and lungs stay free to breathe fully."
+  },
+  {
+   "key": "posture_chair_6",
+   "text": "Rest your hands on your thighs. Soften your shoulders and jaw."
+  },
+  {
+   "key": "posture_chair_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_sukhasana_0",
+   "text": "Let's learn the easy cross-legged seat, Sukhasana."
+  },
+  {
+   "key": "posture_sukhasana_1",
+   "text": "Sit on a folded blanket or cushion, so your hips are a little higher than your knees."
+  },
+  {
+   "key": "posture_sukhasana_2",
+   "text": "Cross your shins loosely in front of you, each foot under the opposite knee."
+  },
+  {
+   "key": "posture_sukhasana_3",
+   "text": "If your knees feel strained, slip a cushion under each knee."
+  },
+  {
+   "key": "posture_sukhasana_4",
+   "text": "Rest your hands on your knees and lengthen the spine."
+  },
+  {
+   "key": "posture_sukhasana_5",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_sukhasana_6",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_sukhasana_7",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_sukhasana_8",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_seiza_0",
+   "text": "Let's learn the kneeling seat, Vajrasana, also called Seiza."
+  },
+  {
+   "key": "posture_seiza_1",
+   "text": "Kneel with your shins and the tops of your feet on the floor."
+  },
+  {
+   "key": "posture_seiza_2",
+   "text": "Rest your hips on a cushion or meditation bench between your heels, to take pressure off your knees and ankles."
+  },
+  {
+   "key": "posture_seiza_3",
+   "text": "Rest your hands on your thighs and sit tall."
+  },
+  {
+   "key": "posture_seiza_4",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_seiza_5",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_seiza_6",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_seiza_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_lotus_0",
+   "text": "Let's learn half and full lotus."
+  },
+  {
+   "key": "posture_lotus_1",
+   "text": "Begin cross-legged. For half lotus, tuck one foot onto the opposite thigh or calf."
+  },
+  {
+   "key": "posture_lotus_2",
+   "text": "For full lotus, tuck both feet onto the opposite thighs."
+  },
+  {
+   "key": "posture_lotus_3",
+   "text": "Skip this if your hips or knees feel tight or forced. Lotus isn't required for good meditation."
+  },
+  {
+   "key": "posture_lotus_4",
+   "text": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain."
+  },
+  {
+   "key": "posture_lotus_5",
+   "text": "Palms down feels grounding and calming. Palms up feels open and receptive."
+  },
+  {
+   "key": "posture_lotus_6",
+   "text": "You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras."
+  },
+  {
+   "key": "posture_lotus_7",
+   "text": "Stay here and breathe naturally. This is your seat for practice."
+  },
+  {
+   "key": "posture_savasana_0",
+   "text": "Let's learn to lie down for practice, Savasana."
+  },
+  {
+   "key": "posture_savasana_1",
+   "text": "Lie on your back on a mat, legs long and a little apart."
+  },
+  {
+   "key": "posture_savasana_2",
+   "text": "Let your feet fall open. Rest your arms a little away from your body, palms facing up."
+  },
+  {
+   "key": "posture_savasana_3",
+   "text": "If your lower back feels tight, place a cushion under your knees."
+  },
+  {
+   "key": "posture_savasana_4",
+   "text": "Let the whole body be heavy and still. Breathe naturally."
+  },
+  {
+   "key": "posture_standing_0",
+   "text": "Let's learn the standing posture for breathwork, Tadasana, mountain pose."
+  },
+  {
+   "key": "posture_standing_1",
+   "text": "Stand with your feet hip-width apart, weight even through both feet."
+  },
+  {
+   "key": "posture_standing_2",
+   "text": "Soften the knees, lengthen the spine, and let your arms hang long by your sides."
+  },
+  {
+   "key": "posture_standing_3",
+   "text": "Relax the shoulders away from the ears. Keep the chin level."
+  },
+  {
+   "key": "posture_standing_4",
+   "text": "Stand here and breathe naturally, steady as a mountain."
+  },
+  {
+   "key": "mudra_chin_0",
+   "text": "This is Chin mudra, the gesture of consciousness."
+  },
+  {
+   "key": "mudra_chin_1",
+   "text": "Touch the tip of your index finger to the tip of your thumb, making a gentle circle."
+  },
+  {
+   "key": "mudra_chin_2",
+   "text": "Let the other three fingers stay long and relaxed."
+  },
+  {
+   "key": "mudra_chin_3",
+   "text": "Rest your hands on your knees, palms facing down."
+  },
+  {
+   "key": "mudra_chin_4",
+   "text": "Palms down is grounding and calming. Use it for slow, steady breathing, like Ujjayi or the Three-Part Breath."
+  },
+  {
+   "key": "mudra_chin_5",
+   "text": "Hold Chin mudra and breathe slowly with me."
+  },
+  {
+   "key": "mudra_jnana_0",
+   "text": "This is Jnana mudra, the gesture of wisdom."
+  },
+  {
+   "key": "mudra_jnana_1",
+   "text": "Join the tips of the index finger and the thumb, just as in Chin mudra."
+  },
+  {
+   "key": "mudra_jnana_2",
+   "text": "Now turn the palms to face up, resting the backs of the hands on your knees."
+  },
+  {
+   "key": "mudra_jnana_3",
+   "text": "Palms up feels open and receptive. Use it for meditation and quiet breathing."
+  },
+  {
+   "key": "mudra_jnana_4",
+   "text": "Hold Jnana mudra and breathe slowly with me."
+  },
+  {
+   "key": "mudra_dhyana_0",
+   "text": "This is Dhyana mudra, the gesture of meditation."
+  },
+  {
+   "key": "mudra_dhyana_1",
+   "text": "Rest both hands in your lap, palms facing up."
+  },
+  {
+   "key": "mudra_dhyana_2",
+   "text": "Place the right hand on top of the left, and let the tips of the thumbs touch, forming an oval."
+  },
+  {
+   "key": "mudra_dhyana_3",
+   "text": "It settles the mind. Use it for long, quiet practices and meditation."
+  },
+  {
+   "key": "mudra_dhyana_4",
+   "text": "Rest your hands in Dhyana mudra and breathe with me."
+  },
+  {
+   "key": "mudra_anjali_0",
+   "text": "This is Anjali mudra, the gesture of greeting and gratitude."
+  },
+  {
+   "key": "mudra_anjali_1",
+   "text": "Bring the palms together in front of your heart, fingers pointing up."
+  },
+  {
+   "key": "mudra_anjali_2",
+   "text": "Press the palms gently and evenly, and let the elbows soften out to the sides."
+  },
+  {
+   "key": "mudra_anjali_3",
+   "text": "Use it to begin and to close your practice, with a moment of gratitude."
+  },
+  {
+   "key": "mudra_anjali_4",
+   "text": "Hold Anjali mudra and breathe into your heart."
+  },
+  {
+   "key": "mudra_vishnu_0",
+   "text": "This is Vishnu mudra, the hand for alternate nostril breathing."
+  },
+  {
+   "key": "mudra_vishnu_1",
+   "text": "Use your right hand. Fold the index and middle fingers down into the palm."
+  },
+  {
+   "key": "mudra_vishnu_2",
+   "text": "The thumb will close the right nostril, and the ring finger will close the left."
+  },
+  {
+   "key": "mudra_vishnu_3",
+   "text": "Use it for Nadi Shodhana, alternate nostril breathing."
+  },
+  {
+   "key": "mudra_vishnu_4",
+   "text": "Hold Vishnu mudra lightly, and breathe gently."
+  },
+  {
+   "key": "mudra_prana_0",
+   "text": "This is Prana mudra, the gesture of vital energy."
+  },
+  {
+   "key": "mudra_prana_1",
+   "text": "Touch the tips of your ring finger and little finger to the tip of your thumb."
+  },
+  {
+   "key": "mudra_prana_2",
+   "text": "Keep the index and middle fingers long. Rest the hands on your knees, palms up."
+  },
+  {
+   "key": "mudra_prana_3",
+   "text": "It is uplifting and energizing. Use it before or after energizing breaths."
+  },
+  {
+   "key": "mudra_prana_4",
+   "text": "Hold Prana mudra and breathe with me."
+  },
+  {
+   "key": "mudra_adi_0",
+   "text": "This is Adi mudra, the first gesture."
+  },
+  {
+   "key": "mudra_adi_1",
+   "text": "Fold your thumb into the palm, and gently close the fingers over it, making a soft fist."
+  },
+  {
+   "key": "mudra_adi_2",
+   "text": "Rest the fists on your thighs, palms facing down."
+  },
+  {
+   "key": "mudra_adi_3",
+   "text": "It calms the nervous system and helps the breath reach deeper into the chest."
+  },
+  {
+   "key": "mudra_adi_4",
+   "text": "Hold Adi mudra and breathe deeply with me."
+  },
+  {
+   "key": "mantra_om_0",
+   "text": "Om is the sound of the universe, the first vibration. It has three sounds. Listen."
+  },
+  {
+   "key": "mantra_om_1",
+   "text": "Aaah."
+  },
+  {
+   "key": "mantra_om_2",
+   "text": "Ooooh."
+  },
+  {
+   "key": "mantra_om_3",
+   "text": "Mmmmm."
+  },
+  {
+   "key": "mantra_om_4",
+   "text": "Ommmmm."
+  },
+  {
+   "key": "mantra_om_5",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_6",
+   "text": "Feel the vibration fade into silence."
+  },
+  {
+   "key": "mantra_so_hum_0",
+   "text": "So Hum means, I am that. It rides on the breath. Listen."
+  },
+  {
+   "key": "mantra_so_hum_1",
+   "text": "Sooo, as you breathe in."
+  },
+  {
+   "key": "mantra_so_hum_2",
+   "text": "Hummm, as you breathe out."
+  },
+  {
+   "key": "mantra_so_hum_3",
+   "text": "Sooo. Hummm."
+  },
+  {
+   "key": "mantra_so_hum_4",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_so_hum_5",
+   "text": "Now continue silently. So on the inhale. Hum on the exhale."
+  },
+  {
+   "key": "mantra_om_shanti_0",
+   "text": "Shanti means peace. We say it three times: peace in body, in mind, and in spirit. Listen."
+  },
+  {
+   "key": "mantra_om_shanti_1",
+   "text": "Shaaan."
+  },
+  {
+   "key": "mantra_om_shanti_2",
+   "text": "Teee."
+  },
+  {
+   "key": "mantra_om_shanti_3",
+   "text": "Shaaan-tee."
+  },
+  {
+   "key": "mantra_om_shanti_4",
+   "text": "Om. Shaanti. Shaanti. Shaanti."
+  },
+  {
+   "key": "mantra_om_shanti_5",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_shanti_6",
+   "text": "Rest in the peace you have made."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_0",
+   "text": "Om Namah Shivaya means, I bow to the inner self. Listen to each sound."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_1",
+   "text": "Naa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_2",
+   "text": "Mah."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_3",
+   "text": "Shee."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_4",
+   "text": "Vaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_5",
+   "text": "Yaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_6",
+   "text": "Om. Naa-mah. Shee-vaa-yaa."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_7",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_namah_shivaya_8",
+   "text": "Let the words settle in your heart."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_0",
+   "text": "Om Mani Padme Hum is the mantra of compassion: the jewel in the lotus. Listen to each sound."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_1",
+   "text": "Mah."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_2",
+   "text": "Nee."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_3",
+   "text": "Pahd."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_4",
+   "text": "May."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_5",
+   "text": "Hoom."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_6",
+   "text": "Om. Mah-nee. Pahd-may. Hoom."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_7",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_om_mani_padme_hum_8",
+   "text": "May your heart be open and kind."
+  },
+  {
+   "key": "mantra_lokah_samastah_0",
+   "text": "Lokah Samastah Sukhino Bhavantu means, may all beings everywhere be happy and free. Listen to each word."
+  },
+  {
+   "key": "mantra_lokah_samastah_1",
+   "text": "Loh-kah."
+  },
+  {
+   "key": "mantra_lokah_samastah_2",
+   "text": "Sah-mahs-tah."
+  },
+  {
+   "key": "mantra_lokah_samastah_3",
+   "text": "Soo-khee-noh."
+  },
+  {
+   "key": "mantra_lokah_samastah_4",
+   "text": "Bah-vahn-too."
+  },
+  {
+   "key": "mantra_lokah_samastah_5",
+   "text": "Loh-kah. Sah-mahs-tah. Soo-khee-noh. Bah-vahn-too."
+  },
+  {
+   "key": "mantra_lokah_samastah_6",
+   "text": "Now chant with me."
+  },
+  {
+   "key": "mantra_lokah_samastah_7",
+   "text": "Send this wish out to everyone you know, and everyone you do not."
+  },
+  {
+   "key": "cue_in",
+   "text": "In..."
+  },
+  {
+   "key": "cue_out",
+   "text": "Out..."
+  },
+  {
+   "key": "cue_hold",
+   "text": "Hold..."
+  },
+  {
+   "key": "cue_last",
+   "text": "Last breath."
+  },
+  {
+   "key": "hr_connected",
+   "text": "I can feel your heartbeat now. We will listen to it together."
+  },
+  {
+   "key": "hr_settling",
+   "text": "Your heart is beginning to slow. Beautiful."
+  },
+  {
+   "key": "hr_calm",
+   "text": "Your heart has settled into calm. Stay with this."
+  },
+  {
+   "key": "hr_high",
+   "text": "Your heart is working a little hard. Soften, and lengthen the exhale."
+  },
+  {
+   "key": "hr_rapid",
+   "text": "Your heart rises with this practice. That is natural."
+  },
+  {
+   "key": "hr_rest",
+   "text": "Your heart rate is high. Pause, and breathe normally until it settles."
+  },
+  {
+   "key": "hr_lost",
+   "text": "I have lost your heart monitor. Keep breathing. I am still with you."
+  },
+  {
+   "key": "hr_complete",
+   "text": "See how your heart has softened since we began."
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "anadriya": [
+  {
+   "keys": [
+    "posture_sukhasana_5",
+    "posture_sukhasana_6",
+    "posture_sukhasana_7",
+    "mudra_chin_0",
+    "mudra_chin_1",
+    "mudra_chin_2",
+    "mudra_chin_3",
+    "mudra_chin_4",
+    "mudra_chin_5"
+   ],
+   "aliases": {
+    "posture_sukhasana_5": [
+     "posture_seiza_4",
+     "posture_lotus_4"
+    ],
+    "posture_sukhasana_6": [
+     "posture_seiza_5",
+     "posture_lotus_5"
+    ],
+    "posture_sukhasana_7": [
+     "posture_seiza_6",
+     "posture_lotus_6"
+    ]
+   },
+   "prompt": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain. <break time=\"1.5s\" /> Palms down feels grounding and calming. Palms up feels open and receptive. <break time=\"1.5s\" /> You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras. <break time=\"1.5s\" /> This is Chin mudra, the gesture of consciousness. <break time=\"1.5s\" /> Touch the tip of your index finger to the tip of your thumb, making a gentle circle. <break time=\"1.5s\" /> Let the other three fingers stay long and relaxed. <break time=\"1.5s\" /> Rest your hands on your knees, palms facing down. <break time=\"1.5s\" /> Palms down is grounding and calming. Use it for slow, steady breathing, like Ujjayi or the Three-Part Breath. <break time=\"1.5s\" /> Hold Chin mudra and breathe slowly with me."
+  },
+  {
+   "keys": [
+    "mudra_jnana_0",
+    "mudra_jnana_1",
+    "mudra_jnana_2",
+    "mudra_jnana_3",
+    "mudra_jnana_4",
+    "mudra_dhyana_0",
+    "mudra_dhyana_1",
+    "mudra_dhyana_2",
+    "mudra_dhyana_3"
+   ],
+   "aliases": {},
+   "prompt": "This is Jnana mudra, the gesture of wisdom. <break time=\"1.5s\" /> Join the tips of the index finger and the thumb, just as in Chin mudra. <break time=\"1.5s\" /> Now turn the palms to face up, resting the backs of the hands on your knees. <break time=\"1.5s\" /> Palms up feels open and receptive. Use it for meditation and quiet breathing. <break time=\"1.5s\" /> Hold Jnana mudra and breathe slowly with me. <break time=\"1.5s\" /> This is Dhyana mudra, the gesture of meditation. <break time=\"1.5s\" /> Rest both hands in your lap, palms facing up. <break time=\"1.5s\" /> Place the right hand on top of the left, and let the tips of the thumbs touch, forming an oval. <break time=\"1.5s\" /> It settles the mind. Use it for long, quiet practices and meditation."
+  },
+  {
+   "keys": [
+    "mudra_dhyana_4",
+    "mudra_anjali_0",
+    "mudra_anjali_1",
+    "mudra_anjali_2",
+    "mudra_anjali_3",
+    "mudra_anjali_4",
+    "mudra_vishnu_0",
+    "mudra_vishnu_1",
+    "mudra_vishnu_2"
+   ],
+   "aliases": {},
+   "prompt": "Rest your hands in Dhyana mudra and breathe with me. <break time=\"1.5s\" /> This is Anjali mudra, the gesture of greeting and gratitude. <break time=\"1.5s\" /> Bring the palms together in front of your heart, fingers pointing up. <break time=\"1.5s\" /> Press the palms gently and evenly, and let the elbows soften out to the sides. <break time=\"1.5s\" /> Use it to begin and to close your practice, with a moment of gratitude. <break time=\"1.5s\" /> Hold Anjali mudra and breathe into your heart. <break time=\"1.5s\" /> This is Vishnu mudra, the hand for alternate nostril breathing. <break time=\"1.5s\" /> Use your right hand. Fold the index and middle fingers down into the palm. <break time=\"1.5s\" /> The thumb will close the right nostril, and the ring finger will close the left."
+  },
+  {
+   "keys": [
+    "mudra_vishnu_3",
+    "mudra_vishnu_4",
+    "mudra_prana_0",
+    "mudra_prana_1",
+    "mudra_prana_2",
+    "mudra_prana_3",
+    "mudra_prana_4",
+    "mudra_adi_0",
+    "mudra_adi_1"
+   ],
+   "aliases": {},
+   "prompt": "Use it for Nadi Shodhana, alternate nostril breathing. <break time=\"1.5s\" /> Hold Vishnu mudra lightly, and breathe gently. <break time=\"1.5s\" /> This is Prana mudra, the gesture of vital energy. <break time=\"1.5s\" /> Touch the tips of your ring finger and little finger to the tip of your thumb. <break time=\"1.5s\" /> Keep the index and middle fingers long. Rest the hands on your knees, palms up. <break time=\"1.5s\" /> It is uplifting and energizing. Use it before or after energizing breaths. <break time=\"1.5s\" /> Hold Prana mudra and breathe with me. <break time=\"1.5s\" /> This is Adi mudra, the first gesture. <break time=\"1.5s\" /> Fold your thumb into the palm, and gently close the fingers over it, making a soft fist."
+  },
+  {
+   "keys": [
+    "mudra_adi_2",
+    "mudra_adi_3",
+    "mudra_adi_4",
+    "mantra_om_0",
+    "mantra_om_1",
+    "mantra_om_2",
+    "mantra_om_3",
+    "mantra_om_4",
+    "mantra_om_5"
+   ],
+   "aliases": {
+    "mantra_om_5": [
+     "mantra_so_hum_4",
+     "mantra_om_shanti_5",
+     "mantra_om_namah_shivaya_7",
+     "mantra_om_mani_padme_hum_7",
+     "mantra_lokah_samastah_6"
+    ]
+   },
+   "prompt": "Rest the fists on your thighs, palms facing down. <break time=\"1.5s\" /> It calms the nervous system and helps the breath reach deeper into the chest. <break time=\"1.5s\" /> Hold Adi mudra and breathe deeply with me. <break time=\"1.5s\" /> Om is the sound of the universe, the first vibration. It has three sounds. Listen. <break time=\"1.5s\" /> Aaah. <break time=\"1.5s\" /> Ooooh. <break time=\"1.5s\" /> Mmmmm. <break time=\"1.5s\" /> Ommmmm. <break time=\"1.5s\" /> Now chant with me."
+  },
+  {
+   "keys": [
+    "mantra_om_6",
+    "mantra_so_hum_0",
+    "mantra_so_hum_1",
+    "mantra_so_hum_2",
+    "mantra_so_hum_3",
+    "mantra_so_hum_5",
+    "mantra_om_shanti_0",
+    "mantra_om_shanti_1",
+    "mantra_om_shanti_2"
+   ],
+   "aliases": {},
+   "prompt": "Feel the vibration fade into silence. <break time=\"1.5s\" /> So Hum means, I am that. It rides on the breath. Listen. <break time=\"1.5s\" /> Sooo, as you breathe in. <break time=\"1.5s\" /> Hummm, as you breathe out. <break time=\"1.5s\" /> Sooo. Hummm. <break time=\"1.5s\" /> Now continue silently. So on the inhale. Hum on the exhale. <break time=\"1.5s\" /> Shanti means peace. We say it three times: peace in body, in mind, and in spirit. Listen. <break time=\"1.5s\" /> Shaaan. <break time=\"1.5s\" /> Teee."
+  },
+  {
+   "keys": [
+    "mantra_om_shanti_3",
+    "mantra_om_shanti_4",
+    "mantra_om_shanti_6",
+    "mantra_om_namah_shivaya_0",
+    "mantra_om_namah_shivaya_1",
+    "mantra_om_namah_shivaya_2",
+    "mantra_om_namah_shivaya_3",
+    "mantra_om_namah_shivaya_4",
+    "mantra_om_namah_shivaya_5"
+   ],
+   "aliases": {
+    "mantra_om_namah_shivaya_2": [
+     "mantra_om_mani_padme_hum_1"
+    ]
+   },
+   "prompt": "Shaaan-tee. <break time=\"1.5s\" /> Om. Shaanti. Shaanti. Shaanti. <break time=\"1.5s\" /> Rest in the peace you have made. <break time=\"1.5s\" /> Om Namah Shivaya means, I bow to the inner self. Listen to each sound. <break time=\"1.5s\" /> Naa. <break time=\"1.5s\" /> Mah. <break time=\"1.5s\" /> Shee. <break time=\"1.5s\" /> Vaa. <break time=\"1.5s\" /> Yaa."
+  },
+  {
+   "keys": [
+    "mantra_om_namah_shivaya_6",
+    "mantra_om_namah_shivaya_8",
+    "mantra_om_mani_padme_hum_0",
+    "mantra_om_mani_padme_hum_2",
+    "mantra_om_mani_padme_hum_3",
+    "mantra_om_mani_padme_hum_4",
+    "mantra_om_mani_padme_hum_5",
+    "mantra_om_mani_padme_hum_6",
+    "mantra_om_mani_padme_hum_8"
+   ],
+   "aliases": {},
+   "prompt": "Om. Naa-mah. Shee-vaa-yaa. <break time=\"1.5s\" /> Let the words settle in your heart. <break time=\"1.5s\" /> Om Mani Padme Hum is the mantra of compassion: the jewel in the lotus. Listen to each sound. <break time=\"1.5s\" /> Nee. <break time=\"1.5s\" /> Pahd. <break time=\"1.5s\" /> May. <break time=\"1.5s\" /> Hoom. <break time=\"1.5s\" /> Om. Mah-nee. Pahd-may. Hoom. <break time=\"1.5s\" /> May your heart be open and kind."
+  },
+  {
+   "keys": [
+    "mantra_lokah_samastah_0",
+    "mantra_lokah_samastah_1",
+    "mantra_lokah_samastah_2",
+    "mantra_lokah_samastah_3",
+    "mantra_lokah_samastah_4",
+    "mantra_lokah_samastah_5",
+    "mantra_lokah_samastah_7"
+   ],
+   "aliases": {},
+   "prompt": "Lokah Samastah Sukhino Bhavantu means, may all beings everywhere be happy and free. Listen to each word. <break time=\"1.5s\" /> Loh-kah. <break time=\"1.5s\" /> Sah-mahs-tah. <break time=\"1.5s\" /> Soo-khee-noh. <break time=\"1.5s\" /> Bah-vahn-too. <break time=\"1.5s\" /> Loh-kah. Sah-mahs-tah. Soo-khee-noh. Bah-vahn-too. <break time=\"1.5s\" /> Send this wish out to everyone you know, and everyone you do not."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "posture_sukhasana_5",
+    "posture_sukhasana_6",
+    "posture_sukhasana_7",
+    "mudra_chin_0",
+    "mudra_chin_1",
+    "mudra_chin_2",
+    "mudra_chin_3",
+    "mudra_chin_4",
+    "mudra_chin_5"
+   ],
+   "aliases": {
+    "posture_sukhasana_5": [
+     "posture_seiza_4",
+     "posture_lotus_4"
+    ],
+    "posture_sukhasana_6": [
+     "posture_seiza_5",
+     "posture_lotus_5"
+    ],
+    "posture_sukhasana_7": [
+     "posture_seiza_6",
+     "posture_lotus_6"
+    ]
+   },
+   "prompt": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain. <break time=\"1.5s\" /> Palms down feels grounding and calming. Palms up feels open and receptive. <break time=\"1.5s\" /> You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras. <break time=\"1.5s\" /> This is Chin mudra, the gesture of consciousness. <break time=\"1.5s\" /> Touch the tip of your index finger to the tip of your thumb, making a gentle circle. <break time=\"1.5s\" /> Let the other three fingers stay long and relaxed. <break time=\"1.5s\" /> Rest your hands on your knees, palms facing down. <break time=\"1.5s\" /> Palms down is grounding and calming. Use it for slow, steady breathing, like Ujjayi or the Three-Part Breath. <break time=\"1.5s\" /> Hold Chin mudra and breathe slowly with me."
+  },
+  {
+   "keys": [
+    "mudra_jnana_0",
+    "mudra_jnana_1",
+    "mudra_jnana_2",
+    "mudra_jnana_3",
+    "mudra_jnana_4",
+    "mudra_dhyana_0",
+    "mudra_dhyana_1",
+    "mudra_dhyana_2",
+    "mudra_dhyana_3"
+   ],
+   "aliases": {},
+   "prompt": "This is Jnana mudra, the gesture of wisdom. <break time=\"1.5s\" /> Join the tips of the index finger and the thumb, just as in Chin mudra. <break time=\"1.5s\" /> Now turn the palms to face up, resting the backs of the hands on your knees. <break time=\"1.5s\" /> Palms up feels open and receptive. Use it for meditation and quiet breathing. <break time=\"1.5s\" /> Hold Jnana mudra and breathe slowly with me. <break time=\"1.5s\" /> This is Dhyana mudra, the gesture of meditation. <break time=\"1.5s\" /> Rest both hands in your lap, palms facing up. <break time=\"1.5s\" /> Place the right hand on top of the left, and let the tips of the thumbs touch, forming an oval. <break time=\"1.5s\" /> It settles the mind. Use it for long, quiet practices and meditation."
+  },
+  {
+   "keys": [
+    "mudra_dhyana_4",
+    "mudra_anjali_0",
+    "mudra_anjali_1",
+    "mudra_anjali_2",
+    "mudra_anjali_3",
+    "mudra_anjali_4",
+    "mudra_vishnu_0",
+    "mudra_vishnu_1",
+    "mudra_vishnu_2"
+   ],
+   "aliases": {},
+   "prompt": "Rest your hands in Dhyana mudra and breathe with me. <break time=\"1.5s\" /> This is Anjali mudra, the gesture of greeting and gratitude. <break time=\"1.5s\" /> Bring the palms together in front of your heart, fingers pointing up. <break time=\"1.5s\" /> Press the palms gently and evenly, and let the elbows soften out to the sides. <break time=\"1.5s\" /> Use it to begin and to close your practice, with a moment of gratitude. <break time=\"1.5s\" /> Hold Anjali mudra and breathe into your heart. <break time=\"1.5s\" /> This is Vishnu mudra, the hand for alternate nostril breathing. <break time=\"1.5s\" /> Use your right hand. Fold the index and middle fingers down into the palm. <break time=\"1.5s\" /> The thumb will close the right nostril, and the ring finger will close the left."
+  },
+  {
+   "keys": [
+    "mudra_vishnu_3",
+    "mudra_vishnu_4",
+    "mudra_prana_0",
+    "mudra_prana_1",
+    "mudra_prana_2",
+    "mudra_prana_3",
+    "mudra_prana_4",
+    "mudra_adi_0",
+    "mudra_adi_1"
+   ],
+   "aliases": {},
+   "prompt": "Use it for Nadi Shodhana, alternate nostril breathing. <break time=\"1.5s\" /> Hold Vishnu mudra lightly, and breathe gently. <break time=\"1.5s\" /> This is Prana mudra, the gesture of vital energy. <break time=\"1.5s\" /> Touch the tips of your ring finger and little finger to the tip of your thumb. <break time=\"1.5s\" /> Keep the index and middle fingers long. Rest the hands on your knees, palms up. <break time=\"1.5s\" /> It is uplifting and energizing. Use it before or after energizing breaths. <break time=\"1.5s\" /> Hold Prana mudra and breathe with me. <break time=\"1.5s\" /> This is Adi mudra, the first gesture. <break time=\"1.5s\" /> Fold your thumb into the palm, and gently close the fingers over it, making a soft fist."
+  },
+  {
+   "keys": [
+    "mudra_adi_2",
+    "mudra_adi_3",
+    "mudra_adi_4",
+    "mantra_om_0",
+    "mantra_om_1",
+    "mantra_om_2",
+    "mantra_om_3",
+    "mantra_om_4",
+    "mantra_om_5"
+   ],
+   "aliases": {
+    "mantra_om_5": [
+     "mantra_so_hum_4",
+     "mantra_om_shanti_5",
+     "mantra_om_namah_shivaya_7",
+     "mantra_om_mani_padme_hum_7",
+     "mantra_lokah_samastah_6"
+    ]
+   },
+   "prompt": "Rest the fists on your thighs, palms facing down. <break time=\"1.5s\" /> It calms the nervous system and helps the breath reach deeper into the chest. <break time=\"1.5s\" /> Hold Adi mudra and breathe deeply with me. <break time=\"1.5s\" /> Om is the sound of the universe, the first vibration. It has three sounds. Listen. <break time=\"1.5s\" /> Aaah. <break time=\"1.5s\" /> Ooooh. <break time=\"1.5s\" /> Mmmmm. <break time=\"1.5s\" /> Ommmmm. <break time=\"1.5s\" /> Now chant with me."
+  },
+  {
+   "keys": [
+    "mantra_om_6",
+    "mantra_so_hum_0",
+    "mantra_so_hum_1",
+    "mantra_so_hum_2",
+    "mantra_so_hum_3",
+    "mantra_so_hum_5",
+    "mantra_om_shanti_0",
+    "mantra_om_shanti_1",
+    "mantra_om_shanti_2"
+   ],
+   "aliases": {},
+   "prompt": "Feel the vibration fade into silence. <break time=\"1.5s\" /> So Hum means, I am that. It rides on the breath. Listen. <break time=\"1.5s\" /> Sooo, as you breathe in. <break time=\"1.5s\" /> Hummm, as you breathe out. <break time=\"1.5s\" /> Sooo. Hummm. <break time=\"1.5s\" /> Now continue silently. So on the inhale. Hum on the exhale. <break time=\"1.5s\" /> Shanti means peace. We say it three times: peace in body, in mind, and in spirit. Listen. <break time=\"1.5s\" /> Shaaan. <break time=\"1.5s\" /> Teee."
+  },
+  {
+   "keys": [
+    "mantra_om_shanti_3",
+    "mantra_om_shanti_4",
+    "mantra_om_shanti_6",
+    "mantra_om_namah_shivaya_0",
+    "mantra_om_namah_shivaya_1",
+    "mantra_om_namah_shivaya_2",
+    "mantra_om_namah_shivaya_3",
+    "mantra_om_namah_shivaya_4",
+    "mantra_om_namah_shivaya_5"
+   ],
+   "aliases": {
+    "mantra_om_namah_shivaya_2": [
+     "mantra_om_mani_padme_hum_1"
+    ]
+   },
+   "prompt": "Shaaan-tee. <break time=\"1.5s\" /> Om. Shaanti. Shaanti. Shaanti. <break time=\"1.5s\" /> Rest in the peace you have made. <break time=\"1.5s\" /> Om Namah Shivaya means, I bow to the inner self. Listen to each sound. <break time=\"1.5s\" /> Naa. <break time=\"1.5s\" /> Mah. <break time=\"1.5s\" /> Shee. <break time=\"1.5s\" /> Vaa. <break time=\"1.5s\" /> Yaa."
+  },
+  {
+   "keys": [
+    "mantra_om_namah_shivaya_6",
+    "mantra_om_namah_shivaya_8",
+    "mantra_om_mani_padme_hum_0",
+    "mantra_om_mani_padme_hum_2",
+    "mantra_om_mani_padme_hum_3",
+    "mantra_om_mani_padme_hum_4",
+    "mantra_om_mani_padme_hum_5",
+    "mantra_om_mani_padme_hum_6",
+    "mantra_om_mani_padme_hum_8"
+   ],
+   "aliases": {},
+   "prompt": "Om. Naa-mah. Shee-vaa-yaa. <break time=\"1.5s\" /> Let the words settle in your heart. <break time=\"1.5s\" /> Om Mani Padme Hum is the mantra of compassion: the jewel in the lotus. Listen to each sound. <break time=\"1.5s\" /> Nee. <break time=\"1.5s\" /> Pahd. <break time=\"1.5s\" /> May. <break time=\"1.5s\" /> Hoom. <break time=\"1.5s\" /> Om. Mah-nee. Pahd-may. Hoom. <break time=\"1.5s\" /> May your heart be open and kind."
+  },
+  {
+   "keys": [
+    "mantra_lokah_samastah_0",
+    "mantra_lokah_samastah_1",
+    "mantra_lokah_samastah_2",
+    "mantra_lokah_samastah_3",
+    "mantra_lokah_samastah_4",
+    "mantra_lokah_samastah_5",
+    "mantra_lokah_samastah_7"
+   ],
+   "aliases": {},
+   "prompt": "Lokah Samastah Sukhino Bhavantu means, may all beings everywhere be happy and free. Listen to each word. <break time=\"1.5s\" /> Loh-kah. <break time=\"1.5s\" /> Sah-mahs-tah. <break time=\"1.5s\" /> Soo-khee-noh. <break time=\"1.5s\" /> Bah-vahn-too. <break time=\"1.5s\" /> Loh-kah. Sah-mahs-tah. Soo-khee-noh. Bah-vahn-too. <break time=\"1.5s\" /> Send this wish out to everyone you know, and everyone you do not."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "posture_sukhasana_5",
+    "posture_sukhasana_6",
+    "posture_sukhasana_7",
+    "mudra_chin_0",
+    "mudra_chin_1",
+    "mudra_chin_2",
+    "mudra_chin_3",
+    "mudra_chin_4",
+    "mudra_chin_5"
+   ],
+   "aliases": {
+    "posture_sukhasana_5": [
+     "posture_seiza_4",
+     "posture_lotus_4"
+    ],
+    "posture_sukhasana_6": [
+     "posture_seiza_5",
+     "posture_lotus_5"
+    ],
+    "posture_sukhasana_7": [
+     "posture_seiza_6",
+     "posture_lotus_6"
+    ]
+   },
+   "prompt": "Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain. <break time=\"1.5s\" /> Palms down feels grounding and calming. Palms up feels open and receptive. <break time=\"1.5s\" /> You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras. <break time=\"1.5s\" /> This is Chin mudra, the gesture of consciousness. <break time=\"1.5s\" /> Touch the tip of your index finger to the tip of your thumb, making a gentle circle. <break time=\"1.5s\" /> Let the other three fingers stay long and relaxed. <break time=\"1.5s\" /> Rest your hands on your knees, palms facing down. <break time=\"1.5s\" /> Palms down is grounding and calming. Use it for slow, steady breathing, like Ujjayi or the Three-Part Breath. <break time=\"1.5s\" /> Hold Chin mudra and breathe slowly with me."
+  },
+  {
+   "keys": [
+    "mudra_jnana_0",
+    "mudra_jnana_1",
+    "mudra_jnana_2",
+    "mudra_jnana_3",
+    "mudra_jnana_4",
+    "mudra_dhyana_0",
+    "mudra_dhyana_1",
+    "mudra_dhyana_2",
+    "mudra_dhyana_3"
+   ],
+   "aliases": {},
+   "prompt": "This is Jnana mudra, the gesture of wisdom. <break time=\"1.5s\" /> Join the tips of the index finger and the thumb, just as in Chin mudra. <break time=\"1.5s\" /> Now turn the palms to face up, resting the backs of the hands on your knees. <break time=\"1.5s\" /> Palms up feels open and receptive. Use it for meditation and quiet breathing. <break time=\"1.5s\" /> Hold Jnana mudra and breathe slowly with me. <break time=\"1.5s\" /> This is Dhyana mudra, the gesture of meditation. <break time=\"1.5s\" /> Rest both hands in your lap, palms facing up. <break time=\"1.5s\" /> Place the right hand on top of the left, and let the tips of the thumbs touch, forming an oval. <break time=\"1.5s\" /> It settles the mind. Use it for long, quiet practices and meditation."
+  },
+  {
+   "keys": [
+    "mudra_dhyana_4",
+    "mudra_anjali_0",
+    "mudra_anjali_1",
+    "mudra_anjali_2",
+    "mudra_anjali_3",
+    "mudra_anjali_4",
+    "mudra_vishnu_0",
+    "mudra_vishnu_1",
+    "mudra_vishnu_2"
+   ],
+   "aliases": {},
+   "prompt": "Rest your hands in Dhyana mudra and breathe with me. <break time=\"1.5s\" /> This is Anjali mudra, the gesture of greeting and gratitude. <break time=\"1.5s\" /> Bring the palms together in front of your heart, fingers pointing up. <break time=\"1.5s\" /> Press the palms gently and evenly, and let the elbows soften out to the sides. <break time=\"1.5s\" /> Use it to begin and to close your practice, with a moment of gratitude. <break time=\"1.5s\" /> Hold Anjali mudra and breathe into your heart. <break time=\"1.5s\" /> This is Vishnu mudra, the hand for alternate nostril breathing. <break time=\"1.5s\" /> Use your right hand. Fold the index and middle fingers down into the palm. <break time=\"1.5s\" /> The thumb will close the right nostril, and the ring finger will close the left."
+  },
+  {
+   "keys": [
+    "mudra_vishnu_3",
+    "mudra_vishnu_4",
+    "mudra_prana_0",
+    "mudra_prana_1",
+    "mudra_prana_2",
+    "mudra_prana_3",
+    "mudra_prana_4",
+    "mudra_adi_0",
+    "mudra_adi_1"
+   ],
+   "aliases": {},
+   "prompt": "Use it for Nadi Shodhana, alternate nostril breathing. <break time=\"1.5s\" /> Hold Vishnu mudra lightly, and breathe gently. <break time=\"1.5s\" /> This is Prana mudra, the gesture of vital energy. <break time=\"1.5s\" /> Touch the tips of your ring finger and little finger to the tip of your thumb. <break time=\"1.5s\" /> Keep the index and middle fingers long. Rest the hands on your knees, palms up. <break time=\"1.5s\" /> It is uplifting and energizing. Use it before or after energizing breaths. <break time=\"1.5s\" /> Hold Prana mudra and breathe with me. <break time=\"1.5s\" /> This is Adi mudra, the first gesture. <break time=\"1.5s\" /> Fold your thumb into the palm, and gently close the fingers over it, making a soft fist."
+  },
+  {
+   "keys": [
+    "mudra_adi_2",
+    "mudra_adi_3",
+    "mudra_adi_4",
+    "mantra_om_0",
+    "mantra_om_1",
+    "mantra_om_2",
+    "mantra_om_3",
+    "mantra_om_4",
+    "mantra_om_5"
+   ],
+   "aliases": {
+    "mantra_om_5": [
+     "mantra_so_hum_4",
+     "mantra_om_shanti_5",
+     "mantra_om_namah_shivaya_7",
+     "mantra_om_mani_padme_hum_7",
+     "mantra_lokah_samastah_6"
+    ]
+   },
+   "prompt": "Rest the fists on your thighs, palms facing down. <break time=\"1.5s\" /> It calms the nervous system and helps the breath reach deeper into the chest. <break time=\"1.5s\" /> Hold Adi mudra and breathe deeply with me. <break time=\"1.5s\" /> Om is the sound of the universe, the first vibration. It has three sounds. Listen. <break time=\"1.5s\" /> Aaah. <break time=\"1.5s\" /> Ooooh. <break time=\"1.5s\" /> Mmmmm. <break time=\"1.5s\" /> Ommmmm. <break time=\"1.5s\" /> Now chant with me."
+  },
+  {
+   "keys": [
+    "mantra_om_6",
+    "mantra_so_hum_0",
+    "mantra_so_hum_1",
+    "mantra_so_hum_2",
+    "mantra_so_hum_3",
+    "mantra_so_hum_5",
+    "mantra_om_shanti_0",
+    "mantra_om_shanti_1",
+    "mantra_om_shanti_2"
+   ],
+   "aliases": {},
+   "prompt": "Feel the vibration fade into silence. <break time=\"1.5s\" /> So Hum means, I am that. It rides on the breath. Listen. <break time=\"1.5s\" /> Sooo, as you breathe in. <break time=\"1.5s\" /> Hummm, as you breathe out. <break time=\"1.5s\" /> Sooo. Hummm. <break time=\"1.5s\" /> Now continue silently. So on the inhale. Hum on the exhale. <break time=\"1.5s\" /> Shanti means peace. We say it three times: peace in body, in mind, and in spirit. Listen. <break time=\"1.5s\" /> Shaaan. <break time=\"1.5s\" /> Teee."
+  },
+  {
+   "keys": [
+    "mantra_om_shanti_3",
+    "mantra_om_shanti_4",
+    "mantra_om_shanti_6",
+    "mantra_om_namah_shivaya_0",
+    "mantra_om_namah_shivaya_1",
+    "mantra_om_namah_shivaya_2",
+    "mantra_om_namah_shivaya_3",
+    "mantra_om_namah_shivaya_4",
+    "mantra_om_namah_shivaya_5"
+   ],
+   "aliases": {
+    "mantra_om_namah_shivaya_2": [
+     "mantra_om_mani_padme_hum_1"
+    ]
+   },
+   "prompt": "Shaaan-tee. <break time=\"1.5s\" /> Om. Shaanti. Shaanti. Shaanti. <break time=\"1.5s\" /> Rest in the peace you have made. <break time=\"1.5s\" /> Om Namah Shivaya means, I bow to the inner self. Listen to each sound. <break time=\"1.5s\" /> Naa. <break time=\"1.5s\" /> Mah. <break time=\"1.5s\" /> Shee. <break time=\"1.5s\" /> Vaa. <break time=\"1.5s\" /> Yaa."
+  },
+  {
+   "keys": [
+    "mantra_om_namah_shivaya_6",
+    "mantra_om_namah_shivaya_8",
+    "mantra_om_mani_padme_hum_0",
+    "mantra_om_mani_padme_hum_2",
+    "mantra_om_mani_padme_hum_3",
+    "mantra_om_mani_padme_hum_4",
+    "mantra_om_mani_padme_hum_5",
+    "mantra_om_mani_padme_hum_6",
+    "mantra_om_mani_padme_hum_8"
+   ],
+   "aliases": {},
+   "prompt": "Om. Naa-mah. Shee-vaa-yaa. <break time=\"1.5s\" /> Let the words settle in your heart. <break time=\"1.5s\" /> Om Mani Padme Hum is the mantra of compassion: the jewel in the lotus. Listen to each sound. <break time=\"1.5s\" /> Nee. <break time=\"1.5s\" /> Pahd. <break time=\"1.5s\" /> May. <break time=\"1.5s\" /> Hoom. <break time=\"1.5s\" /> Om. Mah-nee. Pahd-may. Hoom. <break time=\"1.5s\" /> May your heart be open and kind."
+  },
+  {
+   "keys": [
+    "mantra_lokah_samastah_0",
+    "mantra_lokah_samastah_1",
+    "mantra_lokah_samastah_2",
+    "mantra_lokah_samastah_3",
+    "mantra_lokah_samastah_4",
+    "mantra_lokah_samastah_5",
+    "mantra_lokah_samastah_7"
+   ],
+   "aliases": {},
+   "prompt": "Lokah Samastah Sukhino Bhavantu means, may all beings everywhere be happy and free. Listen to each word. <break time=\"1.5s\" /> Loh-kah. <break time=\"1.5s\" /> Sah-mahs-tah. <break time=\"1.5s\" /> Soo-khee-noh. <break time=\"1.5s\" /> Bah-vahn-too. <break time=\"1.5s\" /> Loh-kah. Sah-mahs-tah. Soo-khee-noh. Bah-vahn-too. <break time=\"1.5s\" /> Send this wish out to everyone you know, and everyone you do not."
+  }
+ ]
+}

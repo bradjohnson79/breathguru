@@ -43,6 +43,10 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
   const posture = useRef<{ from: PoseName; to: PoseName; at: number }>({ from: 'lotus', to: 'lotus', at: -99 });
   const props = useRef<Partial<Record<PostureProp, THREE.Group | null>>>({});
   const c = useMemo(() => buildGuruCharacter(guruId), [guruId]);
+  // The mudra close-up finds the speaking guru's navel by name.
+  useEffect(() => {
+    if (speaks) c.j.hips.name = 'guru-hips';
+  }, [c, speaks]);
   const holder = useRef<THREE.Group>(null);
   const yaw = useRef(0);
   const drag = useRef<{ x: number; moved: number } | null>(null);

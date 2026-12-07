@@ -304,9 +304,10 @@ function makeBlockHand(skin, side, s = 1) {
   for (let i = 0; i < 4; i++) {
     const L = [0.042, 0.05, 0.048, 0.04][i] * s;
     const f = M(tbox(0.017 * s, 0.015 * s, L, 0.02 * s, 0.017 * s, 0.45), skin);
-    f.position.set((-0.027 + i * 0.018) * s, -0.072 * s, 0.002 * s); f.rotation.x = 0.15; h.add(f);
+    // index finger beside the thumb
+    f.position.set(side * (0.027 - i * 0.018) * s, -0.072 * s, 0.002 * s); f.rotation.x = 0.15; h.add(f);
   }
-  const th = M(tbox(0.022 * s, 0.018 * s, 0.04 * s, 0.022 * s, 0.018 * s, 0.45), skin); th.position.set(0.038 * s * -side, -0.02 * s, 0.012 * s); th.rotation.z = 0.55 * -side; th.rotation.x = 0.4; h.add(th);
+  const th = M(tbox(0.022 * s, 0.018 * s, 0.04 * s, 0.022 * s, 0.018 * s, 0.45), skin); th.position.set(0.038 * s * side, -0.02 * s, 0.012 * s); th.rotation.z = 0.55 * side; th.rotation.x = 0.4; h.add(th);
   return h;
 }
 function makeHand(skin, side, s = 1) {
@@ -315,10 +316,10 @@ function makeHand(skin, side, s = 1) {
   const fl = [0.042, 0.048, 0.046, 0.038];
   for (let i = 0; i < 4; i++) {
     const f = M(cap(0.0075 * s, fl[i] * s), skin);
-    f.position.set((-0.022 + i * 0.0147) * s, -0.085 * s - fl[i] * s * 0.4, 0.002 * s);
-    f.rotation.x = 0.18; f.rotation.z = (i - 1.5) * 0.05; h.add(f);
+    f.position.set(side * (0.022 - i * 0.0147) * s, -0.085 * s - fl[i] * s * 0.4, 0.002 * s); // index beside the thumb
+    f.rotation.x = 0.18; f.rotation.z = side * (1.5 - i) * 0.05; h.add(f);
   }
-  const th = M(cap(0.009 * s, 0.03 * s), skin); th.position.set(0.03 * s * -side, -0.05 * s, 0.012 * s); th.rotation.z = 0.6 * -side; th.rotation.x = 0.5; h.add(th);
+  const th = M(cap(0.009 * s, 0.03 * s), skin); th.position.set(0.03 * s * side, -0.05 * s, 0.012 * s); th.rotation.z = 0.6 * side; th.rotation.x = 0.5; h.add(th); // thumb on the anatomically correct side (was mirrored)
   return h;
 }
 
@@ -790,7 +791,7 @@ export function pose(c, name, w = 1) {
     c.j.wrR.rotation.set(0, -0.5, 0); c.j.wrL.rotation.set(0, 0.5, 0);
     c.j.head.rotation.set(0, 0, 0);
   }
-  if (name === 'chair' || name === 'seiza' || name === 'sukhasana' || name === 'savasana') {
+  if (name === 'chair' || name === 'seiza' || name === 'sukhasana' || name === 'savasana' || name === 'anjali' || name === 'dhyana') {
     if (c.j.pleat) c.j.pleat.visible = false;
     const down = new THREE.Vector3(0, -1, 0), q = new THREE.Quaternion(), qi = new THREE.Quaternion(), v = new THREE.Vector3();
     const aim = (j, dir, parentQ) => { q.setFromUnitVectors(down, v.copy(dir).normalize()); if (parentQ) { qi.copy(parentQ).invert(); j.quaternion.copy(qi.multiply(q)); } else j.quaternion.copy(q); return q.clone(); };
@@ -821,7 +822,7 @@ export function pose(c, name, w = 1) {
       }
       handsOnThighs(0.75);
     }
-    if (name === 'sukhasana') {
+    if (name === 'sukhasana' || name === 'anjali' || name === 'dhyana') {
       // Easy cross-legged on a cushion: hips a little higher than the knees, shins loosely crossed
       c.j.hips.position.y = 0.3;
       for (const [k, sx] of [['R', -1], ['L', 1]]) {
@@ -833,6 +834,24 @@ export function pose(c, name, w = 1) {
         c.j['wr' + k].rotation.set(-0.3, sx * 0.6, sx * -0.2);
       }
       c.j.head.rotation.set(0.04, 0, 0);
+      const A = c.armTune ?? {};
+      const W = Math.abs(c.j.shL.position.x) / 0.25; // narrower shoulders reach the midline sooner
+      if (name === 'anjali') {
+        // Anjali mudra: palms pressed together in front of the heart, elbows soft and wide
+        for (const [k, sx] of [['R', -1], ['L', 1]]) {
+          const sq = aim(c.j['sh' + k], new THREE.Vector3(sx * (A.s0 ?? 0.05), A.s1 ?? -0.75, A.s2 ?? 0.62));
+          aim(c.j['el' + k], new THREE.Vector3(-sx * (A.e0 ?? 0.62) * W, A.e1 ?? 0.5, A.e2 ?? 0), sq);
+          c.j['wr' + k].rotation.set(A.w0 ?? 0, sx * (A.w1 ?? 1.4), sx * (A.w2 ?? 0.7));
+        }
+      }
+      if (name === 'dhyana') {
+        // Dhyana mudra: hands resting in the lap, right hand on the left, palms up, thumbs touching
+        for (const [k, sx] of [['R', -1], ['L', 1]]) {
+          const sq = aim(c.j['sh' + k], new THREE.Vector3(sx * (A.s0 ?? 0.12), A.s1 ?? -1, A.s2 ?? 0.1));
+          aim(c.j['el' + k], new THREE.Vector3(-sx * (A.e0 ?? 0.68) * W, A.e1 ?? -0.55, A.e2 ?? 0.6), sq);
+          c.j['wr' + k].rotation.set(A.w0 ?? 0, sx * (A.w1 ?? 1.4), sx * (A.w2 ?? 0));
+        }
+      }
     }
     if (name === 'savasana') {
       // Lying on the back, head to the left of the screen, arms a little away from the body, palms up

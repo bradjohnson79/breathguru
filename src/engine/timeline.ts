@@ -2,7 +2,7 @@
 // answers "where are we at time t?". No React or native imports, so it is
 // unit-tested in plain Node (see tests/engine.test.ts).
 
-import type { BreathSound, Exercise, Nostril, PhaseKind, PostureName, PostureProp } from '../data/types';
+import type { BreathSound, Exercise, Nostril, PhaseKind, MudraName, PostureName, PostureProp } from '../data/types';
 
 export interface Step {
   index: number;
@@ -29,6 +29,8 @@ export interface Step {
   pose?: PostureName;
   prop?: PostureProp;
   clipKeys?: string[];
+  /** Mudra lessons: the mudra shown in the hands close-up. */
+  mudra?: MudraName;
   /** Demonstration cycles before the rounds: the gurus show it, you watch. */
   demo?: 'slow' | 'normal';
   /** The guru adds a word of encouragement here (the first breath after 1/4, 1/2 and 3/4 of the session). */
@@ -64,12 +66,16 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
   };
 
   if (exercise.type === 'posture') {
-    // Clip keys 'posture_<lesson>_<n>', n counting lines across the lesson (see data/postures.ts).
-    let n = 0;
-    const lesson = exercise.id.replace('posture-', '');
+    // Clip keys '<lesson id with _>_<n>' ('posture_chair_0', 'mudra_chin_2'), n counting distinct
+    // lines across the lesson; a repeated line (a chant) reuses its clip. Same as lessonClipKeys.
+    const prefix = exercise.id.replace(/-/g, '_');
+    const seen = new Map<string, string>();
     for (const seg of exercise.segments) {
-      const clipKeys = seg.lines.map(() => `posture_${lesson}_${n++}`);
-      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys });
+      const clipKeys = seg.lines.map((l) => {
+        if (!seen.has(l)) seen.set(l, `${prefix}_${seen.size}`);
+        return seen.get(l)!;
+      });
+      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys, mudra: seg.mudra });
     }
     return { exerciseId: exercise.id, rounds: 0, steps, totalSeconds: round1(t) };
   }

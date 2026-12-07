@@ -21,7 +21,7 @@ export const MOUTH_EXPRS: string[];
 export const MOUTH_LEVELS: number[];
 export const TEX: { mode: 'canvas' | 'baked'; baked: Record<string, unknown>; load: ((src: unknown) => THREE.Texture) | null; record: Record<string, string> | null };
 export type Expression = 'neutral' | 'smile' | 'serene' | 'wonder' | 'concern';
-export type PoseName = 'idle' | 'apose' | 'present' | 'open' | 'meditate' | 'qigong' | 'lotus' | 'nadi' | 'bellows' | 'standing' | 'chair' | 'seiza' | 'sukhasana' | 'savasana';
+export type PoseName = 'idle' | 'apose' | 'present' | 'open' | 'meditate' | 'qigong' | 'lotus' | 'nadi' | 'bellows' | 'standing' | 'chair' | 'seiza' | 'sukhasana' | 'savasana' | 'anjali' | 'dhyana';
 export function makeChar(preset: CharacterPreset): Character;
 export function pose(c: Character, name: PoseName, w?: number): void;
 export function breathe(c: Character, t: number, opts?: { rate?: number; depth?: number; b?: number }): number;

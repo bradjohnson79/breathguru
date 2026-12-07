@@ -54,6 +54,11 @@ export const POSTURES: PostureLesson[] = [
       seg('Arrive', 'standing', ["Let's learn the easy cross-legged seat, Sukhasana."], 5),
       seg('Sit', 'sukhasana', ['Sit on a folded blanket or cushion, so your hips are a little higher than your knees.', 'Cross your shins loosely in front of you, each foot under the opposite knee.'], 13, 'cushion'),
       seg('Support', 'sukhasana', ['If your knees feel strained, slip a cushion under each knee.', 'Rest your hands on your knees and lengthen the spine.'], 11, 'cushion'),
+      seg('Hands', 'sukhasana', [
+        'Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain.',
+        'Palms down feels grounding and calming. Palms up feels open and receptive.',
+        'You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras.',
+      ], 17, 'cushion'),
       seg('Breathe', 'sukhasana', ['Stay here and breathe naturally. This is your seat for practice.'], 30, 'cushion'),
     ],
   },
@@ -72,6 +77,11 @@ export const POSTURES: PostureLesson[] = [
       seg('Arrive', 'standing', ["Let's learn the kneeling seat, Vajrasana, also called Seiza."], 6),
       seg('Kneel', 'seiza', ['Kneel with your shins and the tops of your feet on the floor.', 'Rest your hips on a cushion or meditation bench between your heels, to take pressure off your knees and ankles.'], 14, 'bench'),
       seg('Settle', 'seiza', ['Rest your hands on your thighs and sit tall.'], 6, 'bench'),
+      seg('Hands', 'seiza', [
+        'Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain.',
+        'Palms down feels grounding and calming. Palms up feels open and receptive.',
+        'You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras.',
+      ], 17, 'bench'),
       seg('Breathe', 'seiza', ['Stay here and breathe naturally. This is your seat for practice.'], 30, 'bench'),
     ],
   },
@@ -92,6 +102,11 @@ export const POSTURES: PostureLesson[] = [
       seg('Arrive', 'standing', ["Let's learn half and full lotus."], 4),
       seg('Half lotus', 'sukhasana', ['Begin cross-legged. For half lotus, tuck one foot onto the opposite thigh or calf.'], 9, 'cushion'),
       seg('Full lotus', 'lotus', ['For full lotus, tuck both feet onto the opposite thighs.', "Skip this if your hips or knees feel tight or forced. Lotus isn't required for good meditation."], 13, 'cushion'),
+      seg('Hands', 'lotus', [
+        'Now the hands. Rest them on your knees or thighs, wherever your arms hang without strain.',
+        'Palms down feels grounding and calming. Palms up feels open and receptive.',
+        'You can also join the thumb and index finger, in Chin or Jnana mudra. You will find them in Mudras.',
+      ], 17, 'cushion'),
       seg('Breathe', 'lotus', ['Stay here and breathe naturally. This is your seat for practice.'], 30, 'cushion'),
     ],
   },
@@ -133,8 +148,16 @@ export const POSTURES: PostureLesson[] = [
   },
 ];
 
-/** Clip keys for a lesson's lines, in order. */
-export function postureClipKeys(lesson: PostureLesson): string[][] {
-  let n = 0;
-  return lesson.segments.map((s) => s.lines.map(() => `posture_${lesson.id.replace('posture-', '')}_${n++}`));
+/** Clip keys for a lesson's lines, in order: '<id with _>_<n>', a repeated line reusing its clip. */
+export function lessonClipKeys(lesson: PostureLesson): string[][] {
+  const prefix = lesson.id.replace(/-/g, '_');
+  const seen = new Map<string, string>();
+  return lesson.segments.map((s) =>
+    s.lines.map((l) => {
+      if (!seen.has(l)) seen.set(l, `${prefix}_${seen.size}`);
+      return seen.get(l)!;
+    }),
+  );
 }
+/** @deprecated use lessonClipKeys */
+export const postureClipKeys = lessonClipKeys;

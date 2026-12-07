@@ -43,7 +43,7 @@ export interface ExerciseVariant {
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 
-export type Category = 'calming' | 'energizing' | 'balancing' | 'cooling' | 'focus' | 'nidra' | 'posture';
+export type Category = 'calming' | 'energizing' | 'balancing' | 'cooling' | 'focus' | 'nidra' | 'posture' | 'mudra' | 'mantra';
 
 export interface NidraSegment {
   /** Stage name, shown on screen (e.g. "Sankalpa"). */
@@ -90,7 +90,8 @@ export interface NidraExercise extends ExerciseBase {
   segments: NidraSegment[];
 }
 
-export type PostureName = 'standing' | 'chair' | 'sukhasana' | 'seiza' | 'lotus' | 'savasana';
+export type PostureName = 'standing' | 'chair' | 'sukhasana' | 'seiza' | 'lotus' | 'savasana' | 'anjali' | 'dhyana' | 'nadi';
+export type MudraName = 'chin' | 'jnana' | 'dhyana' | 'anjali' | 'vishnu' | 'prana' | 'adi';
 export type PostureProp = 'chair' | 'cushion' | 'bench' | 'mat';
 
 export interface PostureSegment {
@@ -98,15 +99,22 @@ export interface PostureSegment {
   /** The guru's posture during this segment; they move into it smoothly. */
   pose: PostureName;
   prop?: PostureProp;
-  /** Lines spoken in order. Each has a recorded clip 'posture_<lesson>_<n>' (n counts across the lesson). */
+  /** Lines spoken in order. Each has a recorded clip '<lesson id with _>_<n>' (see lessonClipKeys). */
   lines: string[];
   seconds: number;
+  /** Mudra lessons: the hands shown forming this mudra in the close-up circle. */
+  mudra?: MudraName;
 }
 
-/** A guided lesson in how to sit, kneel, lie or stand for practice. */
+/**
+ * A guided lesson: how to sit, kneel, lie or stand (category 'posture'), a hand
+ * mudra ('mudra') or a mantra ('mantra'). The guru speaks each line in turn.
+ */
 export interface PostureLesson extends ExerciseBase {
   type: 'posture';
   segments: PostureSegment[];
+  /** Mudra lessons: the mudra this lesson teaches. */
+  mudra?: MudraName;
 }
 
 export type Exercise = PranayamaExercise | NidraExercise | PostureLesson;

@@ -27,6 +27,7 @@ const chars = which.map((id, i) => {
   c.root.rotation.y = Number(q.get('yaw') || 0);
   scene.add(c.root);
   c.chakras.set(!!q.get('chakras'));
+  if (q.get('tune')) c.armTune = JSON.parse(q.get('tune'));
   pose(c, q.get('pose') || 'lotus');
   breathe(c, 0, { b: Number(q.get('b') || 0.5) });
   setFace(c, q.get('expr') || 'serene', 0, 0);

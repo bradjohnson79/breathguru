@@ -1,6 +1,6 @@
 # Splits new batches (e.g. voice/raw/post_<guru>_<i><take>.mp3) into one clip per line
 # and merges their lip-sync envelopes into voice/envelopes.json. Run from the repo root.
-import json, subprocess, re, os, sys, numpy as np
+import json, shutil, subprocess, re, os, sys, numpy as np
 # Usage: python3 scripts/voice/split-new.py <name>  (reads voice/<name>-chunks.json and voice/raw/<prefix>_<guru>_<i><take>.mp3)
 NAME = sys.argv[1] if len(sys.argv) > 1 else 'posture'
 RAW = {'posture': 'post'}.get(NAME, NAME)
@@ -40,6 +40,10 @@ for g, cs in chunks.items():
             pcm = subprocess.run(['ffmpeg','-loglevel','error','-i',dst,'-ac','1','-ar','16000','-f','f32le','-'], capture_output=True, check=True).stdout
             a = np.frombuffer(pcm, dtype=np.float32); hop = 16000//30
             rms[key] = [float(np.sqrt(np.mean(a[k:k+hop]**2))) for k in range(0, len(a), hop)]
+            # Lines shared word for word by other lessons are recorded once and copied.
+            for alias in c.get('aliases', {}).get(key, []):
+                shutil.copyfile(dst, f'assets/voices/{g}/{alias}.mp3')
+                rms[alias] = rms[key]
     ref = np.percentile(np.concatenate([np.array(v) for v in rms.values()]), 98)
     for k, v in rms.items():
         env[g][k] = ''.join(str(min(9, int(round(9*min(1, x/ref)**0.8)))) if x/ref > 0.06 else '0' for x in v)

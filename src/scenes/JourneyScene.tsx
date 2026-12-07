@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { GURUS, type GuruTheme } from '../data/gurus';
 import type { SessionState } from '../engine/timeline';
 import { GuruFigure, type GuruLive } from './GuruFigure';
+import { MudraInset } from './MudraInset';
 import { WORLD_SPACING, WORLDS, buildWorlds, rand } from './journey/worlds';
 
 // The session scene. The gurus sit on a floating lotus with the breath orb
@@ -33,6 +34,9 @@ const FRAMING: Record<string, [number, number, number]> = {
   seiza: [0.02, 0.85, 4.1],
   lotus: [0.0, 0.85, 4.1],
   savasana: [-0.45, 2.3, 5.6],
+  anjali: [0.05, 0.85, 4.1],
+  dhyana: [0.0, 0.85, 4.1],
+  nadi: [0.1, 0.85, 4.1],
 };
 
 const OUTER_PETALS = 9;
@@ -174,7 +178,7 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
     });
 
     // Slow drifting camera, always framing the gurus.
-    const want: [number, number, number] = lesson && s.step.pose ? FRAMING[s.step.pose] : [group ? 0.25 : 0.12, 0.85, camZ];
+    const want: [number, number, number] = lesson && s.step.pose && FRAMING[s.step.pose] ? FRAMING[s.step.pose] : [group ? 0.25 : 0.12, 0.85, camZ];
     const fr = frame.current;
     for (let k = 0; k < 3; k++) fr[k] += (want[k] - fr[k]) * Math.min(1, dt * 1.2);
     camera.position.set(Math.sin(t * 0.045) * 0.7, fr[1] + Math.sin(t * 0.07) * 0.12, fr[2] + Math.sin(t * 0.03) * 0.25);
@@ -263,6 +267,7 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
             <cylinderGeometry args={[1.25, 1.35, 0.08, 48]} />
             <meshStandardMaterial color="#d8c3a5" roughness={0.8} />
           </mesh>
+          <MudraInset guruId={guruId} accent={accent} sample={sample} />
         </>
       ) : (
         <>

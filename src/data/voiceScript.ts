@@ -1,6 +1,8 @@
 import { GURUS, type Guru } from './gurus';
 import { HEART_LINES } from './heartLines';
-import { POSTURES, postureClipKeys } from './postures';
+import { MANTRAS } from './mantras';
+import { MUDRAS } from './mudras';
+import { lessonClipKeys, POSTURES } from './postures';
 
 // The full spoken script for every guru: each line has a stable key, and the
 // app plays assets/voices/<guru>/<key>.mp3 for it (recorded with ElevenLabs).
@@ -40,9 +42,14 @@ export function scriptFor(guru: Guru): ScriptLine[] {
   for (const [k, text] of Object.entries(MODIFIERS)) out.push({ key: `mod_${k}`, text });
   for (const n of COUNT_NUMBERS) out.push({ key: `count_${n}`, text: `${WORDS[n]}.` });
   // Posture lessons: the same words for every guru, in each guru's voice.
-  for (const lesson of POSTURES) {
-    const keys = postureClipKeys(lesson).flat();
-    lesson.segments.flatMap((s) => s.lines).forEach((text, i) => out.push({ key: keys[i], text }));
+  for (const lesson of [...POSTURES, ...MUDRAS, ...MANTRAS]) {
+    const keys = lessonClipKeys(lesson).flat();
+    const seen = new Set<string>();
+    lesson.segments.flatMap((s) => s.lines).forEach((text, i) => {
+      if (seen.has(keys[i])) return;
+      seen.add(keys[i]);
+      out.push({ key: keys[i], text });
+    });
   }
   // One-word phase cues.
   out.push({ key: 'cue_in', text: 'In...' }, { key: 'cue_out', text: 'Out...' }, { key: 'cue_hold', text: 'Hold...' }, { key: 'cue_last', text: 'Last breath.' });
