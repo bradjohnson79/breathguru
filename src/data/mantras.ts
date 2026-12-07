@@ -1,3 +1,4 @@
+import { CHANTS } from './chants';
 import type { PostureLesson, PostureSegment } from './types';
 
 // Simple mantras, taught slowly: the meaning, each sound on its own, the whole mantra,
@@ -119,6 +120,9 @@ const SPECS: MantraSpec[] = [
 
 const TOGETHER = 'Now chant with me.';
 
+/** Room for a chant recording (when one has been added) plus a breath before the next. */
+const fitChant = (key: string, seconds: number) => (CHANTS[key] ? Math.max(seconds, Math.ceil(CHANTS[key].seconds + 2)) : seconds);
+
 export const MANTRAS: PostureLesson[] = SPECS.map((m) => {
   const chant = Math.max(5, Math.round(m.whole.length / 4));
   return {
@@ -134,13 +138,13 @@ export const MANTRAS: PostureLesson[] = SPECS.map((m) => {
     segments: [
       seg('Meaning', [m.intro], Math.max(9, fit([m.intro]))),
       seg('How', [m.how], fit([m.how])),
-      ...m.sounds.map((s) => seg('Listen', [s], 4.5)),
-      seg('Slowly', [m.whole], chant + 1),
+      ...m.sounds.map((s, i) => ({ ...seg('Listen', [s], fitChant(`${m.id}-sound-${i + 1}`, 4.5)), chant: `${m.id}-sound-${i + 1}` })),
+      { ...seg('Slowly', [m.whole], fitChant(m.id, chant + 1)), chant: m.id },
       seg('Why', [m.why], fit([m.why])),
       seg('Over time', [m.overTime], fit([m.overTime])),
       seg('When', [m.feeling], fit([m.feeling])),
       seg('Together', [TOGETHER], 3),
-      ...Array.from({ length: m.chants }, () => seg('Chant', [m.whole], chant + 3)),
+      ...Array.from({ length: m.chants }, () => ({ ...seg('Chant', [m.whole], fitChant(m.id, chant + 3)), chant: m.id })),
       seg('Silence', [m.close], 14),
     ],
   };

@@ -33,6 +33,8 @@ export interface Step {
   mudra?: MudraName;
   /** Walking meditation: seconds per counted step (default one count a second). */
   countSeconds?: number;
+  /** Mantras: the chant recording to play for this step's line (src/data/chants.ts key). */
+  chant?: string;
   /** Demonstration cycles before the rounds: the gurus show it, you watch. */
   demo?: 'slow' | 'normal';
   /** The guru adds a word of encouragement here (the first breath after 1/4, 1/2 and 3/4 of the session). */
@@ -77,7 +79,7 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
         if (!seen.has(l)) seen.set(l, `${prefix}_${seen.size}`);
         return seen.get(l)!;
       });
-      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys, mudra: seg.mudra });
+      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys, mudra: seg.mudra, chant: seg.chant });
       // Walking meditation: breaths counted in steps ("In... two, three"), one count per step.
       const w = seg.walk;
       if (w) {

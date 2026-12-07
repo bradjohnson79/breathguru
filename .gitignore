@@ -41,3 +41,5 @@ yarn-error.*
 /android
 voice/raw/
 voice/*-urls.txt
+voice/chants-raw/*
+!voice/chants-raw/README.md

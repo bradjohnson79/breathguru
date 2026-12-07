@@ -1,4 +1,5 @@
 import { joinSay, phaseCue, sayCount, sayLine, type Guru, type Utterance } from '../data/gurus';
+import { CHANTS } from '../data/chants';
 import type { Step } from './timeline';
 
 export interface SessionOptions {
@@ -34,6 +35,8 @@ export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[]
 
   if (step.kind === 'guided') {
     let lines: Utterance[] = (step.lines ?? []).map((text, i) => ({ text, clips: step.clipKeys?.[i] ? [step.clipKeys[i]] : [] }));
+    // A mantra chant recording, when one has been added, is played instead of the guru's line.
+    if (step.chant && CHANTS[step.chant]) lines = lines.map((u) => ({ ...u, clips: [`chant:${step.chant}`] }));
     if (step.role === 'intro') lines = [sayLine(guru, 'welcome', seed), sayLine(guru, 'begin', seed)];
     if (step.role === 'outro') lines = [sayLine(guru, 'complete', seed)];
     if (step.role === 'demoSlow' || step.role === 'demoNormal' || step.role === 'demoJoin') lines = [sayLine(guru, step.role, 0)];

@@ -2,6 +2,7 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 import * as Speech from 'expo-speech';
 
 import type { Guru, Utterance } from '../data/gurus';
+import { CHANTS } from '../data/chants';
 import { VOICE_CLIPS, type VoiceClip } from '../data/voiceClips';
 
 // Guru speech. Lines with a recorded clip for every part play the guru's own
@@ -65,7 +66,7 @@ export function clipsFor(guru: Guru, say: Utterance): VoiceClip[] | null {
   if (!bank || !say.clips.length) return null;
   const out: VoiceClip[] = [];
   for (const k of say.clips) {
-    const c = bank[k];
+    const c = k.startsWith('chant:') ? CHANTS[k.slice(6)] : bank[k];
     if (!c) return null;
     out.push(c);
   }

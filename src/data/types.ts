@@ -106,6 +106,8 @@ export interface PostureSegment {
   mudra?: MudraName;
   /** Walking meditation: after the lines, breathe in for `inhale` steps and out for `exhale` steps, `rounds` times. */
   walk?: { inhale: number; exhale: number; stepSeconds: number; rounds: number };
+  /** Mantras: a chant recording (src/data/chants.ts key) played instead of the guru's recorded line, when one exists. */
+  chant?: string;
 }
 
 /**
