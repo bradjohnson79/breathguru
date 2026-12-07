@@ -6,7 +6,7 @@ import { GURUS, type Guru } from './gurus';
 // 'mod_<name>' for the small add-ons to a breath cue, and 'count_<n>' for counts.
 
 export type LineField = keyof Guru['lines'];
-export const LINE_FIELDS: LineField[] = ['welcome', 'begin', 'inhale', 'exhale', 'hold', 'holdEmpty', 'rapid', 'encouragement', 'lastRound', 'complete'];
+export const LINE_FIELDS: LineField[] = ['welcome', 'begin', 'inhale', 'exhale', 'hold', 'holdEmpty', 'rapid', 'encouragement', 'lastRound', 'complete', 'demoSlow', 'demoNormal', 'demoJoin'];
 
 /** Short add-ons spoken right after a breath cue ("Breathe in" + "left nostril"). */
 export const MODIFIERS = {

@@ -2,62 +2,11 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
-import { countWord, pickLine, phaseCue, type Guru } from '../data/gurus';
-import { speakAs, stopSpeaking } from './voice';
+import type { Guru, Utterance } from '../data/gurus';
+import { cuesForStep, type Cue, type SessionOptions } from './cues';
+import { speakAs, stopSpeaking, voiceState } from './voice';
 import { stateAt, type SessionState, type Step, type Timeline } from './timeline';
 
-export interface SessionOptions {
-  voice: boolean;
-  counting: boolean;
-  haptics: boolean;
-}
-
-interface Cue {
-  at: number; // seconds into the step
-  text?: string;
-  haptic?: 'inhale' | 'exhale' | 'hold' | 'beat' | 'done';
-  /** Stop any queued speech first (keeps phase cues on time). */
-  interrupt?: boolean;
-}
-
-const COUNTED: Step['kind'][] = ['inhale', 'exhale', 'hold', 'holdEmpty'];
-
-/** Every spoken word and haptic tap for one step, in the guru's voice. */
-export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[] {
-  const cues: Cue[] = [];
-  const seed = step.index * 7 + step.round;
-
-  if (step.kind === 'guided') {
-    let lines = step.lines ?? [];
-    if (step.role === 'intro') lines = [pickLine(guru.lines.welcome, seed), pickLine(guru.lines.begin, seed)];
-    if (step.role === 'outro') lines = [pickLine(guru.lines.complete, seed)];
-    const spacing = lines.length ? (step.seconds * 0.85) / lines.length : 0;
-    lines.forEach((text, i) => cues.push({ at: i * spacing, text }));
-    if (step.role === 'outro') cues.push({ at: 0, haptic: 'done' });
-    return cues;
-  }
-
-  let cue = phaseCue(guru, { ...step, kind: step.kind as Exclude<Step["kind"], "guided"> }, seed);
-  if (step.roundStart && step.round > 1) {
-    if (step.round === step.totalRounds) cue = `${pickLine(guru.lines.lastRound, seed)} ${cue}`;
-    else if (step.round % 2 === 0) cue = `${pickLine(guru.lines.encouragement, seed)} ${cue}`;
-  }
-  if (step.kind === 'rapid') cue = pickLine(guru.lines.rapid, seed);
-
-  const haptic = step.kind === 'inhale' ? 'inhale' : step.kind === 'exhale' ? 'exhale' : step.kind === 'rapid' ? 'beat' : 'hold';
-  cues.push({ at: 0, text: cue, haptic, interrupt: true });
-
-  if (step.kind === 'rapid' && step.beats && step.beatSeconds) {
-    for (let b = 1; b < step.beats; b++) {
-      const spoken = opts.counting && b % 10 === 0 ? String(b) : undefined;
-      cues.push({ at: b * step.beatSeconds, haptic: 'beat', text: spoken });
-    }
-  } else if (opts.counting && COUNTED.includes(step.kind) && step.seconds >= 3 && step.sound !== 'hum' && step.sound !== 'om') {
-    // "Breathe in ... two ... three ... four"
-    for (let s = 1; s < Math.floor(step.seconds); s++) cues.push({ at: s, text: countWord(s + 1) });
-  }
-  return cues;
-}
 
 export interface BreathSession {
   /** Snapshot for the UI, updated about 10 times a second. */
@@ -96,9 +45,10 @@ export function useBreathSession(
   const cueCache = useMemo(() => new Map<number, Cue[]>(), [timeline, guru, opts.counting]);
 
   useEffect(() => {
-    const speak = (text: string, interrupt?: boolean) => {
+    const speak = (say: Utterance, interrupt?: boolean, skipIfBusy?: boolean) => {
       if (!optsRef.current.voice) return;
-      speakAs(guru, text, interrupt);
+      if (skipIfBusy && voiceState.speaking) return;
+      speakAs(guru, say, interrupt);
     };
     const buzz = (kind: NonNullable<Cue['haptic']>) => {
       if (!optsRef.current.haptics || Platform.OS === 'web') return;
@@ -121,12 +71,10 @@ export function useBreathSession(
       }
       while (fired.current.cue < cues.length && cues[fired.current.cue].at <= s.stepElapsed + 0.05) {
         const c = cues[fired.current.cue++];
-        if (c.text) speak(c.text, c.interrupt);
+        if (c.say) speak(c.say, c.interrupt, c.skipIfBusy);
         if (c.haptic) buzz(c.haptic);
       }
-      setState((prev) =>
-        prev.step.index === step.index && prev.stepRemaining === s.stepRemaining && prev.beat === s.beat && prev.done === s.done ? prev : s,
-      );
+      setState(s);
       if (s.done) {
         finished.current = true;
         onCompleteRef.current(Math.round(timeline.totalSeconds), timeline.rounds);
@@ -174,6 +122,6 @@ export function currentGuidedLine(step: Step, guru: Guru, stepElapsed: number): 
   if (step.kind !== 'guided') return undefined;
   const cues = cuesForStep(step, guru, { voice: true, counting: false, haptics: false });
   let line: string | undefined;
-  for (const c of cues) if (c.text && c.at <= stepElapsed + 0.05) line = c.text;
+  for (const c of cues) if (c.say && c.at <= stepElapsed + 0.05) line = c.say.text;
   return line;
 }

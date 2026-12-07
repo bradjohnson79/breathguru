@@ -32,6 +32,10 @@ export interface Guru {
     encouragement: string[];
     lastRound: string[];
     complete: string[];
+    /** Guided demos (Bellows, alternate nostril): watch slowly, watch at normal pace, then join in. */
+    demoSlow: string[];
+    demoNormal: string[];
+    demoJoin: string[];
   };
 }
 
@@ -56,6 +60,9 @@ export const GURUS: Guru[] = [
       encouragement: ['Beautiful.', 'You are doing wonderfully.', 'Lovely and steady.', 'Feel that calm building.', 'Wonderful. Keep going.'],
       lastRound: ['Last round.', 'One more round. Make it your best.'],
       complete: ['Beautifully done. Rest here and notice how you feel.', 'Well done. Carry this calm with you.'],
+      demoSlow: ['Watch me first. Slow and easy.'],
+      demoNormal: ['Now at the normal pace.'],
+      demoJoin: ['Now you join me. Together.'],
     },
   },
   {
@@ -78,6 +85,9 @@ export const GURUS: Guru[] = [
       encouragement: ['Good.', 'Steady mind, steady breath.', 'Very good. The prana is flowing.', 'Stay with the breath.', 'Good. Remain a witness.'],
       lastRound: ['Final round.', 'The last round. Full attention.'],
       complete: ['The practice is complete. Sit in silence and observe.', 'Hari Om. Rest now in the stillness you have made.'],
+      demoSlow: ['First, observe. Slowly.'],
+      demoNormal: ['Now, the proper pace.'],
+      demoJoin: ['Now you. Practise with me.'],
     },
   },
   {
@@ -100,6 +110,9 @@ export const GURUS: Guru[] = [
       encouragement: ['Peaceful.', 'Gently. Just this breath.', 'If the mind wanders, smile and return.', 'Very good, friend.', 'Calm and present.'],
       lastRound: ['The final round.', 'One last round, fully present.'],
       complete: ['May you be peaceful. May you be happy. The practice is complete.', 'Rest here a moment. Notice the peace that is already within you.'],
+      demoSlow: ['First, just watch. Slow and gentle.'],
+      demoNormal: ['Now at the usual pace.'],
+      demoJoin: ['Now, breathe with me, friend.'],
     },
   },
 ];
@@ -110,24 +123,46 @@ export function getGuru(id: string | null | undefined): Guru {
   return GURUS.find((g) => g.id === id) ?? GURUS[0];
 }
 
+/** Something a guru says: the words (captions, on-device speech) and the recorded clips that say them. */
+export interface Utterance {
+  text: string;
+  clips: string[];
+}
+
+export const pickIndex = (n: number, seed: number) => Math.abs(Math.floor(seed)) % n;
+
 /** Deterministic pick so a given step always gets the same phrase. */
 export function pickLine(lines: string[], seed: number): string {
-  return lines[Math.abs(Math.floor(seed)) % lines.length];
+  return lines[pickIndex(lines.length, seed)];
+}
+
+/** One of the guru's own lines, with its clip key ('<field>_<index>'). */
+export function sayLine(guru: Guru, field: keyof Guru['lines'], seed: number): Utterance {
+  const i = pickIndex(guru.lines[field].length, seed);
+  return { text: guru.lines[field][i], clips: [`${field}_${i}`] };
+}
+
+/** Joins utterances into one ("Last round." + "Breathe in."). */
+export function joinSay(...parts: Utterance[]): Utterance {
+  return { text: parts.map((p) => p.text).join(' '), clips: parts.flatMap((p) => p.clips) };
 }
 
 const NOSTRIL_WORD: Record<Nostril, string> = { left: 'left', right: 'right', both: '' };
 
 /** Builds the spoken cue for a breathing phase in a guru's voice. */
-export function phaseCue(guru: Guru, phase: Pick<BreathPhase, 'kind' | 'nostril' | 'mouth' | 'sound'>, seed: number): string {
-  const base = pickLine(guru.lines[phase.kind], seed);
+export function phaseCue(guru: Guru, phase: Pick<BreathPhase, 'kind' | 'nostril' | 'mouth' | 'sound'>, seed: number): Utterance {
+  const base = sayLine(guru, phase.kind as keyof Guru['lines'], seed);
   if (phase.kind === 'inhale' || phase.kind === 'exhale') {
-    if (phase.nostril && phase.nostril !== 'both') return `${base}, ${NOSTRIL_WORD[phase.nostril]}`;
-    if (phase.sound === 'hum') return `${base}, humming`;
-    if (phase.sound === 'om') return 'Chant Om';
-    if (phase.mouth) return `${base} through the mouth`;
+    if (phase.nostril && phase.nostril !== 'both') return { text: `${base.text}, ${NOSTRIL_WORD[phase.nostril]} nostril`, clips: [...base.clips, `mod_${phase.nostril}`] };
+    if (phase.sound === 'hum') return { text: `${base.text}, humming`, clips: [...base.clips, 'mod_hum'] };
+    if (phase.sound === 'om') return { text: 'Chant Om', clips: ['mod_om'] };
+    if (phase.mouth) return { text: `${base.text} through the mouth`, clips: [...base.clips, 'mod_mouth'] };
   }
   return base;
 }
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
 export const countWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
+
+/** A spoken count ("three"), with its clip. */
+export const sayCount = (n: number): Utterance => ({ text: countWord(n), clips: [`count_${n}`] });

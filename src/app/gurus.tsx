@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button, Card, Emblem } from '../components/ui';
 import { GURUS } from '../data';
-import { pickLine } from '../data/gurus';
+import { joinSay, sayLine } from '../data/gurus';
 import { speakAs } from '../engine/voice';
 import { GuruPreview } from '../scenes/GuruPreview';
 import { useAppState } from '../state/AppState';
@@ -13,7 +13,7 @@ export default function Gurus() {
   const { guru: current, update } = useAppState();
   return (
     <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }}>
-      <GuruPreview guru={current} onTap={() => speakAs(current, pickLine(current.lines.welcome, Date.now()), true)} />
+      <GuruPreview guru={current} onTap={() => speakAs(current, sayLine(current, 'welcome', Date.now()), true)} />
       <Text style={styles.previewHint}>Drag to turn {current.name} around. Tap to say hello.</Text>
       <Text style={styles.intro}>Each guru has their own voice, words and colours. Your choice guides every practice.</Text>
       {GURUS.map((g) => {
@@ -40,7 +40,7 @@ export default function Gurus() {
                 color={g.theme.accent}
                 style={{ marginTop: 12, paddingVertical: 10 }}
                 onPress={() => {
-                  speakAs(g, `${g.lines.welcome[0]} ${g.lines.begin[0]}`, true);
+                  speakAs(g, joinSay(sayLine(g, 'welcome', 0), sayLine(g, 'begin', 0)), true);
                 }}
               />
             </Card>

@@ -1,17 +1,263 @@
-node:internal/modules/esm/resolve:275
-    throw new ERR_MODULE_NOT_FOUND(
-          ^
-
-Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/claude/breath-guru/src/data/gurus' imported from /home/claude/breath-guru/src/data/voiceScript.ts
-    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
-    at moduleResolve (node:internal/modules/esm/resolve:865:10)
-    at defaultResolve (node:internal/modules/esm/resolve:989:11)
-    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
-    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
-    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
-    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
-  code: 'ERR_MODULE_NOT_FOUND',
-  url: 'file:///home/claude/breath-guru/src/data/gurus'
+{
+ "anadriya": [
+  {
+   "keys": [
+    "welcome_0",
+    "welcome_1",
+    "begin_0",
+    "begin_1",
+    "inhale_0",
+    "inhale_1",
+    "inhale_2",
+    "exhale_0",
+    "exhale_1"
+   ],
+   "prompt": "Welcome. I am so glad you are here. <break time=\"1.5s\" /> Welcome back. Let us breathe together. <break time=\"1.5s\" /> Sit comfortably and let your shoulders soften. We begin now. <break time=\"1.5s\" /> Find a tall, easy posture. Let us begin. <break time=\"1.5s\" /> Breathe in. <break time=\"1.5s\" /> Inhale. <break time=\"1.5s\" /> Breathe in gently. <break time=\"1.5s\" /> Breathe out. <break time=\"1.5s\" /> Exhale."
+  },
+  {
+   "keys": [
+    "exhale_2",
+    "hold_0",
+    "hold_1",
+    "hold_2",
+    "holdEmpty_0",
+    "holdEmpty_1",
+    "holdEmpty_2",
+    "rapid_0",
+    "rapid_1"
+   ],
+   "prompt": "And release. <break time=\"1.5s\" /> Hold. <break time=\"1.5s\" /> Hold softly. <break time=\"1.5s\" /> Pause at the top. <break time=\"1.5s\" /> Rest empty. <break time=\"1.5s\" /> Pause. <break time=\"1.5s\" /> Rest here. <break time=\"1.5s\" /> Begin the pumps. Strong and steady. <break time=\"1.5s\" /> Here we go. Steady rhythm."
+  },
+  {
+   "keys": [
+    "encouragement_0",
+    "encouragement_1",
+    "encouragement_2",
+    "encouragement_3",
+    "encouragement_4",
+    "lastRound_0",
+    "lastRound_1",
+    "complete_0",
+    "complete_1"
+   ],
+   "prompt": "Beautiful. <break time=\"1.5s\" /> You are doing wonderfully. <break time=\"1.5s\" /> Lovely and steady. <break time=\"1.5s\" /> Feel that calm building. <break time=\"1.5s\" /> Wonderful. Keep going. <break time=\"1.5s\" /> Last round. <break time=\"1.5s\" /> One more round. Make it your best. <break time=\"1.5s\" /> Beautifully done. Rest here and notice how you feel. <break time=\"1.5s\" /> Well done. Carry this calm with you."
+  },
+  {
+   "keys": [
+    "demoSlow_0",
+    "demoNormal_0",
+    "demoJoin_0",
+    "mod_left",
+    "mod_right",
+    "mod_hum",
+    "mod_om",
+    "mod_mouth",
+    "count_2"
+   ],
+   "prompt": "Watch me first. Slow and easy. <break time=\"1.5s\" /> Now at the normal pace. <break time=\"1.5s\" /> Now you join me. Together. <break time=\"1.5s\" /> Left nostril. <break time=\"1.5s\" /> Right nostril. <break time=\"1.5s\" /> Humming. <break time=\"1.5s\" /> Chant Om. <break time=\"1.5s\" /> Through the mouth. <break time=\"1.5s\" /> Two."
+  },
+  {
+   "keys": [
+    "count_3",
+    "count_4",
+    "count_5",
+    "count_6",
+    "count_7",
+    "count_8",
+    "count_9",
+    "count_10",
+    "count_11"
+   ],
+   "prompt": "Three. <break time=\"1.5s\" /> Four. <break time=\"1.5s\" /> Five. <break time=\"1.5s\" /> Six. <break time=\"1.5s\" /> Seven. <break time=\"1.5s\" /> Eight. <break time=\"1.5s\" /> Nine. <break time=\"1.5s\" /> Ten. <break time=\"1.5s\" /> Eleven."
+  },
+  {
+   "keys": [
+    "count_12",
+    "count_13",
+    "count_14",
+    "count_15",
+    "count_16",
+    "count_20",
+    "count_30",
+    "count_40",
+    "count_50",
+    "count_60"
+   ],
+   "prompt": "Twelve. <break time=\"1.5s\" /> Thirteen. <break time=\"1.5s\" /> Fourteen. <break time=\"1.5s\" /> Fifteen. <break time=\"1.5s\" /> Sixteen. <break time=\"1.5s\" /> Twenty. <break time=\"1.5s\" /> Thirty. <break time=\"1.5s\" /> Forty. <break time=\"1.5s\" /> Fifty. <break time=\"1.5s\" /> Sixty."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "welcome_0",
+    "welcome_1",
+    "begin_0",
+    "begin_1",
+    "inhale_0",
+    "inhale_1",
+    "inhale_2",
+    "exhale_0",
+    "exhale_1"
+   ],
+   "prompt": "Namaste. Sit, and let us begin the practice. <break time=\"1.5s\" /> Namaste. The breath is waiting for you. <break time=\"1.5s\" /> Straighten the spine. Relax the face. We begin. <break time=\"1.5s\" /> Close the eyes. Turn inward. We begin. <break time=\"1.5s\" /> Inhale. <break time=\"1.5s\" /> Draw the prana in. <break time=\"1.5s\" /> Breathe in. <break time=\"1.5s\" /> Exhale. <break time=\"1.5s\" /> Release."
+  },
+  {
+   "keys": [
+    "exhale_2",
+    "hold_0",
+    "hold_1",
+    "hold_2",
+    "holdEmpty_0",
+    "holdEmpty_1",
+    "holdEmpty_2",
+    "rapid_0",
+    "rapid_1"
+   ],
+   "prompt": "Breathe out slowly. <break time=\"1.5s\" /> Kumbhaka. Hold. <break time=\"1.5s\" /> Hold. <break time=\"1.5s\" /> Retain. <break time=\"1.5s\" /> Hold empty. <break time=\"1.5s\" /> Rest outside. <break time=\"1.5s\" /> Pause. <break time=\"1.5s\" /> Begin. Let the belly work like bellows. <break time=\"1.5s\" /> Begin. Strong, rhythmic, steady."
+  },
+  {
+   "keys": [
+    "encouragement_0",
+    "encouragement_1",
+    "encouragement_2",
+    "encouragement_3",
+    "encouragement_4",
+    "lastRound_0",
+    "lastRound_1",
+    "complete_0",
+    "complete_1"
+   ],
+   "prompt": "Good. <break time=\"1.5s\" /> Steady mind, steady breath. <break time=\"1.5s\" /> Very good. The prana is flowing. <break time=\"1.5s\" /> Stay with the breath. <break time=\"1.5s\" /> Good. Remain a witness. <break time=\"1.5s\" /> Final round. <break time=\"1.5s\" /> The last round. Full attention. <break time=\"1.5s\" /> The practice is complete. Sit in silence and observe. <break time=\"1.5s\" /> Hari Om. Rest now in the stillness you have made."
+  },
+  {
+   "keys": [
+    "demoSlow_0",
+    "demoNormal_0",
+    "demoJoin_0",
+    "mod_left",
+    "mod_right",
+    "mod_hum",
+    "mod_om",
+    "mod_mouth",
+    "count_2"
+   ],
+   "prompt": "First, observe. Slowly. <break time=\"1.5s\" /> Now, the proper pace. <break time=\"1.5s\" /> Now you. Practise with me. <break time=\"1.5s\" /> Left nostril. <break time=\"1.5s\" /> Right nostril. <break time=\"1.5s\" /> Humming. <break time=\"1.5s\" /> Chant Om. <break time=\"1.5s\" /> Through the mouth. <break time=\"1.5s\" /> Two."
+  },
+  {
+   "keys": [
+    "count_3",
+    "count_4",
+    "count_5",
+    "count_6",
+    "count_7",
+    "count_8",
+    "count_9",
+    "count_10",
+    "count_11"
+   ],
+   "prompt": "Three. <break time=\"1.5s\" /> Four. <break time=\"1.5s\" /> Five. <break time=\"1.5s\" /> Six. <break time=\"1.5s\" /> Seven. <break time=\"1.5s\" /> Eight. <break time=\"1.5s\" /> Nine. <break time=\"1.5s\" /> Ten. <break time=\"1.5s\" /> Eleven."
+  },
+  {
+   "keys": [
+    "count_12",
+    "count_13",
+    "count_14",
+    "count_15",
+    "count_16",
+    "count_20",
+    "count_30",
+    "count_40",
+    "count_50",
+    "count_60"
+   ],
+   "prompt": "Twelve. <break time=\"1.5s\" /> Thirteen. <break time=\"1.5s\" /> Fourteen. <break time=\"1.5s\" /> Fifteen. <break time=\"1.5s\" /> Sixteen. <break time=\"1.5s\" /> Twenty. <break time=\"1.5s\" /> Thirty. <break time=\"1.5s\" /> Forty. <break time=\"1.5s\" /> Fifty. <break time=\"1.5s\" /> Sixty."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "welcome_0",
+    "welcome_1",
+    "begin_0",
+    "begin_1",
+    "inhale_0",
+    "inhale_1",
+    "inhale_2",
+    "exhale_0",
+    "exhale_1"
+   ],
+   "prompt": "Welcome, friend. Let us arrive here together. <break time=\"1.5s\" /> Welcome. There is nowhere else to be. <break time=\"1.5s\" /> Arrive in this moment. Let the body be at ease. We begin. <break time=\"1.5s\" /> Let us begin with a kind and open heart. <break time=\"1.5s\" /> Breathing in. <break time=\"1.5s\" /> In. <break time=\"1.5s\" /> Breathing in, I know I am breathing in. <break time=\"1.5s\" /> Breathing out. <break time=\"1.5s\" /> Out."
+  },
+  {
+   "keys": [
+    "exhale_2",
+    "hold_0",
+    "hold_1",
+    "hold_2",
+    "holdEmpty_0",
+    "holdEmpty_1",
+    "holdEmpty_2",
+    "rapid_0",
+    "rapid_1"
+   ],
+   "prompt": "Breathing out, I let go. <break time=\"1.5s\" /> Rest in stillness. <break time=\"1.5s\" /> Hold gently. <break time=\"1.5s\" /> Stillness. <break time=\"1.5s\" /> Rest in the space. <break time=\"1.5s\" /> Pause in emptiness. <break time=\"1.5s\" /> Simply rest. <break time=\"1.5s\" /> Begin. Stay aware of each breath. <break time=\"1.5s\" /> Begin, with steady awareness."
+  },
+  {
+   "keys": [
+    "encouragement_0",
+    "encouragement_1",
+    "encouragement_2",
+    "encouragement_3",
+    "encouragement_4",
+    "lastRound_0",
+    "lastRound_1",
+    "complete_0",
+    "complete_1"
+   ],
+   "prompt": "Peaceful. <break time=\"1.5s\" /> Gently. Just this breath. <break time=\"1.5s\" /> If the mind wanders, smile and return. <break time=\"1.5s\" /> Very good, friend. <break time=\"1.5s\" /> Calm and present. <break time=\"1.5s\" /> The final round. <break time=\"1.5s\" /> One last round, fully present. <break time=\"1.5s\" /> May you be peaceful. May you be happy. The practice is complete. <break time=\"1.5s\" /> Rest here a moment. Notice the peace that is already within you."
+  },
+  {
+   "keys": [
+    "demoSlow_0",
+    "demoNormal_0",
+    "demoJoin_0",
+    "mod_left",
+    "mod_right",
+    "mod_hum",
+    "mod_om",
+    "mod_mouth",
+    "count_2"
+   ],
+   "prompt": "First, just watch. Slow and gentle. <break time=\"1.5s\" /> Now at the usual pace. <break time=\"1.5s\" /> Now, breathe with me, friend. <break time=\"1.5s\" /> Left nostril. <break time=\"1.5s\" /> Right nostril. <break time=\"1.5s\" /> Humming. <break time=\"1.5s\" /> Chant Om. <break time=\"1.5s\" /> Through the mouth. <break time=\"1.5s\" /> Two."
+  },
+  {
+   "keys": [
+    "count_3",
+    "count_4",
+    "count_5",
+    "count_6",
+    "count_7",
+    "count_8",
+    "count_9",
+    "count_10",
+    "count_11"
+   ],
+   "prompt": "Three. <break time=\"1.5s\" /> Four. <break time=\"1.5s\" /> Five. <break time=\"1.5s\" /> Six. <break time=\"1.5s\" /> Seven. <break time=\"1.5s\" /> Eight. <break time=\"1.5s\" /> Nine. <break time=\"1.5s\" /> Ten. <break time=\"1.5s\" /> Eleven."
+  },
+  {
+   "keys": [
+    "count_12",
+    "count_13",
+    "count_14",
+    "count_15",
+    "count_16",
+    "count_20",
+    "count_30",
+    "count_40",
+    "count_50",
+    "count_60"
+   ],
+   "prompt": "Twelve. <break time=\"1.5s\" /> Thirteen. <break time=\"1.5s\" /> Fourteen. <break time=\"1.5s\" /> Fifteen. <break time=\"1.5s\" /> Sixteen. <break time=\"1.5s\" /> Twenty. <break time=\"1.5s\" /> Thirty. <break time=\"1.5s\" /> Forty. <break time=\"1.5s\" /> Fifty. <break time=\"1.5s\" /> Sixty."
+  }
+ ]
 }
-
-Node.js v22.23.5

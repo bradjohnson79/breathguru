@@ -1,0 +1,23 @@
+// Checks that every line a guru can say in any exercise has a recorded clip.
+// Run: node scripts/check-voice.mjs
+import { build } from 'esbuild';
+import fs from 'node:fs';
+
+const entry = `
+import { EXERCISES } from './src/data/index.ts';
+import { GURUS } from './src/data/gurus.ts';
+import { buildTimeline } from './src/engine/timeline.ts';
+import { cuesForStep } from './src/engine/cues.ts';
+const need = new Set();
+for (const g of GURUS) for (const ex of EXERCISES) for (const v of ex.variants ?? [undefined]) {
+  const tl = buildTimeline(ex, { variantId: v?.id, rounds: v?.maxRounds ?? 1 });
+  for (const st of tl.steps) for (const c of cuesForStep(st, g, { voice: true, counting: true, haptics: false }))
+    for (const k of c.say?.clips ?? []) need.add(g.id + '/' + k);
+}
+export default [...need];
+`;
+const out = await build({ stdin: { contents: entry, resolveDir: process.cwd(), loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' });
+const mod = await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'));
+const missing = mod.default.filter((k) => !fs.existsSync(`assets/voices/${k}.mp3`));
+console.log(`${mod.default.length} clips used, ${missing.length} missing`);
+if (missing.length) { console.log(missing.join('\n')); process.exit(1); }

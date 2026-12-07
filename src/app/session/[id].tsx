@@ -12,7 +12,7 @@ import { buildTimeline, formatDuration, type Step } from '../../engine/timeline'
 import { currentGuidedLine, useBreathSession } from '../../engine/useBreathSession';
 import { speakAs } from '../../engine/voice';
 import { BreathCounter } from '../../components/BreathCounter';
-import { pickLine } from '../../data/gurus';
+import { sayLine } from '../../data/gurus';
 import type { GuruLive } from '../../scenes/GuruFigure';
 import { LotusScene } from '../../scenes/LotusScene';
 import { SceneCanvas } from '../../scenes/SceneCanvas';
@@ -91,7 +91,7 @@ export default function Session() {
   const { state, paused } = session;
   // Tapping the guru: a smile, an aura flare, and a word of encouragement.
   const onGuruTap = () => {
-    if (settings.voice) speakAs(guru, pickLine(guru.lines.encouragement, tapCount.current++ + 3));
+    if (settings.voice) speakAs(guru, sayLine(guru, 'encouragement', tapCount.current++ + 3));
   };
   const { step } = state;
 

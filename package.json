@@ -46,7 +46,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts",
-    "validate-data": "node --experimental-strip-types --no-warnings scripts/validate-data.ts"
+    "validate-data": "node --experimental-strip-types --no-warnings scripts/validate-data.ts",
+    "check-voice": "node scripts/check-voice.mjs"
   },
   "private": true
 }

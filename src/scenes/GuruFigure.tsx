@@ -59,7 +59,7 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
     const sinceTap = live ? (performance.now() - live.current.tappedAt) / 1000 : 99;
     const greeting = sinceTap < 2.5 || !s || s.step.role === 'intro' || s.step.role === 'outro' || s.done;
     const expr: Expression = greeting ? 'smile' : 'serene';
-    const talking = voiceState.speaking ? 0.2 + 0.8 * Math.abs(Math.sin(t * 13)) * Math.abs(Math.sin(t * 5.3 + 1)) : 0;
+    const talking = voiceState.mouth(t);
     const blink = greeting && Math.sin(t * 0.9) > 0.985 ? 1 : 0;
     setFace(c, expr, talking, blink);
 

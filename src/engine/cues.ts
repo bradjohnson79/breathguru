@@ -1,0 +1,60 @@
+import { joinSay, phaseCue, sayCount, sayLine, type Guru, type Utterance } from '../data/gurus';
+import type { Step } from './timeline';
+
+export interface SessionOptions {
+  voice: boolean;
+  counting: boolean;
+  haptics: boolean;
+}
+
+export interface Cue {
+  at: number; // seconds into the step
+  say?: Utterance;
+  haptic?: 'inhale' | 'exhale' | 'hold' | 'beat' | 'done';
+  /** Stop any queued speech first (keeps phase cues on time). */
+  interrupt?: boolean;
+  /** Drop it if the guru is still talking (counts), so a count is never late. */
+  skipIfBusy?: boolean;
+}
+
+const COUNTED: Step['kind'][] = ['inhale', 'exhale', 'hold', 'holdEmpty'];
+
+/** Every spoken word and haptic tap for one step, in the guru's voice. */
+export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[] {
+  const cues: Cue[] = [];
+  const seed = step.index * 7 + step.round;
+
+  if (step.kind === 'guided') {
+    let lines: Utterance[] = (step.lines ?? []).map((text) => ({ text, clips: [] }));
+    if (step.role === 'intro') lines = [sayLine(guru, 'welcome', seed), sayLine(guru, 'begin', seed)];
+    if (step.role === 'outro') lines = [sayLine(guru, 'complete', seed)];
+    const spacing = lines.length ? (step.seconds * 0.85) / lines.length : 0;
+    lines.forEach((say, i) => cues.push({ at: i * spacing, say }));
+    if (step.role === 'outro') cues.push({ at: 0, haptic: 'done' });
+    return cues;
+  }
+
+  let cue = phaseCue(guru, { ...step, kind: step.kind as Exclude<Step['kind'], 'guided'> }, seed);
+  if (step.roundStart && step.round > 1) {
+    if (step.round === step.totalRounds) cue = joinSay(sayLine(guru, 'lastRound', seed), cue);
+    else if (step.round % 2 === 0) cue = joinSay(sayLine(guru, 'encouragement', seed), cue);
+  }
+  if (step.kind === 'rapid') cue = sayLine(guru, 'rapid', seed);
+
+  const haptic = step.kind === 'inhale' ? 'inhale' : step.kind === 'exhale' ? 'exhale' : step.kind === 'rapid' ? 'beat' : 'hold';
+  cues.push({ at: 0, say: cue, haptic, interrupt: true });
+
+  if (step.kind === 'rapid' && step.beats && step.beatSeconds) {
+    for (let b = 1; b < step.beats; b++) {
+      const say = opts.counting && b % 10 === 0 ? sayCount(b) : undefined;
+      cues.push({ at: b * step.beatSeconds, haptic: 'beat', say, skipIfBusy: true });
+    }
+  } else if (opts.counting && COUNTED.includes(step.kind) && step.seconds >= 3 && step.sound !== 'hum' && step.sound !== 'om') {
+    // "Breathe in ... two ... three ... four"
+    // Long holds (over 16 s) count only the tens, so the guru isn't talking through the whole hold.
+    const n = Math.floor(step.seconds);
+    for (let s = 1; s < n; s++) if (n <= 16 || (s + 1) % 10 === 0) cues.push({ at: s, say: sayCount(s + 1), skipIfBusy: true });
+  }
+  return cues;
+}
+
