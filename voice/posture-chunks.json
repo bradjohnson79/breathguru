@@ -1,0 +1,164 @@
+{
+ "anadriya": [
+  {
+   "keys": [
+    "posture_chair_0",
+    "posture_chair_1",
+    "posture_chair_2",
+    "posture_chair_3",
+    "posture_chair_4",
+    "posture_chair_5",
+    "posture_sukhasana_0",
+    "posture_sukhasana_1"
+   ],
+   "prompt": "Let's learn to sit on a chair for breathwork. <break time=\"1.5s\" /> Sit on a sturdy chair, toward the front edge. <break time=\"1.5s\" /> Place your feet flat on the floor, hip-width apart and uncrossed. <break time=\"1.5s\" /> Lift tall through the spine. Don't lean back into the backrest, so your core stays lightly engaged. <break time=\"1.5s\" /> Rest your hands on your thighs. Soften your shoulders and jaw. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn the easy cross-legged seat, Sukhasana. <break time=\"1.5s\" /> Sit on a folded blanket or cushion, so your hips are a little higher than your knees."
+  },
+  {
+   "keys": [
+    "posture_sukhasana_2",
+    "posture_sukhasana_3",
+    "posture_sukhasana_4",
+    "posture_sukhasana_5",
+    "posture_seiza_0",
+    "posture_seiza_1",
+    "posture_seiza_2",
+    "posture_seiza_3"
+   ],
+   "prompt": "Cross your shins loosely in front of you, each foot under the opposite knee. <break time=\"1.5s\" /> If your knees feel strained, slip a cushion under each knee. <break time=\"1.5s\" /> Rest your hands on your knees and lengthen the spine. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn the kneeling seat, Vajrasana, also called Seiza. <break time=\"1.5s\" /> Kneel with your shins and the tops of your feet on the floor. <break time=\"1.5s\" /> Rest your hips on a cushion or meditation bench between your heels, to take pressure off your knees and ankles. <break time=\"1.5s\" /> Rest your hands on your thighs and sit tall."
+  },
+  {
+   "keys": [
+    "posture_seiza_4",
+    "posture_lotus_0",
+    "posture_lotus_1",
+    "posture_lotus_2",
+    "posture_lotus_3",
+    "posture_lotus_4",
+    "posture_savasana_0",
+    "posture_savasana_1"
+   ],
+   "prompt": "Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn half and full lotus. <break time=\"1.5s\" /> Begin cross-legged. For half lotus, tuck one foot onto the opposite thigh or calf. <break time=\"1.5s\" /> For full lotus, tuck both feet onto the opposite thighs. <break time=\"1.5s\" /> Skip this if your hips or knees feel tight or forced. Lotus isn't required for good meditation. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn to lie down for practice, Savasana. <break time=\"1.5s\" /> Lie on your back on a mat, legs long and a little apart."
+  },
+  {
+   "keys": [
+    "posture_savasana_2",
+    "posture_savasana_3",
+    "posture_savasana_4",
+    "posture_standing_0",
+    "posture_standing_1",
+    "posture_standing_2",
+    "posture_standing_3",
+    "posture_standing_4"
+   ],
+   "prompt": "Let your feet fall open. Rest your arms a little away from your body, palms facing up. <break time=\"1.5s\" /> If your lower back feels tight, place a cushion under your knees. <break time=\"1.5s\" /> Let the whole body be heavy and still. Breathe naturally. <break time=\"1.5s\" /> Let's learn the standing posture for breathwork, Tadasana, mountain pose. <break time=\"1.5s\" /> Stand with your feet hip-width apart, weight even through both feet. <break time=\"1.5s\" /> Soften the knees, lengthen the spine, and let your arms hang long by your sides. <break time=\"1.5s\" /> Relax the shoulders away from the ears. Keep the chin level. <break time=\"1.5s\" /> Stand here and breathe naturally, steady as a mountain."
+  }
+ ],
+ "rishi": [
+  {
+   "keys": [
+    "posture_chair_0",
+    "posture_chair_1",
+    "posture_chair_2",
+    "posture_chair_3",
+    "posture_chair_4",
+    "posture_chair_5",
+    "posture_sukhasana_0",
+    "posture_sukhasana_1"
+   ],
+   "prompt": "Let's learn to sit on a chair for breathwork. <break time=\"1.5s\" /> Sit on a sturdy chair, toward the front edge. <break time=\"1.5s\" /> Place your feet flat on the floor, hip-width apart and uncrossed. <break time=\"1.5s\" /> Lift tall through the spine. Don't lean back into the backrest, so your core stays lightly engaged. <break time=\"1.5s\" /> Rest your hands on your thighs. Soften your shoulders and jaw. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn the easy cross-legged seat, Sukhasana. <break time=\"1.5s\" /> Sit on a folded blanket or cushion, so your hips are a little higher than your knees."
+  },
+  {
+   "keys": [
+    "posture_sukhasana_2",
+    "posture_sukhasana_3",
+    "posture_sukhasana_4",
+    "posture_sukhasana_5",
+    "posture_seiza_0",
+    "posture_seiza_1",
+    "posture_seiza_2",
+    "posture_seiza_3"
+   ],
+   "prompt": "Cross your shins loosely in front of you, each foot under the opposite knee. <break time=\"1.5s\" /> If your knees feel strained, slip a cushion under each knee. <break time=\"1.5s\" /> Rest your hands on your knees and lengthen the spine. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn the kneeling seat, Vajrasana, also called Seiza. <break time=\"1.5s\" /> Kneel with your shins and the tops of your feet on the floor. <break time=\"1.5s\" /> Rest your hips on a cushion or meditation bench between your heels, to take pressure off your knees and ankles. <break time=\"1.5s\" /> Rest your hands on your thighs and sit tall."
+  },
+  {
+   "keys": [
+    "posture_seiza_4",
+    "posture_lotus_0",
+    "posture_lotus_1",
+    "posture_lotus_2",
+    "posture_lotus_3",
+    "posture_lotus_4",
+    "posture_savasana_0",
+    "posture_savasana_1"
+   ],
+   "prompt": "Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn half and full lotus. <break time=\"1.5s\" /> Begin cross-legged. For half lotus, tuck one foot onto the opposite thigh or calf. <break time=\"1.5s\" /> For full lotus, tuck both feet onto the opposite thighs. <break time=\"1.5s\" /> Skip this if your hips or knees feel tight or forced. Lotus isn't required for good meditation. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn to lie down for practice, Savasana. <break time=\"1.5s\" /> Lie on your back on a mat, legs long and a little apart."
+  },
+  {
+   "keys": [
+    "posture_savasana_2",
+    "posture_savasana_3",
+    "posture_savasana_4",
+    "posture_standing_0",
+    "posture_standing_1",
+    "posture_standing_2",
+    "posture_standing_3",
+    "posture_standing_4"
+   ],
+   "prompt": "Let your feet fall open. Rest your arms a little away from your body, palms facing up. <break time=\"1.5s\" /> If your lower back feels tight, place a cushion under your knees. <break time=\"1.5s\" /> Let the whole body be heavy and still. Breathe naturally. <break time=\"1.5s\" /> Let's learn the standing posture for breathwork, Tadasana, mountain pose. <break time=\"1.5s\" /> Stand with your feet hip-width apart, weight even through both feet. <break time=\"1.5s\" /> Soften the knees, lengthen the spine, and let your arms hang long by your sides. <break time=\"1.5s\" /> Relax the shoulders away from the ears. Keep the chin level. <break time=\"1.5s\" /> Stand here and breathe naturally, steady as a mountain."
+  }
+ ],
+ "anand": [
+  {
+   "keys": [
+    "posture_chair_0",
+    "posture_chair_1",
+    "posture_chair_2",
+    "posture_chair_3",
+    "posture_chair_4",
+    "posture_chair_5",
+    "posture_sukhasana_0",
+    "posture_sukhasana_1"
+   ],
+   "prompt": "Let's learn to sit on a chair for breathwork. <break time=\"1.5s\" /> Sit on a sturdy chair, toward the front edge. <break time=\"1.5s\" /> Place your feet flat on the floor, hip-width apart and uncrossed. <break time=\"1.5s\" /> Lift tall through the spine. Don't lean back into the backrest, so your core stays lightly engaged. <break time=\"1.5s\" /> Rest your hands on your thighs. Soften your shoulders and jaw. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn the easy cross-legged seat, Sukhasana. <break time=\"1.5s\" /> Sit on a folded blanket or cushion, so your hips are a little higher than your knees."
+  },
+  {
+   "keys": [
+    "posture_sukhasana_2",
+    "posture_sukhasana_3",
+    "posture_sukhasana_4",
+    "posture_sukhasana_5",
+    "posture_seiza_0",
+    "posture_seiza_1",
+    "posture_seiza_2",
+    "posture_seiza_3"
+   ],
+   "prompt": "Cross your shins loosely in front of you, each foot under the opposite knee. <break time=\"1.5s\" /> If your knees feel strained, slip a cushion under each knee. <break time=\"1.5s\" /> Rest your hands on your knees and lengthen the spine. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn the kneeling seat, Vajrasana, also called Seiza. <break time=\"1.5s\" /> Kneel with your shins and the tops of your feet on the floor. <break time=\"1.5s\" /> Rest your hips on a cushion or meditation bench between your heels, to take pressure off your knees and ankles. <break time=\"1.5s\" /> Rest your hands on your thighs and sit tall."
+  },
+  {
+   "keys": [
+    "posture_seiza_4",
+    "posture_lotus_0",
+    "posture_lotus_1",
+    "posture_lotus_2",
+    "posture_lotus_3",
+    "posture_lotus_4",
+    "posture_savasana_0",
+    "posture_savasana_1"
+   ],
+   "prompt": "Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn half and full lotus. <break time=\"1.5s\" /> Begin cross-legged. For half lotus, tuck one foot onto the opposite thigh or calf. <break time=\"1.5s\" /> For full lotus, tuck both feet onto the opposite thighs. <break time=\"1.5s\" /> Skip this if your hips or knees feel tight or forced. Lotus isn't required for good meditation. <break time=\"1.5s\" /> Stay here and breathe naturally. This is your seat for practice. <break time=\"1.5s\" /> Let's learn to lie down for practice, Savasana. <break time=\"1.5s\" /> Lie on your back on a mat, legs long and a little apart."
+  },
+  {
+   "keys": [
+    "posture_savasana_2",
+    "posture_savasana_3",
+    "posture_savasana_4",
+    "posture_standing_0",
+    "posture_standing_1",
+    "posture_standing_2",
+    "posture_standing_3",
+    "posture_standing_4"
+   ],
+   "prompt": "Let your feet fall open. Rest your arms a little away from your body, palms facing up. <break time=\"1.5s\" /> If your lower back feels tight, place a cushion under your knees. <break time=\"1.5s\" /> Let the whole body be heavy and still. Breathe naturally. <break time=\"1.5s\" /> Let's learn the standing posture for breathwork, Tadasana, mountain pose. <break time=\"1.5s\" /> Stand with your feet hip-width apart, weight even through both feet. <break time=\"1.5s\" /> Soften the knees, lengthen the spine, and let your arms hang long by your sides. <break time=\"1.5s\" /> Relax the shoulders away from the ears. Keep the chin level. <break time=\"1.5s\" /> Stand here and breathe naturally, steady as a mountain."
+  }
+ ]
+}
