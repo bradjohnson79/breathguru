@@ -32,6 +32,9 @@ interface Props {
 }
 
 const DRAG_SPEED = 0.012;
+/** Walking meditation: seconds per step when not counting, and how far the guru turns to walk along the path. */
+export const WALK_STEP = 1.5;
+const WALK_YAW = 0.8;
 
 /**
  * A Prime Mentor character, seated in lotus, breathing with the session.
@@ -51,6 +54,7 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
   const yaw = useRef(0);
   const drag = useRef<{ x: number; moved: number } | null>(null);
   const breath = useRef(0.4);
+  const walk = useRef({ phase: 0, on: 0 });
 
   useEffect(() => () => {
     c.root.traverse((o) => {
@@ -82,6 +86,23 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
     c.pump = pump.current;
     c.nadiSide = side.current;
     const bellowsActive = technique === 'bellows' && pump.current > 0.02;
+    // Walking: the stride advances one step per count, with foot strikes landing on the counts.
+    const walking = step?.pose === 'walking';
+    const w = walk.current;
+    w.on += ((walking ? 1 : 0) - w.on) * Math.min(1, dt * 2);
+    if (walking && s) {
+      const cs = step!.countSeconds ?? WALK_STEP;
+      w.phase += (dt * Math.PI) / cs;
+      if (step!.countSeconds) {
+        const want = (Math.PI * s.stepElapsed) / cs + Math.PI / 2;
+        let err = (want - w.phase) % Math.PI;
+        if (err > Math.PI / 2) err -= Math.PI;
+        if (err < -Math.PI / 2) err += Math.PI;
+        w.phase += err * Math.min(1, dt * 1.5);
+      }
+    }
+    c.walkPhase = w.phase;
+    c.walkStride = 0.34;
     if (step?.pose) {
       // Posture lessons: glide from the last posture into this one over a couple of seconds.
       const target: PoseName = step.pose;
@@ -116,7 +137,7 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
     // Turning: drag, gentle turntable, or ease back to face the user.
     if (!drag.current) {
       if (turntable) yaw.current += dt * 0.35;
-      else yaw.current += (0 - wrapAngle(yaw.current)) * Math.min(1, dt * 1.5);
+      else yaw.current += (WALK_YAW * w.on - wrapAngle(yaw.current)) * Math.min(1, dt * 1.5);
     }
     if (holder.current) holder.current.rotation.y = yaw.current;
   });

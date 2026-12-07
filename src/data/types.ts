@@ -1,4 +1,4 @@
-// Shared types for the Breath Guru exercise database.
+// Shared types for the Prana Guru exercise database.
 // The dataset is plain data (no React Native imports) so it can be validated,
 // tested and later exported to other formats (JSON, SQL seed, CMS) unchanged.
 
@@ -43,7 +43,7 @@ export interface ExerciseVariant {
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 
-export type Category = 'calming' | 'energizing' | 'balancing' | 'cooling' | 'focus' | 'nidra' | 'posture' | 'mudra' | 'mantra';
+export type Category = 'calming' | 'energizing' | 'balancing' | 'cooling' | 'focus' | 'nidra' | 'posture' | 'mudra' | 'mantra' | 'walking';
 
 export interface NidraSegment {
   /** Stage name, shown on screen (e.g. "Sankalpa"). */
@@ -90,7 +90,7 @@ export interface NidraExercise extends ExerciseBase {
   segments: NidraSegment[];
 }
 
-export type PostureName = 'standing' | 'chair' | 'sukhasana' | 'seiza' | 'lotus' | 'savasana' | 'anjali' | 'dhyana' | 'nadi';
+export type PostureName = 'standing' | 'chair' | 'sukhasana' | 'seiza' | 'lotus' | 'savasana' | 'anjali' | 'dhyana' | 'nadi' | 'walking';
 export type MudraName = 'chin' | 'jnana' | 'dhyana' | 'anjali' | 'vishnu' | 'prana' | 'adi';
 export type PostureProp = 'chair' | 'cushion' | 'bench' | 'mat';
 
@@ -104,6 +104,8 @@ export interface PostureSegment {
   seconds: number;
   /** Mudra lessons: the hands shown forming this mudra in the close-up circle. */
   mudra?: MudraName;
+  /** Walking meditation: after the lines, breathe in for `inhale` steps and out for `exhale` steps, `rounds` times. */
+  walk?: { inhale: number; exhale: number; stepSeconds: number; rounds: number };
 }
 
 /**

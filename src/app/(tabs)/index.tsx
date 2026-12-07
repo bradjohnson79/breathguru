@@ -12,6 +12,7 @@ import { Emblem } from '../../components/ui';
 import { getExercise, type Exercise } from '../../data';
 import { pickLine } from '../../data/gurus';
 import { loadStats, recentSessions, type Stats } from '../../db/database';
+import { WORLDS } from '../../scenes/journey/worlds';
 import { useAppState } from '../../state/AppState';
 import { colors, levelLabel } from '../../theme';
 
@@ -24,7 +25,7 @@ function greeting(d = new Date()) {
 
 /** The four practice tabs, each shown as a tile with a looping thumbnail. */
 const EXPLORE: { title: string; caption: string; thumb: string; href: Href }[] = [
-  { title: 'Breathwork', caption: '14 pranayamas · 2 nidras', thumb: 'nadi-shodhana', href: '/breathwork' },
+  { title: 'Breathwork', caption: 'Pranayama · walking · nidra', thumb: 'nadi-shodhana', href: '/breathwork' },
   { title: 'Postures', caption: '6 ways to sit and lie', thumb: 'posture-lotus', href: '/postures' },
   { title: 'Mudras', caption: '7 hand gestures', thumb: 'mudra-anjali', href: '/mudras' },
   { title: 'Mantras', caption: '6 sacred sounds', thumb: 'mantra-om', href: '/mantras' },
@@ -90,7 +91,7 @@ export default function Home() {
         <View style={styles.topRow}>
           <View>
             <Text style={styles.kicker}>{greeting().toUpperCase()}</Text>
-            <Text style={styles.brand}>{profile ? profile.name : 'Breath Guru'}</Text>
+            <Text style={styles.brand}>{profile ? profile.name : 'Prana Guru'}</Text>
           </View>
           <View style={{ flexDirection: 'row' }}>
             <IconButton icon="book-outline" label="Journal" onPress={() => router.push('/history')} />
@@ -155,6 +156,23 @@ export default function Home() {
         </View>
         <Text style={styles.hint}>Each practice opens on the breath cycle for your level.</Text>
 
+        <Text style={styles.section}>Your world</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -18 }} contentContainerStyle={{ paddingHorizontal: 18 }}>
+          {[{ id: 'journey', name: 'Journey', sub: 'Flow through all', cols: ['#3b2a63', '#ffb37a', '#2f6fb0', '#101c33', '#5b2a8a', '#140c30'] }, ...WORLDS.map((w, i) => ({ id: String(i), name: w.name, sub: 'Stay here', cols: [w.skyTop, w.skyHorizon, w.skyBottom] }))].map((w) => {
+            const on = settings.world === w.id;
+            return (
+              <Pressable key={w.id} onPress={() => update('world', w.id)} accessibilityState={{ selected: on }} style={[styles.world, on && { borderColor: accent }]}>
+                <LinearGradient colors={w.cols as [string, string, ...string[]]} start={{ x: 0, y: 0 }} end={{ x: w.id === 'journey' ? 1 : 0, y: 1 }} style={StyleSheet.absoluteFill} />
+                {w.name === 'Crystal Cave' && <View style={styles.newBadge}><Text style={styles.newText}>NEW</Text></View>}
+                <View style={styles.worldText}>
+                  <Text style={styles.worldName} numberOfLines={1}>{w.name}</Text>
+                  <Text style={styles.worldSub}>{on ? 'Selected' : w.sub}</Text>
+                </View>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+
         <Text style={styles.section}>Explore</Text>
         <View style={styles.grid}>
           {EXPLORE.map((t) => (
@@ -216,6 +234,12 @@ const styles = StyleSheet.create({
   segItem: { flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 12 },
   segText: { color: colors.muted, fontSize: 14, fontWeight: '700' },
   hint: { color: colors.faint, fontSize: 13, marginTop: 8 },
+  world: { width: 118, height: 92, borderRadius: 18, overflow: 'hidden', marginRight: 10, borderWidth: 2, borderColor: 'transparent' },
+  worldText: { position: 'absolute', left: 10, right: 8, bottom: 8 },
+  worldName: { color: '#fff', fontSize: 14, fontWeight: '800', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 6, textShadowOffset: { width: 0, height: 1 } },
+  worldSub: { color: 'rgba(255,255,255,0.8)', fontSize: 11, fontWeight: '600', marginTop: 1 },
+  newBadge: { position: 'absolute', top: 8, right: 8, backgroundColor: 'rgba(255,255,255,0.9)', borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
+  newText: { color: '#140c30', fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   tile: { width: '48.5%', aspectRatio: 0.86, borderRadius: 24, overflow: 'hidden', backgroundColor: colors.card, marginBottom: 12 },
   tileThumb: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%', borderWidth: 0 },

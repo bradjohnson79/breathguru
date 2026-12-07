@@ -2,6 +2,7 @@ import { GURUS, type Guru } from './gurus';
 import { HEART_LINES } from './heartLines';
 import { MANTRAS } from './mantras';
 import { MUDRAS } from './mudras';
+import { WALKS } from './walking';
 import { lessonClipKeys, POSTURES } from './postures';
 
 // The full spoken script for every guru: each line has a stable key, and the
@@ -42,7 +43,7 @@ export function scriptFor(guru: Guru): ScriptLine[] {
   for (const [k, text] of Object.entries(MODIFIERS)) out.push({ key: `mod_${k}`, text });
   for (const n of COUNT_NUMBERS) out.push({ key: `count_${n}`, text: `${WORDS[n]}.` });
   // Posture lessons: the same words for every guru, in each guru's voice.
-  for (const lesson of [...POSTURES, ...MUDRAS, ...MANTRAS]) {
+  for (const lesson of [...POSTURES, ...MUDRAS, ...MANTRAS, ...WALKS]) {
     const keys = lessonClipKeys(lesson).flat();
     const seen = new Set<string>();
     lesson.segments.flatMap((s) => s.lines).forEach((text, i) => {

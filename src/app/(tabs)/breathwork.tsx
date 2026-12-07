@@ -8,6 +8,7 @@ const FILTERS: Filter[] = [
   { id: 'balancing', label: 'Balancing', test: (e) => e.category === 'balancing' },
   { id: 'cooling', label: 'Cooling', test: (e) => e.category === 'cooling' },
   { id: 'focus', label: 'Focus', test: (e) => e.category === 'focus' },
+  { id: 'walking', label: 'Walking', test: (e) => e.category === 'walking' },
   { id: 'nidra', label: 'Yoga Nidra', test: (e) => e.category === 'nidra' },
 ];
 
@@ -15,8 +16,8 @@ export default function Breathwork() {
   return (
     <CategoryScreen
       title="Breathwork"
-      subtitle="Pranayama and Yoga Nidra, guided breath by breath."
-      categories={['calming', 'energizing', 'balancing', 'cooling', 'focus', 'nidra']}
+      subtitle="Pranayama, walking meditation and Yoga Nidra, guided breath by breath."
+      categories={['calming', 'energizing', 'balancing', 'cooling', 'focus', 'walking', 'nidra']}
       filters={FILTERS}
     />
   );

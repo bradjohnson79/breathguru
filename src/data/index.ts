@@ -4,11 +4,12 @@ import { NIDRA } from './nidra';
 import { POSTURES } from './postures';
 import { PRANAYAMA } from './pranayama';
 import type { Category, Exercise } from './types';
+import { WALKS } from './walking';
 
 export * from './types';
 export { GURUS, getGuru, DEFAULT_GURU_ID } from './gurus';
 
-export const EXERCISES: Exercise[] = [...PRANAYAMA, ...NIDRA, ...POSTURES, ...MUDRAS, ...MANTRAS];
+export const EXERCISES: Exercise[] = [...PRANAYAMA, ...NIDRA, ...POSTURES, ...MUDRAS, ...MANTRAS, ...WALKS];
 
 export function getExercise(id: string | undefined): Exercise | undefined {
   return EXERCISES.find((e) => e.id === id);
@@ -22,6 +23,7 @@ export const CATEGORIES: { id: Category | 'all'; label: string }[] = [
   { id: 'cooling', label: 'Cooling' },
   { id: 'focus', label: 'Focus' },
   { id: 'nidra', label: 'Yoga Nidra' },
+  { id: 'walking', label: 'Walking' },
   { id: 'posture', label: 'How to Sit' },
   { id: 'mudra', label: 'Mudras' },
   { id: 'mantra', label: 'Mantras' },
@@ -32,6 +34,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   energizing: 'Energizing',
   balancing: 'Balancing',
   cooling: 'Cooling',
+  walking: 'Walking',
   focus: 'Focus',
   nidra: 'Yoga Nidra',
   posture: 'How to Sit',

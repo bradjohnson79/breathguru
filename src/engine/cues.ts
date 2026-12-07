@@ -63,11 +63,12 @@ export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[]
       const say = opts.counting && b % 10 === 0 ? sayCount(b) : undefined;
       cues.push({ at: b * step.beatSeconds, haptic: 'beat', say, skipIfBusy: true });
     }
-  } else if (opts.counting && COUNTED.includes(step.kind) && step.seconds >= 3 && step.sound !== 'hum' && step.sound !== 'om') {
+  } else if (opts.counting && COUNTED.includes(step.kind) && step.seconds >= 2 * (step.countSeconds ?? 1.5) && step.sound !== 'hum' && step.sound !== 'om') {
     // "In ... two ... three ... four"
     // Long holds (over 16 s) count only the tens, so the guru isn't talking through the whole hold.
-    const n = Math.floor(step.seconds);
-    for (let s = 1; s < n; s++) if (n <= 16 || (s + 1) % 10 === 0) cues.push({ at: s, say: sayCount(s + 1), skipIfBusy: true });
+    const cs = step.countSeconds ?? 1;
+    const n = Math.round(step.seconds / cs);
+    for (let s = 1; s < n; s++) if (n <= 16 || (s + 1) % 10 === 0) cues.push({ at: s * cs, say: sayCount(s + 1), skipIfBusy: true });
   }
   return cues;
 }

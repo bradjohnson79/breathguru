@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Breath Guru",
-    "slug": "breathguru",
+    "name": "Prana Guru",
+    "slug": "pranaguru",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.bradjohnson.breathguru"
+      "bundleIdentifier": "com.bradjohnson.pranaguru"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,14 +18,14 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.bradjohnson.breathguru"
+      "package": "com.bradjohnson.pranaguru"
     },
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
       "output": "single"
     },
-    "scheme": "breathguru",
+    "scheme": "pranaguru",
     "backgroundColor": "#0B0A1A",
     "plugins": [
       "expo-router",
@@ -35,7 +35,7 @@
         {
           "isBackgroundEnabled": false,
           "neverForLocation": true,
-          "bluetoothAlwaysPermission": "Breath Guru connects to your Bluetooth heart rate monitor so your guru can follow your heartbeat during practice."
+          "bluetoothAlwaysPermission": "Prana Guru connects to your Bluetooth heart rate monitor so your guru can follow your heartbeat during practice."
         }
       ]
     ],

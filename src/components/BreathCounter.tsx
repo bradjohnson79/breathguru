@@ -33,13 +33,14 @@ export function phaseWord(step: Step) {
 
 export function BreathCounter({ step, stepElapsed, beat, size = 150 }: { step: Step; stepElapsed: number; beat: number; size?: number }) {
   const rapid = step.kind === 'rapid';
-  const total = rapid ? step.beats ?? 1 : Math.max(1, Math.round(step.seconds));
-  // Count up, in step with the narration ("Breathe in ... two ... three").
-  const count = rapid ? Math.min(total, beat + 1) : Math.min(total, Math.floor(stepElapsed) + 1);
+  const cs = step.countSeconds ?? 1;
+  const total = rapid ? step.beats ?? 1 : Math.max(1, Math.round(step.seconds / cs));
+  // Count up, in step with the narration ("Breathe in ... two ... three"). Walking counts steps.
+  const count = rapid ? Math.min(total, beat + 1) : Math.min(total, Math.floor(stepElapsed / cs) + 1);
   const u = Math.min(1, stepElapsed / Math.max(0.001, step.seconds));
   const col = step.kind === 'inhale' ? IN : step.kind === 'exhale' ? OUT : step.kind === 'rapid' ? OUT : HOLD;
   const glow = step.kind === 'inhale' ? 'rgba(120,230,255,' : 'rgba(255,180,80,';
-  const age = rapid ? 1 : stepElapsed - (count - 1);
+  const age = rapid ? 1 : (stepElapsed - (count - 1) * cs) / cs;
   const pop = 1 + 0.12 * Math.max(0, 1 - age / 0.25);
 
   const R0 = size * 0.36;

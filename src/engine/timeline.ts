@@ -31,6 +31,8 @@ export interface Step {
   clipKeys?: string[];
   /** Mudra lessons: the mudra shown in the hands close-up. */
   mudra?: MudraName;
+  /** Walking meditation: seconds per counted step (default one count a second). */
+  countSeconds?: number;
   /** Demonstration cycles before the rounds: the gurus show it, you watch. */
   demo?: 'slow' | 'normal';
   /** The guru adds a word of encouragement here (the first breath after 1/4, 1/2 and 3/4 of the session). */
@@ -76,6 +78,15 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
         return seen.get(l)!;
       });
       push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys, mudra: seg.mudra });
+      // Walking meditation: breaths counted in steps ("In... two, three"), one count per step.
+      const w = seg.walk;
+      if (w) {
+        for (let r = 1; r <= w.rounds; r++) {
+          for (const [kind, n] of [['inhale', w.inhale], ['exhale', w.exhale]] as const) {
+            push({ kind, seconds: n * w.stepSeconds, round: r, totalRounds: w.rounds, roundStart: kind === 'inhale', stage: seg.stage, pose: seg.pose, countSeconds: w.stepSeconds });
+          }
+        }
+      }
     }
     return { exerciseId: exercise.id, rounds: 0, steps, totalSeconds: round1(t) };
   }

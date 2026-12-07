@@ -37,7 +37,7 @@ export default function SettingsScreen() {
       <SectionTitle>Your data</SectionTitle>
       <Card>
         <Text style={styles.body}>
-          Everything you do in Breath Guru, including your history, favourites and settings, is stored only on this device. No account, no
+          Everything you do in Prana Guru, including your history, favourites and settings, is stored only on this device. No account, no
           internet connection and no tracking.
         </Text>
       </Card>

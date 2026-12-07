@@ -6,7 +6,7 @@ import { colors, radius } from '../theme';
 import { Button } from './ui';
 
 export const HEALTH_NOTICE = [
-  'Breath Guru offers breathing and relaxation practices for general wellbeing. It is not medical advice and does not diagnose or treat any condition.',
+  'Prana Guru offers breathing and relaxation practices for general wellbeing. It is not medical advice and does not diagnose or treat any condition.',
   'Some practices are not suitable if you are pregnant, or have high blood pressure, heart or lung conditions, epilepsy, glaucoma, or a history of panic attacks. Each practice lists its cautions. Read them before you begin.',
   'Never practise while driving, in water, or anywhere it would be unsafe to feel light-headed. Stop and breathe normally if you feel dizzy or unwell, and talk to your doctor if you have any concerns.',
 ];

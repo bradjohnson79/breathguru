@@ -80,9 +80,11 @@ export interface Settings {
   hrDevice: string;
   /** The active profile's id ('' when none has been made). */
   profileId: string;
+  /** Where sessions take place: 'journey' flows through every world, or a world's index to stay there. */
+  world: string;
 }
 
-export const DEFAULT_SETTINGS: Settings = { guruId: 'anadriya', voice: true, counting: true, haptics: true, acceptedNotice: false, level: 'beginner', hrDevice: '', profileId: '' };
+export const DEFAULT_SETTINGS: Settings = { guruId: 'anadriya', voice: true, counting: true, haptics: true, acceptedNotice: false, level: 'beginner', hrDevice: '', profileId: '', world: 'journey' };
 
 export async function loadSettings(db: SQLiteDatabase): Promise<Settings> {
   const rows = await db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings');
@@ -91,6 +93,7 @@ export async function loadSettings(db: SQLiteDatabase): Promise<Settings> {
     if (key === 'guruId') s.guruId = value;
     else if (key === 'hrDevice') s.hrDevice = value;
     else if (key === 'profileId') s.profileId = value;
+    else if (key === 'world') s.world = value;
     else if (key === 'level' && (value === 'beginner' || value === 'intermediate' || value === 'advanced')) s.level = value;
     else if (key in s) (s as unknown as Record<string, boolean>)[key] = value === '1';
   }

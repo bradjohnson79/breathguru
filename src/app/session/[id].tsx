@@ -142,6 +142,8 @@ export default function Session() {
           onGuruTap={onGuruTap}
           technique={exercise.type === 'pranayama' ? exercise.demo : undefined}
           lesson={exercise.type === 'posture'}
+          walk={exercise.category === 'walking'}
+          world={settings.world === 'journey' ? null : Number(settings.world)}
         />
       </SceneCanvas>
 

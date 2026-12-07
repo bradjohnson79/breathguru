@@ -1,6 +1,6 @@
 import type { NidraExercise, NidraSegment } from './types';
 
-// Yoga nidra scripts are original text written for Breath Guru.
+// Yoga nidra scripts are original text written for Prana Guru.
 // They follow the classical stages: settling, sankalpa (intention),
 // rotation of consciousness, breath awareness, opposite sensations,
 // visualisation, sankalpa again, and returning.

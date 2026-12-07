@@ -6,7 +6,7 @@ import { GURUS, type GuruTheme } from '../data/gurus';
 import type { SessionState } from '../engine/timeline';
 import { GuruFigure, type GuruLive } from './GuruFigure';
 import { MudraInset } from './MudraInset';
-import { WORLD_SPACING, WORLDS, buildWorlds, rand } from './journey/worlds';
+import { WORLD_SPACING, WORLDS, buildPath, buildWorlds, pathY, rand } from './journey/worlds';
 
 // The session scene. The gurus sit on a floating lotus with the breath orb
 // behind them, and the six worlds (temple, fields, mountains, forest, river,
@@ -24,6 +24,10 @@ export interface JourneySceneProps {
   technique?: 'bellows' | 'nadi';
   /** Posture lesson: no lotus seat; the guru stands, sits or lies on a simple platform. */
   lesson?: boolean;
+  /** Walking meditation: the guru walks along stepping stones and the worlds pass by at walking pace. */
+  walk?: boolean;
+  /** Stay in one world (its index) instead of journeying through them all. */
+  world?: number | null;
 }
 
 // Camera framing per posture: [look-at height, camera height, distance]
@@ -37,7 +41,11 @@ const FRAMING: Record<string, [number, number, number]> = {
   anjali: [0.05, 0.85, 4.1],
   dhyana: [0.0, 0.85, 4.1],
   nadi: [0.1, 0.85, 4.1],
+  walking: [0.45, 1.35, 5.8],
 };
+
+/** Walking pace: how fast the worlds pass while the guru walks (units per second). */
+const WALK_SPEED = 0.3;
 
 const OUTER_PETALS = 9;
 const INNER_PETALS = 7;
@@ -60,11 +68,22 @@ void main() {
   gl_FragColor = vec4(c, 1.0);
 }`;
 
-export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuruTap, technique, lesson }: JourneySceneProps) {
+export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuruTap, technique, lesson, walk, world = null }: JourneySceneProps) {
   const frame = useRef<[number, number, number]>([0.12, 0.85, 4.1]);
   const accent = useMemo(() => new THREE.Color(theme.accent), [theme]);
   const secondary = useMemo(() => new THREE.Color(theme.secondary), [theme]);
   const worlds = useMemo(() => buildWorlds(), []);
+  const path = useMemo(() => (walk ? buildPath() : null), [walk]);
+  useLayoutEffect(() => {
+    if (!path) return;
+    worlds.add(path);
+    return () => {
+      worlds.remove(path);
+    };
+  }, [worlds, path]);
+  const walkOn = useRef(0);
+  const walker = useRef<THREE.Group>(null);
+  const lift = useRef(0);
   const looks = useMemo(
     () =>
       WORLDS.map((w) => ({
@@ -116,7 +135,10 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
   const starMat = useRef<THREE.PointsMaterial>(null);
   const motes = useRef<THREE.Points>(null);
   const level = useRef(0.3);
-  const travel = useRef(0);
+  // Where the journey starts: the chosen world (walks begin a little before it, so they walk into it).
+  const span = WORLD_SPACING * (WORLDS.length - 1);
+  const start = world == null ? 0 : Math.max(walk ? -20 : 0, world * WORLD_SPACING - (walk ? 25 : 0));
+  const travel = useRef(start);
   const orb = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Sprite>(null);
   const haloMat = useRef<THREE.SpriteMaterial>(null);
@@ -127,7 +149,7 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
   const leftEye = useRef<THREE.SpriteMaterial>(null);
   const rightEye = useRef<THREE.SpriteMaterial>(null);
 
-  const { camera, scene } = useThree();
+  const { camera, scene, size, gl } = useThree();
   useLayoutEffect(() => {
     scene.fog = fog;
     scene.background = null;
@@ -144,10 +166,20 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
     const t = state.clock.elapsedTime;
     const s = sample();
 
-    // Continuous flow: the worlds slide past behind the gurus over the session.
-    const span = WORLD_SPACING * (WORLDS.length - 1);
-    const target = Math.min(span * Math.min(1, s.elapsed / Math.max(1, totalSeconds)), s.elapsed * MAX_SPEED);
-    travel.current += (target - travel.current) * Math.min(1, dt * 0.8);
+    if (walk) {
+      // Walking meditation: the worlds pass at walking pace while the guru walks, and stop when they stand.
+      walkOn.current += ((s.step.pose === 'walking' ? 1 : 0) - walkOn.current) * Math.min(1, dt * 2);
+      travel.current = Math.min(span + 30, travel.current + dt * WALK_SPEED * walkOn.current);
+    } else if (world == null) {
+      // Continuous flow: the worlds slide past behind the gurus over the session.
+      const target = Math.min(span * Math.min(1, s.elapsed / Math.max(1, totalSeconds)), s.elapsed * MAX_SPEED);
+      travel.current += (target - travel.current) * Math.min(1, dt * 0.8);
+    } else travel.current = start;
+    // The walker follows the path up and down; the camera follows them.
+    if (walk) {
+      lift.current += (pathY(travel.current) + 0.04 + 0.16 - lift.current) * Math.min(1, dt * 4);
+      walker.current?.position.setY(lift.current);
+    }
     worlds.position.x = -travel.current;
 
     // Blend sky, fog and light between the two nearest worlds.
@@ -172,17 +204,25 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
     if (starMat.current) starMat.current.opacity = 0.15 + 0.85 * THREE.MathUtils.lerp(a.w.night, b.w.night, f);
 
     // Gentle animation in the worlds: crystals bob, rings turn.
+    const pxScale = (size.height * gl.getPixelRatio()) / (2 * Math.tan(((camera as THREE.PerspectiveCamera).fov * Math.PI) / 360));
     worlds.traverse((o) => {
       if (o.userData.spin) o.rotation.z += dt * o.userData.spin;
       if (o.userData.float) o.position.y = Math.sin(t * 0.6 + o.id) * 0.3;
+      if (o.userData.twinkle) {
+        const u = ((o as THREE.Points).material as THREE.ShaderMaterial).uniforms;
+        u.uTime.value = t;
+        u.uScale.value = pxScale * 0.7;
+      }
+      if (o.userData.pulse) ((o as THREE.Sprite).material as THREE.SpriteMaterial).opacity = o.userData.pulse * (0.75 + 0.25 * Math.sin(t * 0.7 + o.id * 1.7));
     });
 
     // Slow drifting camera, always framing the gurus.
     const want: [number, number, number] = lesson && s.step.pose && FRAMING[s.step.pose] ? FRAMING[s.step.pose] : [group ? 0.25 : 0.12, 0.85, camZ];
     const fr = frame.current;
     for (let k = 0; k < 3; k++) fr[k] += (want[k] - fr[k]) * Math.min(1, dt * 1.2);
-    camera.position.set(Math.sin(t * 0.045) * 0.7, fr[1] + Math.sin(t * 0.07) * 0.12, fr[2] + Math.sin(t * 0.03) * 0.25);
-    camera.lookAt(0, fr[0], 0);
+    const ly = walk ? lift.current : 0;
+    camera.position.set(Math.sin(t * 0.045) * 0.7, fr[1] + ly + Math.sin(t * 0.07) * 0.12, fr[2] + Math.sin(t * 0.03) * 0.25);
+    camera.lookAt(0, fr[0] + ly, 0);
 
     // Breath orb and lotus
     level.current += (s.breathLevel - level.current) * Math.min(1, dt * 5);
@@ -262,11 +302,15 @@ export function JourneyScene({ theme, guruId, sample, totalSeconds, live, onGuru
       {/* The chosen guru in front, on the lotus that breathes with you */}
       {lesson ? (
         <>
-          <GuruFigure guruId={guruId} sample={sample} live={live} onTap={onGuruTap} position={[0, -0.16, 0.15]} scale={1.05} />
-          <mesh position={[0, -0.2, 0.15]}>
-            <cylinderGeometry args={[1.25, 1.35, 0.08, 48]} />
-            <meshStandardMaterial color="#d8c3a5" roughness={0.8} />
-          </mesh>
+          <group ref={walker}>
+            <GuruFigure guruId={guruId} sample={sample} live={live} onTap={onGuruTap} position={[0, -0.16, 0.15]} scale={1.05} />
+          </group>
+          {!walk && (
+            <mesh position={[0, -0.2, 0.15]}>
+              <cylinderGeometry args={[1.25, 1.35, 0.08, 48]} />
+              <meshStandardMaterial color="#d8c3a5" roughness={0.8} />
+            </mesh>
+          )}
           <MudraInset guruId={guruId} accent={accent} sample={sample} />
         </>
       ) : (

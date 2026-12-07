@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Prime Mentor "Celestial Soft-Sculpt" character kit, forked for Breath Guru from
+// Prime Mentor "Celestial Soft-Sculpt" character kit, forked for Prana Guru from
 // Prime Mentor Explains/ep46b-yoga-nidra/render/kit/pm-kit.js (Brad's own kit).
 // Changes for the mobile app:
 //  - Procedural pixel textures (weave, hair strands, glow, pleats) are DataTextures, so they work without a DOM.
@@ -67,7 +67,7 @@ export const MYSTIC = { sex: 'f', skin: 0x8f5c3e, top: 0xe8decb, topSheen: 0xfff
 // Anadriya as an Atlantean initiate, a Child of the Law of One (Eps 12 + 21, shared): white linen wrap robe to the ankle,
 // aqua-crystal sash panel with a silver-white edge, thin crystal circlet with an aqua stone at the brow, bare arms, silver sandals.
 export const ANADRIYA_ATLANTIS = { ...ANADRIYA, top: 0xf6f3ec, topSheen: 0xffffff, bottom: 0xf6f3ec, trim: 0x3fcfd0, shoe: 0xd8dde4, sleeve: 'short', outfit: 'kalasiris', medallion: false, bracelet: true, sash: ['#1f8f9a', '#dff6ff'], sashGem: '#8ff4ff', circlet: 0x8ff0ff };
-// Anand, the Buddhist monk (Breath Guru, Brad 2026-12-06): same soft-sculpt style as the Yogi. Shaved head, calm middle-aged face,
+// Anand, the Buddhist monk (Prana Guru, Brad 2026-12-06): same soft-sculpt style as the Yogi. Shaved head, calm middle-aged face,
 // deep maroon robe with a saffron under-shawl and trim, wooden mala, barefoot. Seated in lotus like the Yogi.
 export const MONK = { sex: 'm', skin: 0xb27650, top: 0x7a2026, topSheen: 0xffc9a0, bottom: 0x7a2026, trim: 0xe0a030, hair: 0x3a2a22, brow: 0x3a2a22, iris: 0x3a2516, shoe: 0xb27650, lip: '#7a3e34', hairStyle: 'shaved', sleeve: 'short', outfit: 'robe', medallion: false, lidOpen: -0.3, mala: true, age: 45 };
 export const PAL = {
@@ -790,6 +790,25 @@ export function pose(c, name, w = 1) {
     c.j.elR.rotation.set(-0.08, 0, 0); c.j.elL.rotation.set(-0.08, 0, 0);
     c.j.wrR.rotation.set(0, -0.5, 0); c.j.wrL.rotation.set(0, 0.5, 0);
     c.j.head.rotation.set(0, 0, 0);
+  }
+  if (name === 'walking') {
+    // Slow mindful walk, driven by c.walkPhase (radians; one step per half turn).
+    // Legs swing from the hips, the swinging knee bends, the arms swing softly against the legs,
+    // and the hips dip a little as the weight passes from foot to foot.
+    const ph = c.walkPhase ?? 0, sn = Math.sin(ph), cs = Math.cos(ph), A = c.walkStride ?? 0.3;
+    for (const [k, sg] of [['R', 1], ['L', -1]]) {
+      const s1 = sg * sn, c1 = sg * cs;
+      c.j['hip' + k].rotation.set(-A * s1, 0, k === 'R' ? -0.03 : 0.03);
+      c.j['kn' + k].rotation.x = 0.06 + 0.5 * Math.pow(Math.max(0, c1), 1.6);
+      c.j['an' + k].rotation.x = -0.15 * s1 + 0.25 * Math.max(0, c1);
+    }
+    c.j.hips.position.y = c.j.hips.userData.y0 - 0.014 * sn * sn - 0.01;
+    c.j.hips.rotation.set(0, 0.07 * sn, 0.02 * cs);
+    c.j.spine.rotation.set(0.03, -0.06 * sn, -0.015 * cs);
+    c.j.shR.rotation.set(0.22 * sn, 0, -0.1); c.j.shL.rotation.set(-0.22 * sn, 0, 0.1);
+    c.j.elR.rotation.set(-0.2 - 0.12 * Math.max(0, -sn), 0, 0); c.j.elL.rotation.set(-0.2 - 0.12 * Math.max(0, sn), 0, 0);
+    c.j.wrR.rotation.set(0, -0.2, 0); c.j.wrL.rotation.set(0, 0.2, 0);
+    c.j.head.rotation.set(0.12, 0, 0);
   }
   if (name === 'chair' || name === 'seiza' || name === 'sukhasana' || name === 'savasana' || name === 'anjali' || name === 'dhyana') {
     if (c.j.pleat) c.j.pleat.visible = false;

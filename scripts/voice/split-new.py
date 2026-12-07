@@ -19,7 +19,7 @@ for g, cs in chunks.items():
     rms = {}
     for i, c in enumerate(cs):
         n = len(c['keys']); best = None
-        for take in FORCE.get(f'{g}_{i}', 'ab'):
+        for take in FORCE.get(f'{g}_{i}', os.environ.get('TAKES', 'ab')):
             path = f'voice/raw/{RAW}_{g}_{i}{take}.mp3'
             dur, ss = sil(path)
             inner = [(s,e) for s,e in ss if s > 0.05 and e < dur - 0.05]
