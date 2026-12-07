@@ -33,8 +33,6 @@ export interface Step {
   mudra?: MudraName;
   /** Walking meditation: seconds per counted step (default one count a second). */
   countSeconds?: number;
-  /** Strike the singing bowl as this step begins. */
-  bell?: boolean;
   /** Demonstration cycles before the rounds: the gurus show it, you watch. */
   demo?: 'slow' | 'normal';
   /** The guru adds a word of encouragement here (the first breath after 1/4, 1/2 and 3/4 of the session). */
@@ -49,8 +47,6 @@ export interface Timeline {
   rounds: number;
   steps: Step[];
   totalSeconds: number;
-  /** A soft music bed under the whole session (mantras). */
-  ambience?: 'mantra';
 }
 
 export interface TimelineOptions {
@@ -81,7 +77,7 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
         if (!seen.has(l)) seen.set(l, `${prefix}_${seen.size}`);
         return seen.get(l)!;
       });
-      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys, mudra: seg.mudra, bell: seg.bell });
+      push({ kind: 'guided', seconds: seg.seconds, round: 0, totalRounds: 0, roundStart: false, stage: seg.stage, lines: seg.lines, pose: seg.pose, prop: seg.prop, clipKeys, mudra: seg.mudra });
       // Walking meditation: breaths counted in steps ("In... two, three"), one count per step.
       const w = seg.walk;
       if (w) {
@@ -92,7 +88,7 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
         }
       }
     }
-    return { exerciseId: exercise.id, rounds: 0, steps, totalSeconds: round1(t), ambience: exercise.category === 'mantra' ? 'mantra' : undefined };
+    return { exerciseId: exercise.id, rounds: 0, steps, totalSeconds: round1(t) };
   }
 
   if (exercise.type === 'nidra') {

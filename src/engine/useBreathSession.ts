@@ -4,7 +4,6 @@ import { AppState, Platform } from 'react-native';
 
 import type { Guru, Utterance } from '../data/gurus';
 import { cuesForStep, type Cue, type SessionOptions } from './cues';
-import { pauseBed, resumeBed, startBed, stopBed, strikeBowl } from './ambience';
 import { speakAs, stopSpeaking, voiceState } from './voice';
 import { stateAt, type SessionState, type Step, type Timeline } from './timeline';
 
@@ -74,22 +73,16 @@ export function useBreathSession(
         const c = cues[fired.current.cue++];
         if (c.say) speak(c.say, c.interrupt, c.skipIfBusy);
         if (c.haptic) buzz(c.haptic);
-        if (c.bell && optsRef.current.voice) strikeBowl();
       }
       setState(s);
       if (s.done) {
         finished.current = true;
-        stopBed();
         onCompleteRef.current(Math.round(timeline.totalSeconds), timeline.rounds);
       }
     };
-    if (timeline.ambience && optsRef.current.voice) startBed(timeline.ambience);
     const id = setInterval(tick, 100);
     tick();
-    return () => {
-      clearInterval(id);
-      stopBed();
-    };
+    return () => clearInterval(id);
   }, [timeline, guru, sample, cueCache]);
 
   const pause = useCallback(() => {
@@ -97,20 +90,17 @@ export function useBreathSession(
     clock.current.paused = true;
     clock.current.pausedAt = Date.now();
     stopSpeaking();
-    pauseBed();
     setPaused(true);
   }, []);
   const resume = useCallback(() => {
     if (!clock.current.paused) return;
     clock.current.pausedTotal += Date.now() - clock.current.pausedAt;
     clock.current.paused = false;
-    resumeBed();
     setPaused(false);
   }, []);
   const stop = useCallback(() => {
     finished.current = true;
     stopSpeaking();
-    stopBed();
   }, []);
 
   // Pause automatically when the app goes to the background.

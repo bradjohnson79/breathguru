@@ -41,4 +41,3 @@ yarn-error.*
 /android
 voice/raw/
 voice/*-urls.txt
-voice/sound-urls.txt
