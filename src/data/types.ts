@@ -76,6 +76,11 @@ interface ExerciseBase {
 export interface PranayamaExercise extends ExerciseBase {
   type: 'pranayama';
   variants: ExerciseVariant[];
+  /**
+   * Taught by all three gurus together: they first demonstrate one cycle slowly,
+   * then one at normal speed, and then you join them for the rounds.
+   */
+  demo?: 'bellows' | 'nadi';
 }
 
 export interface NidraExercise extends ExerciseBase {

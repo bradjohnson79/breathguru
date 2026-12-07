@@ -28,6 +28,7 @@ export function cuesForStep(step: Step, guru: Guru, opts: SessionOptions): Cue[]
     let lines: Utterance[] = (step.lines ?? []).map((text) => ({ text, clips: [] }));
     if (step.role === 'intro') lines = [sayLine(guru, 'welcome', seed), sayLine(guru, 'begin', seed)];
     if (step.role === 'outro') lines = [sayLine(guru, 'complete', seed)];
+    if (step.role === 'demoSlow' || step.role === 'demoNormal' || step.role === 'demoJoin') lines = [sayLine(guru, step.role, 0)];
     const spacing = lines.length ? (step.seconds * 0.85) / lines.length : 0;
     lines.forEach((say, i) => cues.push({ at: i * spacing, say }));
     if (step.role === 'outro') cues.push({ at: 0, haptic: 'done' });

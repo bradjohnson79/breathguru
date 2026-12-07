@@ -138,6 +138,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
   {
     type: 'pranayama',
     id: 'nadi-shodhana',
+    demo: 'nadi',
     name: 'Alternate Nostril Breathing',
     sanskrit: 'Nadi Shodhana Pranayama',
     meaning: 'Channel purification',
@@ -297,6 +298,7 @@ export const PRANAYAMA: PranayamaExercise[] = [
   {
     type: 'pranayama',
     id: 'bhastrika',
+    demo: 'bellows',
     name: 'Bellows Breath',
     sanskrit: 'Bhastrika Pranayama',
     meaning: 'Bellows',

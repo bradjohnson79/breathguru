@@ -24,7 +24,9 @@ export interface Step {
   /** Guided steps: stage title and lines to speak. `role` marks the generated intro and outro. */
   stage?: string;
   lines?: string[];
-  role?: 'intro' | 'outro';
+  role?: 'intro' | 'outro' | 'demoSlow' | 'demoNormal' | 'demoJoin';
+  /** Demonstration cycles before the rounds: the gurus show it, you watch. */
+  demo?: 'slow' | 'normal';
 }
 
 export interface Timeline {
@@ -41,6 +43,8 @@ export interface TimelineOptions {
   /** Seconds of settling guidance before the first round. */
   introSeconds?: number;
   outroSeconds?: number;
+  /** Include the demonstration for exercises that have one (default true). */
+  demo?: boolean;
 }
 
 export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): Timeline {
@@ -62,6 +66,29 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
   const rounds = clamp(Math.round(opts.rounds ?? variant.defaultRounds), variant.minRounds, variant.maxRounds);
 
   push({ kind: 'guided', seconds: opts.introSeconds ?? 8, round: 0, totalRounds: rounds, roundStart: false, stage: 'Settle', role: 'intro' });
+
+  if (exercise.demo && opts.demo !== false) {
+    // Watch slowly, watch at normal pace, then join in. Demo cycles are kept short:
+    // at most 8 pumps and 4 s holds, so the lesson moves along.
+    const demoCycle = (speed: 'slow' | 'normal') => {
+      const k = speed === 'slow' ? 2 : 1;
+      variant.cycle.forEach((phase, i) => {
+        const beats = phase.beats ? Math.min(phase.beats, 8) : undefined;
+        const base = phase.beats && phase.beatSeconds ? beats! * phase.beatSeconds : phase.kind === 'hold' || phase.kind === 'holdEmpty' ? Math.min(phase.seconds, 4) : phase.seconds;
+        push({
+          kind: phase.kind, seconds: round1(base * k), round: 0, totalRounds: rounds, roundStart: i === 0,
+          nostril: phase.nostril, mouth: phase.mouth, sound: phase.sound,
+          beats, beatSeconds: phase.beatSeconds ? phase.beatSeconds * k : undefined,
+          instruction: phase.instruction, demo: speed,
+        });
+      });
+    };
+    push({ kind: 'guided', seconds: 4, round: 0, totalRounds: rounds, roundStart: false, stage: 'Watch, slowly', role: 'demoSlow' });
+    demoCycle('slow');
+    push({ kind: 'guided', seconds: 3.5, round: 0, totalRounds: rounds, roundStart: false, stage: 'Normal pace', role: 'demoNormal' });
+    demoCycle('normal');
+    push({ kind: 'guided', seconds: 4, round: 0, totalRounds: rounds, roundStart: false, stage: 'Your turn', role: 'demoJoin' });
+  }
   for (let r = 1; r <= rounds; r++) {
     variant.cycle.forEach((phase, i) => {
       push({

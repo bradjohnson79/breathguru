@@ -782,7 +782,7 @@ export function pose(c, name, w = 1) {
     }
     c.j.head.rotation.set(0.05, 0, 0);
   }
-  if (name === 'lotus' || name === 'nadi') {
+  if (name === 'lotus' || name === 'nadi' || name === 'bellows') {
     if (c.j.pleat) c.j.pleat.visible = false; // dhoti front pleats would hang through the crossed legs
     // seated padmasana: hips on the floor, thighs out and forward, shins crossed, hands resting on the knees in jnana mudra
     c.j.hips.position.y = 0.2;
@@ -797,11 +797,26 @@ export function pose(c, name, w = 1) {
       c.j['wr' + k].rotation.set(-0.3, sx * 0.6, sx * -0.2);
     }
     c.j.head.rotation.set(0.04, 0, 0);
+    if (name === 'bellows') {
+      // Bhastrika with arms: c.pump 0 = fists at the shoulders, elbows down; 1 = arms straight up
+      const u = c.pump ?? 0;
+      for (const [k, sx] of [['R', -1], ['L', 1]]) {
+        const sd = new THREE.Vector3(sx * 0.42, -0.8, 0.28).lerp(new THREE.Vector3(sx * 0.14, 1, 0.06), u);
+        const ed = new THREE.Vector3(-sx * 0.08, 0.92, 0.32).lerp(new THREE.Vector3(sx * 0.1, 1, 0.04), u);
+        const sq = aim(c.j['sh' + k], sd);
+        aim(c.j['el' + k], ed, sq);
+        c.j['wr' + k].rotation.set(0, sx * 1.4, 0);
+      }
+      c.j.head.rotation.set(0.02 - 0.08 * u, 0, 0);
+    }
     if (name === 'nadi') {
       // right hand to the nose (Vishnu mudra) for alternate-nostril breathing; left hand stays on the knee
       const sq = aim(c.j.shR, new THREE.Vector3(0.1, -0.6, 0.8));
       aim(c.j.elR, new THREE.Vector3(0.4, 0.92, 0.05), sq);
-      c.j.wrR.rotation.set(0, -1.2, 0);
+      // c.nadiSide: -1 breathing through the left nostril (thumb closes the right), +1 the right (ring finger closes the left)
+      const side = c.nadiSide ?? 0;
+      c.j.wrR.rotation.set(0, -1.2, 0.22 * side);
+      c.j.head.rotation.set(0.04, 0, -0.04 * side);
     }
   }
 }

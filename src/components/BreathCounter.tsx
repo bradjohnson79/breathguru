@@ -48,7 +48,8 @@ export function BreathCounter({ step, stepElapsed, beat, size = 150 }: { step: S
 
   return (
     <View style={{ alignItems: 'center' }} accessibilityLabel={`${phaseWord(step)} ${count}`}>
-      {n > 1 && (
+      {step.demo && <Text style={styles.demo}>{step.demo === 'slow' ? 'WATCH · SLOWLY' : 'WATCH · NORMAL PACE'}</Text>}
+      {n > 1 && !step.demo && (
         <View style={styles.pearls}>
           {Array.from({ length: Math.min(n, 16) }, (_, i) => {
             const done = i < step.round - 1;
@@ -96,6 +97,7 @@ export function BreathCounter({ step, stepElapsed, beat, size = 150 }: { step: S
 }
 
 const styles = StyleSheet.create({
+  demo: { color: '#fef9c2', fontSize: 13, fontWeight: '700', letterSpacing: 2, marginBottom: 6, textShadowColor: 'rgba(242,190,90,0.9)', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 8 },
   pearls: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   count: { fontWeight: '700', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 14, includeFontPadding: false },

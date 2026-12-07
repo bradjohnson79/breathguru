@@ -14,7 +14,7 @@ import { speakAs } from '../../engine/voice';
 import { BreathCounter } from '../../components/BreathCounter';
 import { sayLine } from '../../data/gurus';
 import type { GuruLive } from '../../scenes/GuruFigure';
-import { LotusScene } from '../../scenes/LotusScene';
+import { JourneyScene } from '../../scenes/JourneyScene';
 import { SceneCanvas } from '../../scenes/SceneCanvas';
 import { useAppState } from '../../state/AppState';
 import { colors } from '../../theme';
@@ -112,7 +112,15 @@ export default function Session() {
   return (
     <View style={{ flex: 1, backgroundColor: guru.theme.sky }}>
       <SceneCanvas>
-        <LotusScene theme={guru.theme} guruId={guru.id} sample={session.sample} live={live} onGuruTap={onGuruTap} />
+        <JourneyScene
+          theme={guru.theme}
+          guruId={guru.id}
+          sample={session.sample}
+          totalSeconds={timeline.totalSeconds}
+          live={live}
+          onGuruTap={onGuruTap}
+          technique={exercise.type === 'pranayama' ? exercise.demo : undefined}
+        />
       </SceneCanvas>
 
       <View style={[styles.top, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">

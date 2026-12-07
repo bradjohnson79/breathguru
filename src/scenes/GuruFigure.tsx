@@ -21,6 +21,12 @@ interface Props {
   /** Slowly turn to show the character from all sides (guru picker). */
   turntable?: boolean;
   onTap?: () => void;
+  /** Lip-sync to the guru voice (only the guru who is speaking). Default true. */
+  speaks?: boolean;
+  /** Technique the guru demonstrates with their body. */
+  technique?: 'bellows' | 'nadi';
+  /** Small time offset so a row of gurus doesn't move in perfect lockstep. */
+  lag?: number;
 }
 
 const DRAG_SPEED = 0.012;
@@ -29,7 +35,9 @@ const DRAG_SPEED = 0.012;
  * A Prime Mentor character, seated in lotus, breathing with the session.
  * Drag to turn the guru around; tap for a smile and a word of encouragement.
  */
-export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale = 1, turntable, onTap }: Props) {
+export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale = 1, turntable, onTap, speaks = true, technique, lag = 0 }: Props) {
+  const pump = useRef(0);
+  const side = useRef(0);
   const c = useMemo(() => buildGuruCharacter(guruId), [guruId]);
   const holder = useRef<THREE.Group>(null);
   const yaw = useRef(0);
@@ -51,7 +59,22 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
 
     const kind = s?.step.kind;
     const nostrilPractice = !!s?.step.nostril && s.step.nostril !== 'both' && (kind === 'inhale' || kind === 'exhale' || kind === 'hold');
-    pose(c, nostrilPractice ? 'nadi' : 'lotus');
+    const step = s?.step;
+    // Bellows: arms pump up on each in-breath and pull down on each out-breath.
+    let pumpTarget = 0;
+    if (technique === 'bellows' && step && step.kind === 'rapid' && step.beatSeconds) {
+      const ph = (((s!.stepElapsed - lag) % step.beatSeconds) + step.beatSeconds) % step.beatSeconds / step.beatSeconds;
+      pumpTarget = 0.5 - 0.5 * Math.cos(2 * Math.PI * ph);
+    } else if (technique === 'bellows' && step && (step.kind === 'inhale' || step.kind === 'hold')) {
+      pumpTarget = step.kind === 'hold' ? 1 : s!.stepProgress;
+    }
+    pump.current += (pumpTarget - pump.current) * Math.min(1, dt * 14);
+    const sideTarget = nostrilPractice ? (step!.nostril === 'left' ? -1 : 1) : 0;
+    side.current += (sideTarget - side.current) * Math.min(1, dt * 6);
+    c.pump = pump.current;
+    c.nadiSide = side.current;
+    const bellowsActive = technique === 'bellows' && pump.current > 0.02;
+    pose(c, bellowsActive ? 'bellows' : nostrilPractice || (technique === 'nadi' && !!step && step.kind !== 'guided') ? 'nadi' : 'lotus');
     const deep = kind === 'rapid' ? 1.2 : 1.7;
     breathe(c, t, { b: breath.current, depth: deep });
 
@@ -59,7 +82,7 @@ export function GuruFigure({ guruId, sample, live, position = [0, 0, 0], scale =
     const sinceTap = live ? (performance.now() - live.current.tappedAt) / 1000 : 99;
     const greeting = sinceTap < 2.5 || !s || s.step.role === 'intro' || s.step.role === 'outro' || s.done;
     const expr: Expression = greeting ? 'smile' : 'serene';
-    const talking = voiceState.mouth(t);
+    const talking = speaks ? voiceState.mouth(t) : 0;
     const blink = greeting && Math.sin(t * 0.9) > 0.985 ? 1 : 0;
     setFace(c, expr, talking, blink);
 

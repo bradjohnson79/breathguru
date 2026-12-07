@@ -8,6 +8,10 @@ export interface Character {
   chakras: { group: THREE.Group; list: THREE.Mesh[]; set(on: boolean): void };
   aura: THREE.Mesh;
   breath?: number;
+  /** Bellows arms: 0 fists at shoulders .. 1 arms up. */
+  pump?: number;
+  /** Alternate nostril: -1 left, +1 right, 0 none. */
+  nadiSide?: number;
 }
 export const ANADRIYA: CharacterPreset;
 export const ANADRIYA_YOGINI: CharacterPreset;
@@ -17,7 +21,7 @@ export const MOUTH_EXPRS: string[];
 export const MOUTH_LEVELS: number[];
 export const TEX: { mode: 'canvas' | 'baked'; baked: Record<string, unknown>; load: ((src: unknown) => THREE.Texture) | null; record: Record<string, string> | null };
 export type Expression = 'neutral' | 'smile' | 'serene' | 'wonder' | 'concern';
-export type PoseName = 'idle' | 'apose' | 'present' | 'open' | 'meditate' | 'qigong' | 'lotus' | 'nadi';
+export type PoseName = 'idle' | 'apose' | 'present' | 'open' | 'meditate' | 'qigong' | 'lotus' | 'nadi' | 'bellows';
 export function makeChar(preset: CharacterPreset): Character;
 export function pose(c: Character, name: PoseName, w?: number): void;
 export function breathe(c: Character, t: number, opts?: { rate?: number; depth?: number; b?: number }): number;
