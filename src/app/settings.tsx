@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import React from 'react';
 import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
@@ -40,6 +41,9 @@ export default function SettingsScreen() {
           Everything you do in 3D Prana Guru, including your history, favourites and settings, is stored only on this device. No account, no
           internet connection and no tracking.
         </Text>
+        <Link href="/privacy" style={[styles.body, { color: colors.text, fontWeight: '700', marginTop: 10 }]}>
+          Read the privacy policy ›
+        </Link>
       </Card>
 
       <SectionTitle>Health notice</SectionTitle>

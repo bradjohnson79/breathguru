@@ -6,6 +6,7 @@ function spec(e: (typeof EXERCISES)[number]) {
   if (e.type === 'posture') {
     const last = [...e.segments].reverse().find((s) => s.stage === 'Breathe') ?? e.segments[e.segments.length - 1];
     if (e.category === 'mudra') return { id: e.id, kind: 'mudra', mudra: e.mudra };
+    if (e.category === 'walking') return { id: e.id, kind: 'pose', pose: 'walking', prop: null };
     if (e.category === 'mantra') return { id: e.id, kind: 'mantra', pose: 'lotus' };
     return { id: e.id, kind: 'pose', pose: last.pose, prop: last.prop ?? null };
   }

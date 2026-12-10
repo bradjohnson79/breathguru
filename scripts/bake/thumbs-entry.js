@@ -70,7 +70,8 @@ function prop(name) {
 // Camera per posture: [look-at height, camera height, distance, look-at x]
 const FRAME = {
   lotus: [0.5, 0.62, 2.55, 0], sukhasana: [0.5, 0.62, 2.55, 0], seiza: [0.55, 0.7, 2.7, 0], chair: [0.72, 0.85, 3.3, 0],
-  standing: [0.88, 1.0, 4.1, 0], savasana: [0.0, 1.9, 2.4, 0.1], nadi: [0.5, 0.62, 2.55, 0],
+  standing: [0.88, 1.0, 4.1, 0],
+  walking: [0.88, 1.0, 4.1, 0], savasana: [0.0, 1.9, 2.4, 0.1], nadi: [0.5, 0.62, 2.55, 0],
 };
 
 /** Builds the scene for one thumbnail; returns render(u) for loop phase u in [0, 1). */
@@ -117,7 +118,7 @@ window.setup = (spec, guruId, accentHex) => {
   else { cam.position.set(0, cy, dist); cam.lookAt(lx, ly, 0); }
 
   const orb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: new THREE.Color(tint), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-  orb.position.set(0, poseName === 'standing' ? 1.4 : 0.85, -0.7);
+  orb.position.set(0, poseName === 'standing' || poseName === 'walking' ? 1.4 : 0.85, -0.7);
   if (poseName !== 'savasana') scene.add(orb);
   const rings = [];
   if (spec.kind === 'mantra') {
@@ -135,6 +136,8 @@ window.setup = (spec, guruId, accentHex) => {
     else b = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
     c.pump = spec.demo === 'bellows' ? 0.5 - 0.5 * Math.cos(u * Math.PI * 2 * 2) : 0;
     c.nadiSide = spec.demo === 'nadi' ? (u < 0.5 ? -1 : 1) * Math.min(1, Math.abs(Math.sin(u * Math.PI * 2)) * 3) : 0;
+    c.walkPhase = u * Math.PI * 4; // two strides per loop
+    if (poseName === 'walking') c.root.rotation.y = 0.8;
     pose(c, spec.demo === 'bellows' ? 'bellows' : poseName);
     breathe(c, t, { b, depth: spec.rapid ? 1.2 : 1.7 });
     const mouth = spec.kind === 'mantra' ? 0.35 + 0.35 * Math.abs(Math.sin(u * Math.PI * 2)) : 0;

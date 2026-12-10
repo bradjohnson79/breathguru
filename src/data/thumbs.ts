@@ -2,6 +2,7 @@
 /* eslint-disable */
 export const THUMBS: Record<string, Record<string, number>> = {
   anadriya: {
+    'walking-meditation': require('../../assets/thumbs/anadriya/walking-meditation.webp'),
     'dirgha': require('../../assets/thumbs/anadriya/dirgha.webp'),
     'ujjayi': require('../../assets/thumbs/anadriya/ujjayi.webp'),
     'sama-vritti': require('../../assets/thumbs/anadriya/sama-vritti.webp'),
@@ -39,6 +40,7 @@ export const THUMBS: Record<string, Record<string, number>> = {
     'mantra-lokah-samastah': require('../../assets/thumbs/anadriya/mantra-lokah-samastah.webp'),
   },
   rishi: {
+    'walking-meditation': require('../../assets/thumbs/rishi/walking-meditation.webp'),
     'dirgha': require('../../assets/thumbs/rishi/dirgha.webp'),
     'ujjayi': require('../../assets/thumbs/rishi/ujjayi.webp'),
     'sama-vritti': require('../../assets/thumbs/rishi/sama-vritti.webp'),
@@ -76,6 +78,7 @@ export const THUMBS: Record<string, Record<string, number>> = {
     'mantra-lokah-samastah': require('../../assets/thumbs/rishi/mantra-lokah-samastah.webp'),
   },
   anand: {
+    'walking-meditation': require('../../assets/thumbs/anand/walking-meditation.webp'),
     'dirgha': require('../../assets/thumbs/anand/dirgha.webp'),
     'ujjayi': require('../../assets/thumbs/anand/ujjayi.webp'),
     'sama-vritti': require('../../assets/thumbs/anand/sama-vritti.webp'),

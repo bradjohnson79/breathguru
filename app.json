@@ -8,7 +8,10 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.bradjohnson.pranaguru"
+      "bundleIdentifier": "com.bradjohnson.pranaguru",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -31,6 +34,15 @@
       "expo-router",
       "expo-sqlite",
       [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B0A1A"
+        }
+      ],
+      [
         "react-native-ble-plx",
         {
           "isBackgroundEnabled": false,
@@ -41,6 +53,7 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "description": "Guided pranayama, walking meditation, mudras, mantras and yoga nidra with three animated 3D gurus. Works fully offline."
   }
 }
