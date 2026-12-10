@@ -18,8 +18,11 @@ for (const g of GURUS) for (const ex of EXERCISES) for (const v of ex.variants ?
 for (const g of GURUS) for (const k of Object.keys(HEART_LINES)) need.add(g.id + '/hr_' + k);
 export default [...need];
 `;
-const out = await build({ stdin: { contents: entry, resolveDir: process.cwd(), loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' });
+const out = await build({ stdin: { contents: entry, resolveDir: process.cwd(), loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node', loader: { '.mp3': 'empty' } });
 const mod = await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'));
-const missing = mod.default.filter((k) => !fs.existsSync(`assets/voices/${k}.mp3`));
+const missing = mod.default.filter((k) => {
+  const [g, clip] = k.split('/');
+  return clip.startsWith('chant:') ? !fs.existsSync(`assets/chants/${clip.slice(6)}.mp3`) : !fs.existsSync(`assets/voices/${g}/${clip}.mp3`);
+});
 console.log(`${mod.default.length} clips used, ${missing.length} missing`);
 if (missing.length) { console.log(missing.join('\n')); process.exit(1); }
