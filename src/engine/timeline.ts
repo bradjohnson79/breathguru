@@ -75,7 +75,7 @@ export function buildTimeline(exercise: Exercise, opts: TimelineOptions = {}): T
     const prefix = exercise.id.replace(/-/g, '_');
     const seen = new Map<string, string>();
     for (const seg of exercise.segments) {
-      const clipKeys = seg.lines.map((l) => {
+      const clipKeys = seg.clipKeys ?? seg.lines.map((l) => {
         if (!seen.has(l)) seen.set(l, `${prefix}_${seen.size}`);
         return seen.get(l)!;
       });

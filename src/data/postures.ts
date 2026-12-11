@@ -153,7 +153,7 @@ export function lessonClipKeys(lesson: PostureLesson): string[][] {
   const prefix = lesson.id.replace(/-/g, '_');
   const seen = new Map<string, string>();
   return lesson.segments.map((s) =>
-    s.lines.map((l) => {
+    s.clipKeys ?? s.lines.map((l) => {
       if (!seen.has(l)) seen.set(l, `${prefix}_${seen.size}`);
       return seen.get(l)!;
     }),

@@ -101,6 +101,8 @@ export interface PostureSegment {
   prop?: PostureProp;
   /** Lines spoken in order. Each has a recorded clip '<lesson id with _>_<n>' (see lessonClipKeys). */
   lines: string[];
+  /** Explicit clip keys for `lines`, when a lesson was reordered after its lines were recorded. */
+  clipKeys?: string[];
   seconds: number;
   /** Mudra lessons: the hands shown forming this mudra in the close-up circle. */
   mudra?: MudraName;

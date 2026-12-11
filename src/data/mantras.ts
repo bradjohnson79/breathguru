@@ -125,6 +125,14 @@ const fitChant = (key: string, seconds: number) => (CHANTS[key] ? Math.max(secon
 
 export const MANTRAS: PostureLesson[] = SPECS.map((m) => {
   const chant = Math.max(5, Math.round(m.whole.length / 4));
+  // The lines were recorded in the original, longer lesson order; keep each line's clip key from it.
+  const prefix = `mantra_${m.id.replace(/-/g, '_')}`;
+  const keyOf = new Map<string, string>();
+  for (const l of [m.intro, m.how, ...m.sounds, m.whole, m.why, m.overTime, m.feeling, TOGETHER, m.close])
+    if (!keyOf.has(l)) keyOf.set(l, `${prefix}_${keyOf.size}`);
+  const say = (stage: string, line: string, seconds: number) => ({ ...seg(stage, [line], seconds), clipKeys: [keyOf.get(line)!] });
+  // The intro without its closing "Listen." (a trimmed recording, '<prefix>_intro').
+  const intro = m.intro.replace(/\s*(It has three sounds\. )?Listen[^.]*\.$/, '');
   return {
     ...base,
     id: `mantra-${m.id}`,
@@ -134,18 +142,16 @@ export const MANTRAS: PostureLesson[] = SPECS.map((m) => {
     summary: m.summary,
     description: `${m.meaning}. ${m.summary}`,
     benefits: ['Steadies attention', 'Lengthens and slows the exhale'],
-    technique: [m.how, ...m.sounds, m.whole, m.why, m.overTime, m.feeling],
+    technique: [m.how, m.whole, m.why, m.feeling],
+    // Short and simple: what it means, how, why and when, then the chant itself at the end.
     segments: [
-      seg('Meaning', [m.intro], Math.max(9, fit([m.intro]))),
-      seg('How', [m.how], fit([m.how])),
-      ...m.sounds.map((s, i) => ({ ...seg('Listen', [s], fitChant(`${m.id}-sound-${i + 1}`, 4.5)), chant: `${m.id}-sound-${i + 1}` })),
-      { ...seg('Slowly', [m.whole], fitChant(m.id, chant + 1)), chant: m.id },
-      seg('Why', [m.why], fit([m.why])),
-      seg('Over time', [m.overTime], fit([m.overTime])),
-      seg('When', [m.feeling], fit([m.feeling])),
-      seg('Together', [TOGETHER], 3),
-      ...Array.from({ length: m.chants }, () => ({ ...seg('Chant', [m.whole], fitChant(m.id, chant + 3)), chant: m.id })),
-      seg('Silence', [m.close], 14),
+      { ...seg('Meaning', [intro], Math.max(7, fit([intro]))), clipKeys: [`${prefix}_intro`] },
+      say('How', m.how, fit([m.how])),
+      say('Why', m.why, fit([m.why])),
+      say('When', m.feeling, fit([m.feeling])),
+      say('Together', TOGETHER, 3),
+      ...Array.from({ length: 2 }, () => ({ ...say('Chant', m.whole, fitChant(m.id, chant + 3)), chant: m.id })),
+      say('Silence', m.close, 12),
     ],
   };
 });
